@@ -916,6 +916,92 @@
         </div>
       </div>
 
+      <!-- Visual Schematic: How to wire 100kΩ resistor with DuPont & Quick Connector -->
+      <div style="margin-top:14px; background:#faf5ff; border:1.5px solid #d8b4fe; border-radius:14px; padding:16px 18px;">
+        <div style="font-weight:900; font-size:0.96rem; color:#581c87; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <span>🧭 100kΩ 電阻焊上杜邦線怎麼接？（快速接線分流 ➔ VBUS ＆ A0 圖解）</span>
+          <span style="font-size:0.78rem; background:#ede9fe; color:#6d28d9; padding:2px 10px; border-radius:999px;">接在 12mm 開關之後 ‧ 關機 100% 零漏電</span>
+        </div>
+
+        <div style="background:#0f172a; border-radius:12px; padding:12px; overflow-x:auto; margin-bottom:12px;">
+          <svg viewBox="0 0 920 206" width="900" height="202" style="display:block; margin:0 auto; max-width:100%; height:auto;" role="img" aria-label="100kΩ 電阻搭配快速接線與杜邦線連接 VBUS 與 A0 示意圖">
+            <!-- Step nodes left to center -->
+            <!-- 1. 14500 Battery -->
+            <rect x="14" y="64" width="124" height="58" rx="12" fill="#0284c7" stroke="#7dd3fc" stroke-width="2" />
+            <text x="76" y="88" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">🔋 14500 電池</text>
+            <text x="76" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#e0f2fe">3.3V～4.2V (＋)</text>
+
+            <!-- Wire 1->2 -->
+            <line x1="138" y1="93" x2="174" y2="93" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- 2. TP4056 -->
+            <rect x="174" y="64" width="118" height="58" rx="12" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2" />
+            <text x="233" y="88" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">TP4056 充電版</text>
+            <text x="233" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#dbeafe">B+ 進 ➔ OUT+ 出</text>
+
+            <!-- Wire 2->3 -->
+            <line x1="292" y1="93" x2="326" y2="93" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- 3. 12mm Switch -->
+            <rect x="326" y="64" width="114" height="58" rx="12" fill="#334155" stroke="#cbd5e1" stroke-width="2" />
+            <text x="383" y="88" text-anchor="middle" font-size="13" font-weight="900" fill="#fef08a">🔌 12mm 開關</text>
+            <text x="383" y="107" text-anchor="middle" font-size="11" font-weight="700" fill="#e2e8f0">總電源控制</text>
+
+            <!-- Wire 3->4 -->
+            <line x1="440" y1="93" x2="474" y2="93" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round" />
+
+            <!-- 4. Quick Connector Split Junction -->
+            <rect x="474" y="54" width="106" height="78" rx="12" fill="#ea580c" stroke="#fed7aa" stroke-width="2.5" />
+            <text x="527" y="80" text-anchor="middle" font-size="12.5" font-weight="900" fill="#ffffff">⚡ 快速接線</text>
+            <text x="527" y="99" text-anchor="middle" font-size="11" font-weight="800" fill="#ffedd5">正極一分二</text>
+            <text x="527" y="116" text-anchor="middle" font-size="10" font-weight="700" fill="#fef08a">(或 Y 字分岔)</text>
+
+            <!-- Upper Branch -> VBUS -->
+            <path d="M 580 74 L 626 74 L 642 48 L 716 48" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="668" y="38" text-anchor="middle" font-size="11" font-weight="800" fill="#fca5a5">紅色母杜邦線</text>
+            <rect x="716" y="20" width="190" height="54" rx="12" fill="#b91c1c" stroke="#fca5a5" stroke-width="2" />
+            <text x="811" y="44" text-anchor="middle" font-size="13.5" font-weight="900" fill="#ffffff">D1 mini 右第 8 孔</text>
+            <text x="811" y="62" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fee2e2">VBUS (5V 電源正極)</text>
+
+            <!-- Lower Branch -> 100kΩ Resistor (Heat Shrink) -> A0 -->
+            <path d="M 580 112 L 606 112 L 620 146 L 634 146" fill="none" stroke="#c084fc" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Heat shrink outline around resistor -->
+            <rect x="630" y="124" width="84" height="44" rx="10" fill="rgba(168,85,247,0.18)" stroke="#d8b4fe" stroke-width="1.8" stroke-dasharray="4 3" />
+            <!-- 100kΩ Resistor body -->
+            <rect x="640" y="133" width="64" height="26" rx="9" fill="#fde68a" stroke="#b45309" stroke-width="2" />
+            <rect x="650" y="134" width="6" height="24" fill="#78350f" />
+            <rect x="661" y="134" width="6" height="24" fill="#0f172a" />
+            <rect x="672" y="134" width="6" height="24" fill="#eab308" />
+            <rect x="688" y="134" width="5" height="24" fill="#d97706" />
+            <text x="672" y="186" text-anchor="middle" font-size="10.8" font-weight="800" fill="#e9d5ff">100kΩ (套熱縮套管)</text>
+
+            <!-- Wire Resistor -> A0 -->
+            <line x1="704" y1="146" x2="730" y2="146" stroke="#c084fc" stroke-width="4.5" stroke-linecap="round" />
+            <rect x="730" y="118" width="176" height="54" rx="12" fill="#6b21a8" stroke="#d8b4fe" stroke-width="2" />
+            <text x="818" y="142" text-anchor="middle" font-size="13.5" font-weight="900" fill="#ffffff">D1 mini 左第 2 孔</text>
+            <text x="818" y="160" text-anchor="middle" font-size="11.5" font-weight="800" fill="#f3e8ff">A0 (母杜邦線直插)</text>
+
+            <!-- Bottom caption -->
+            <text x="230" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#94a3b8">⚠️ 切勿直接焊在開關前的 B+，接在開關後才能關機零漏電！</text>
+          </svg>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:10px; font-size:0.84rem; color:#4c1d95;">
+          <div style="background:#ffffff; border:1px solid #e9d5ff; border-radius:10px; padding:10px 12px;">
+            <strong style="color:#6b21a8;">✅ 接法 A｜搭配快速接線分流（最推薦）</strong><br />
+            電阻一端直接併入「12mm 開關 ➔ VBUS」的正極快速接線孔；另一端焊母杜邦線直插左側第 2 孔 <code>A0</code>。
+          </div>
+          <div style="background:#ffffff; border:1px solid #e9d5ff; border-radius:10px; padding:10px 12px;">
+            <strong style="color:#6b21a8;">✅ 接法 B｜Y 字分岔母杜邦線</strong><br />
+            把開關來的紅線與電阻一腳焊在同一個母杜邦頭插 <code>VBUS</code>，電阻另一腳焊母杜邦線拉去插 <code>A0</code>。
+          </div>
+          <div style="background:#ffffff; border:1px solid #e9d5ff; border-radius:10px; padding:10px 12px;">
+            <strong style="color:#6b21a8;">💡 實測防呆小提醒</strong><br />
+            電阻<strong>無正負極</strong>但務必套熱縮套管絕緣！插電腦 Type-C 線時顯示 100% 是正常現象，拔線用電池開機即顯示真實電量。
+          </div>
+        </div>
+      </div>
+
       <div class="safety-grid">
         <div class="safety-item">
           <strong>🔥 焊接防燙守則</strong>
