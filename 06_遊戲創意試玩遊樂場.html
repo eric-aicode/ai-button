@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 合一單鍵遊戲試玩遊樂場｜AI 創意程式設計：按鈕無限城</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-grad: radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.22), transparent 36%), radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.22), transparent 38%), #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: #334155;
+      --accent: #38bdf8;
+      --accent-2: #c084fc;
+      --danger: #fb7185;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --btn-top: #f43f5e;
+      --btn-side: #9f1239;
+      --radius: 20px;
+      --font-display: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    }
+
+    /* Theme 2: Candy Macaron */
+    body.theme-candy {
+      --bg: #fff5f8;
+      --bg-grad: radial-gradient(circle at 15% 15%, rgba(244, 114, 182, 0.22), transparent 36%), radial-gradient(circle at 85% 12%, rgba(192, 132, 252, 0.2), transparent 36%), radial-gradient(circle at 50% 90%, rgba(251, 191, 36, 0.2), transparent 36%), #fff5f8;
+      --surface: #ffffff;
+      --surface-2: #fdf2f8;
+      --ink: #3b0764;
+      --muted: #7e22ce;
+      --line: #fbcfe8;
+      --accent: #ec4899;
+      --accent-2: #8b5cf6;
+      --danger: #e11d48;
+      --ok: #059669;
+      --warn: #d97706;
+      --btn-top: #fb7185;
+      --btn-side: #be185d;
+      --radius: 26px;
+    }
+
+    /* Theme 3: Retro 8-bit Arcade */
+    body.theme-retro {
+      --bg: #050505;
+      --bg-grad: repeating-linear-gradient(0deg, rgba(34, 197, 94, 0.06) 0px, rgba(34, 197, 94, 0.06) 2px, transparent 2px, transparent 4px), #050505;
+      --surface: #0a0f0a;
+      --surface-2: #121c12;
+      --ink: #4ade80;
+      --muted: #86efac;
+      --line: #22c55e;
+      --accent: #facc15;
+      --accent-2: #22c55e;
+      --danger: #ff3b30;
+      --ok: #4ade80;
+      --warn: #facc15;
+      --btn-top: #ef4444;
+      --btn-side: #7f1d1d;
+      --radius: 6px;
+      --font-display: ui-monospace, "Cascadia Mono", Consolas, "Noto Sans TC", monospace;
+    }
+
+    /* Theme 4: Classroom High-Contrast */
+    body.theme-classroom {
+      --bg: #f8fafc;
+      --bg-grad: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #334155;
+      --line: #cbd5e1;
+      --accent: #1d4ed8;
+      --accent-2: #0f766e;
+      --danger: #dc2626;
+      --ok: #047857;
+      --warn: #b45309;
+      --btn-top: #ef4444;
+      --btn-side: #991b1b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-display);
+      background: var(--bg-grad);
+      color: var(--ink);
+      min-height: 100vh;
+      line-height: 1.5;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--surface);
+      border-bottom: 2px solid var(--line);
+      padding: 10px 18px;
+    }
+
+    .topnav-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 0.98rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-btn {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Main layout */
+    .container {
+      max-width: 1180px;
+      margin: 16px auto 48px;
+      padding: 0 18px;
+    }
+
+    /* Theme Switcher Strip */
+    .theme-bar {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .t-pill {
+      appearance: none;
+      border: 2px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .t-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0f172a;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+    }
+
+    body.theme-classroom .t-pill.active,
+    body.theme-candy .t-pill.active {
+      color: #ffffff;
+    }
+
+    /* Workspace Split: Game Selector Left + Live Arcade Console Right */
+    .arcade-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Left 12-Game Menu */
+    .menu-panel {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .menu-group-label {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin: 6px 4px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .game-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .game-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .game-item:hover {
+      border-color: var(--accent);
+      transform: translateX(3px);
+    }
+
+    .game-item.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 900;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25);
+    }
+
+    body.theme-classroom .game-item.active,
+    body.theme-candy .game-item.active {
+      color: #ffffff;
+    }
+
+    .g-ico { font-size: 1.25rem; line-height: 1; flex-shrink: 0; }
+    .g-meta { min-width: 0; flex: 1; }
+    .g-name { display: block; font-size: 0.88rem; font-weight: 900; line-height: 1.25; }
+    .g-sub { display: block; font-size: 0.73rem; opacity: 0.8; }
+
+    /* Right Console Stage */
+    .console-panel {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .console-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .console-head h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rule-bar {
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Main Stage Viewport */
+    .stage-box {
+      width: 100%;
+      min-height: 360px;
+      border-radius: 16px;
+      border: 2px solid var(--line);
+      background: var(--surface-2);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .stage-box.shake {
+      animation: stageShake 0.35s ease;
+    }
+
+    @keyframes stageShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-8px, 4px); }
+      40% { transform: translate(8px, -4px); }
+      60% { transform: translate(-6px, -3px); }
+      80% { transform: translate(6px, 3px); }
+    }
+
+    #gameCanvas {
+      display: none;
+      width: 100%;
+      max-width: 720px;
+      height: 340px;
+      border-radius: 12px;
+    }
+
+    #domStage {
+      width: 100%;
+      max-width: 720px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 326px;
+    }
+
+    .big-num {
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .mid-text {
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .sub-pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      font-size: 0.86rem;
+      font-weight: 800;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 18px 22px;
+      width: 100%;
+      max-width: 600px;
+      font-size: 1.25rem;
+      font-weight: 900;
+    }
+
+    .float-merit {
+      position: absolute;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--warn);
+      pointer-events: none;
+      animation: meritUp 0.8s ease-out forwards;
+    }
+
+    @keyframes meritUp {
+      0% { transform: translateY(0) scale(0.9); opacity: 1; }
+      100% { transform: translateY(-75px) scale(1.25); opacity: 0; }
+    }
+
+    /* Giant Physical Arcade Button Simulator */
+    .controller-dock {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+    }
+
+    .giant-btn {
+      appearance: none;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      border: 6px solid #ffffff;
+      background: radial-gradient(circle at 32% 28%, #fda4af, var(--btn-top) 62%, var(--btn-side));
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 11px 0 var(--btn-side), 0 18px 34px rgba(244, 63, 94, 0.38);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .giant-btn.pressed {
+      transform: translateY(8px);
+      box-shadow: 0 3px 0 var(--btn-side), 0 6px 16px rgba(244, 63, 94, 0.35);
+      filter: brightness(1.12);
+    }
+
+    .dock-side {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 190px;
+    }
+
+    .kbd-hint {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .kbd-key {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-weight: 900;
+    }
+
+    .reset-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 920px) {
+      .arcade-layout { grid-template-columns: 1fr; }
+      .game-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .game-list { grid-template-columns: 1fr; }
+      .giant-btn { width: 126px; height: 126px; }
+    }
+  </style>
+</head>
+<body class="theme-cyber">
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="./index.html">🎮 按鈕無限城 ‧ 12 合一單鍵遊戲試玩遊樂場</a>
+      <div class="nav-links">
+        <a class="nav-btn" href="./index.html">🏠 首頁</a>
+        <a class="nav-btn" href="./04_無線傳輸的類型與應用.html">📡 單元四無線</a>
+        <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 回單元五煉金爐</a>
+        <button id="muteBtn" class="nav-btn" type="button" onclick="toggleMute()">🔊 音效：開</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 4-Theme Instant Switcher -->
+    <div class="theme-bar">
+      <div style="font-weight:900; font-size:0.92rem;">🎨 四大視覺風格即時換裝（全介面＋Canvas 同步變身！）</div>
+      <div class="theme-pills" id="themePills">
+        <button class="t-pill active" type="button" onclick="setTheme('cyber', this)">🌌 賽博霓虹</button>
+        <button class="t-pill" type="button" onclick="setTheme('candy', this)">🍬 可愛馬卡龍</button>
+        <button class="t-pill" type="button" onclick="setTheme('retro', this)">🕹️ 復古像素 8-bit</button>
+        <button class="t-pill" type="button" onclick="setTheme('classroom', this)">🏫 教室投影大字版</button>
+      </div>
+    </div>
+
+    <div class="arcade-layout">
+      <!-- Left: 12 Playable Games Menu -->
+      <aside class="menu-panel">
+        <div class="menu-group-label"><span>🏆 六大經典教學遊戲</span><span>6 款</span></div>
+        <div class="game-list" id="classicList"></div>
+        <div class="menu-group-label"><span>🎰 六大老虎機奇葩創意</span><span>6 款</span></div>
+        <div class="game-list" id="crazyList"></div>
+      </aside>
+
+      <!-- Right: Live Arcade Console -->
+      <section class="console-panel">
+        <div class="console-head">
+          <h1 id="gameTitle">⏱️ 十秒盲測停秒王</h1>
+          <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 去單元五生成同款 ESP8266 咒語 ➔</a>
+        </div>
+
+        <div class="rule-bar">
+          <span id="gameRule">操作說明載入中...</span>
+          <span id="gestureBadge" class="sub-pill">手勢：待機</span>
+        </div>
+
+        <!-- Stage (Canvas or Rich DOM depending on game) -->
+        <div id="stageBox" class="stage-box">
+          <canvas id="gameCanvas" width="720" height="340"></canvas>
+          <div id="domStage"></div>
+        </div>
+
+        <!-- Giant Simulated Physical Arcade Button -->
+        <div class="controller-dock">
+          <button
+            id="giantBtn"
+            class="giant-btn"
+            type="button"
+            onpointerdown="handleBtnDown(event)"
+            onpointerup="handleBtnUp(event)"
+            onpointercancel="handleBtnUp(event)"
+            onpointerleave="handleBtnLeave(event)">
+            <span style="font-size:2rem;">🔴</span>
+            <span>拍擊大按鈕</span>
+          </button>
+
+          <div class="dock-side">
+            <div class="kbd-hint">⌨️ 也可用鍵盤 <span class="kbd-key">空白鍵 Space</span> 模擬實體大按鈕！</div>
+            <div id="extraControls" style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="reset-btn" type="button" onclick="resetCurrentGame()">🔄 重新開始本局</button>
+              <button class="reset-btn" type="button" onclick="randomGame()">🎲 隨機換一款玩</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // ==================== 1. Web Audio Retro Buzzer Synth ====================
+    let audioCtx = null;
+    let isMuted = false;
+
+    function ensureAudio() {
+      if (!audioCtx && (window.AudioContext || window.webkitAudioContext)) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function beep(freq, ms, type, vol) {
+      if (isMuted) return;
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type || "square";
+      osc.frequency.value = freq;
+      gain.gain.value = vol || 0.08;
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      const now = audioCtx.currentTime;
+      osc.start(now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + (ms || 90) / 1000);
+      osc.stop(now + (ms || 90) / 1000 + 0.01);
+    }
+
+    function playVictory() {
+      [523, 659, 784, 1047].forEach(function (f, i) {
+        setTimeout(function () { beep(f, 110, "triangle", 0.11); }, i * 90);
+      });
+    }
+
+    function playBoom() {
+      [220, 160, 110, 75].forEach(function (f, i) {
+        setTimeout(function () { beep(f, 130, "sawtooth", 0.12); }, i * 65);
+      });
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("muteBtn").textContent = isMuted ? "🔇 音效：關" : "🔊 音效：開";
+    }
+
+    // ==================== 2. 4 Theme Palettes (for Canvas without CSS vars!) ====================
+    const THEMES = {
+      cyber: {
+        bg: "#0f172a", ground: "#334155", primary: "#38bdf8", secondary: "#c084fc",
+        accent: "#fde047", danger: "#fb7185", ok: "#34d399", text: "#f8fafc",
+        wheel: ["#38bdf8", "#818cf8", "#c084fc", "#f472b6", "#fb7185", "#fbbf24", "#34d399", "#2dd4bf"]
+      },
+      candy: {
+        bg: "#fff1f2", ground: "#f9a8d4", primary: "#ec4899", secondary: "#8b5cf6",
+        accent: "#f59e0b", danger: "#e11d48", ok: "#10b981", text: "#3b0764",
+        wheel: ["#f472b6", "#fb7185", "#fbbf24", "#34d399", "#38bdf8", "#a78bfa", "#f9a8d4", "#fdba74"]
+      },
+      retro: {
+        bg: "#050a05", ground: "#22c55e", primary: "#4ade80", secondary: "#facc15",
+        accent: "#facc15", danger: "#ff3b30", ok: "#4ade80", text: "#4ade80",
+        wheel: ["#22c55e", "#15803d", "#facc15", "#ca8a04", "#16a34a", "#84cc16", "#eab308", "#4ade80"]
+      },
+      classroom: {
+        bg: "#ffffff", ground: "#334155", primary: "#1d4ed8", secondary: "#0f766e",
+        accent: "#d97706", danger: "#dc2626", ok: "#047857", text: "#0f172a",
+        wheel: ["#2563eb", "#0891b2", "#059669", "#d97706", "#dc2626", "#7c3aed", "#db2777", "#4f46e5"]
+      }
+    };
+    let currentTheme = "cyber";
+
+    function setTheme(name, btnEl) {
+      currentTheme = name;
+      document.body.className = "theme-" + name;
+      document.querySelectorAll("#themePills .t-pill").forEach(function (b) { b.classList.remove("active"); });
+      if (btnEl) btnEl.classList.add("active");
+      beep(660, 70, "triangle", 0.07);
+      renderOnce();
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
+    }
+
+    // ==================== 3. 12 Games Catalog ====================
+    const GAMES = [
+      // 6 Classic Teaching Games
+      { id: "timelord", cat: "classic", icon: "⏱️", name: "十秒盲測停秒王", sub: "拍1下起跑・3秒後盲測", rule: "拍第 1 下開始計時（3 秒後數字隱藏進入盲測！），默數 10 秒拍第 2 下定格看誤差毫秒！", mode: "dom" },
+      { id: "quiz", cat: "classic", icon: "📚", name: "學科是非閃電戰", sub: "拍1下=O・連拍2下=X", rule: "單鍵二選一！看到題目後：拍 1 下＝對✅、420ms 內連拍 2 下＝錯❌（答對+1、答錯-1，0分保底）！", mode: "dom" },
+      { id: "dino", cat: "classic", icon: "🦖", name: "單鍵離線小恐龍", sub: "短按小跳・長按大跳", rule: "經典 60Hz 小恐龍！短按放開＝小跳、按住不放＝大跳，閃避仙人掌與翼龍！", mode: "canvas" },
+      { id: "wheel", cat: "classic", icon: "🎡", name: "班級幸運抽籤大轉盤", sub: "拍一下狂轉抽座號", rule: "拍一下實體大按鈕啟動高速轉盤抽 1～12 號幸運同學，減速答答聲超刺激！", mode: "canvas" },
+      { id: "stacker", cat: "classic", icon: "🏗️", name: "極限摩天疊疊樂", sub: "抓準時機切齊堆高", rule: "看準頂部移動方塊，拍一下切齊堆疊！完美對齊觸發 PERFECT 連擊加分！", mode: "canvas" },
+      { id: "bomb", cat: "classic", icon: "💣", name: "課堂炸彈傳球計時器", sub: "隨機倒數・越來越急", rule: "拍一下啟動不定時炸彈（6～14 秒隨機），邊傳球邊聽滴答加速，炸開抽問答題！", mode: "dom" },
+      // 6 Crazy Slot-Machine Ideas
+      { id: "boba", cat: "crazy", icon: "🧋", name: "十秒狂搖珍奶大賽", sub: "狂拍搖珍珠・50下封王", rule: "10 秒內瘋狂拍擊大按鈕猛搖珍奶杯！珍珠亂飛起泡，拍滿 50 下變身黃金珍珠王！", mode: "canvas" },
+      { id: "fish", cat: "crazy", icon: "🙏", name: "賽博電子木魚舒壓機", sub: "每拍功德+1・50下飛升", rule: "狂拍敲木魚累積功德！每拍 1 下飄出「功德 +1 ✨」，滿 50 下金光閃閃功德飛升！", mode: "dom" },
+      { id: "cat", cat: "crazy", icon: "🐱", name: "123木頭人：偷吃魚乾貓", sub: "綠燈狂拍・紅燈裝乖", rule: "魚店老闆背對（🟢綠燈）時狂拍偷吃魚乾！老闆一轉頭（🔴紅燈）敢拍就警報扣 3 分！", mode: "dom" },
+      { id: "balloon", cat: "crazy", icon: "🎈", name: "心跳吹氣球大爆炸", sub: "長按充氣・放開換下位", rule: "按住不放幫氣球打氣（越吹越大越危險！），適時放開拿分換下一位，吹破就爆炸！", mode: "canvas" },
+      { id: "ufo", cat: "crazy", icon: "🛸", name: "外星人抓乳牛（搶答）", sub: "拍1下O・雙擊X救乳牛", rule: "飛碟正在用光束吸走可愛乳牛🐄！答對是非題（拍1下✅／連拍2下❌）立刻發射雷射救回乳牛！", mode: "canvas" },
+      { id: "lunch", cat: "crazy", icon: "🍱", name: "暴走恐龍搶營養午餐", sub: "躲青椒🫑・吃雞腿🍗無敵", rule: "短按小跳／長按大跳躲過討厭的青椒🫑，吃空中香噴噴大雞腿🍗立刻 3 秒彩虹無敵暴衝！", mode: "canvas" }
+    ];
+
+    const QUIZ_BANK = [
+      { q: "Wemos D1 mini 的 14500 鋰電池正極應該接在 VBUS (5V)，而不是 3.3V？", a: true },
+      { q: "ESP8266 內建的 GPIO0 (D3) 在插電開機瞬間可以按著按鈕不放？", a: false },
+      { q: "SSE 的英文全名是 Server-Sent Events（伺服器推送事件）？", a: true },
+      { q: "使用 Wi-Fi SoftAP 熱點模式時，教室必須有超強對外網路才能連線？", a: false },
+      { q: "無源蜂鳴器可以用 tone() 演奏 Do-Mi-Sol 不同音高的旋律？", a: true },
+      { q: "在 ESP8266 的 loop() 裡大量使用 delay(5000) 會讓按鍵變得很靈敏？", a: false },
+      { q: "5mm LED 與電解電容都有分正負極，長腳通常是正極（＋）？", a: true },
+      { q: "100kΩ 電阻有分正負極，焊反了會立刻爆炸？", a: false },
+      { q: "透過 Web OTA (/update)，封盒後不用插 USB 線也能無線更新韌體？", a: true },
+      { q: "ESP-NOW 可以讓兩顆按鈕不透過路由器直接隔空極速互傳訊號？", a: true }
+    ];
+
+    const BOMB_QUESTIONS = [
+      "🎤 請說出今天學到最酷的一個硬體元件名稱！",
+      "🎤 如果給你一顆發光大按鈕，你最想拿來在班上做什麼？",
+      "🎤 請用 5 秒鐘示範你平常叫學生安靜的招牌表情！",
+      "🎤 說出兩個無線傳輸技術的名稱（例如 Wi-Fi、ESP-NOW、藍牙）！",
+      "🎤 為什麼我們要用 100kΩ 電阻接 A0？（提示：測什麼？）"
+    ];
+
+    // ==================== 4. Single-Button Input Engine (PRESS / RELEASE / DOUBLE / HOLD) ====================
+    let activeId = "timelord";
+    let btnIsDown = false;
+    let downAt = 0;
+    let doubleTapTimer = null;
+    let tapCountBuf = 0;
+    let holdTimer = null;
+    let holdFired = false;
+
+    function setGestureBadge(txt) {
+      document.getElementById("gestureBadge").textContent = txt;
+    }
+
+    function needsDoubleTap(id) {
+      return id === "quiz" || id === "ufo";
+    }
+
+    function handleBtnDown(e) {
+      if (e) e.preventDefault();
+      if (btnIsDown) return;
+      btnIsDown = true;
+      downAt = performance.now();
+      holdFired = false;
+      document.getElementById("giantBtn").classList.add("pressed");
+      setGestureBadge("手勢：🔴 按下 PRESS");
+
+      if (needsDoubleTap(activeId)) {
+        // Double-tap games decide on short vs double tap
+        beep(740, 50, "triangle", 0.06);
+        tapCountBuf++;
+        clearTimeout(doubleTapTimer);
+        if (tapCountBuf >= 2) {
+          tapCountBuf = 0;
+          setGestureBadge("手勢：⚡ 連拍雙擊 DOUBLE (選 ❌)");
+          onGameEvent("DOUBLE");
+        } else {
+          doubleTapTimer = setTimeout(function () {
+            tapCountBuf = 0;
+            setGestureBadge("手勢：👆 單擊 PRESS (選 ✅)");
+            onGameEvent("SINGLE");
+          }, 340);
+        }
+      } else {
+        onGameEvent("PRESS");
+      }
+
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(function () {
+        if (btnIsDown) {
+          holdFired = true;
+          setGestureBadge("手勢：🔥 長按 HOLD");
+          onGameEvent("HOLD");
+        }
+      }, 900);
+    }
+
+    function handleBtnUp(e) {
+      if (e) e.preventDefault();
+      if (!btnIsDown) return;
+      btnIsDown = false;
+      clearTimeout(holdTimer);
+      document.getElementById("giantBtn").classList.remove("pressed");
+      const dur = Math.round(performance.now() - downAt);
+      if (!needsDoubleTap(activeId)) {
+        setGestureBadge("手勢：⚪ 放開 RELEASE (" + dur + "ms)");
+      }
+      onGameEvent("RELEASE", dur);
+    }
+
+    function handleBtnLeave(e) {
+      if (btnIsDown) handleBtnUp(e);
+    }
+
+    window.addEventListener("keydown", function (e) {
+      if (e.code === "Space" && !e.repeat && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        handleBtnDown();
+      }
+    });
+    window.addEventListener("keyup", function (e) {
+      if (e.code === "Space" && document.activeElement.tagName !== "INPUT") {
+        e.preventDefault();
+        handleBtnUp();
+      }
+    });
+
+    // ==================== 5. Game State & Fixed 60Hz Loop ====================
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const domStage = document.getElementById("domStage");
+    const stageBox = document.getElementById("stageBox");
+
+    let G = {};
+    let lastFrameTime = performance.now();
+    let accMs = 0;
+    const FIXED_STEP = 1000 / 60;
+
+    function triggerShake() {
+      stageBox.classList.remove("shake");
+      void stageBox.offsetWidth;
+      stageBox.classList.add("shake");
+    }
+
+    function initGame(id) {
+      activeId = id;
+      clearTimeout(doubleTapTimer);
+      tapCountBuf = 0;
+      const meta = GAMES.find(function (x) { return x.id === id; });
+      document.getElementById("gameTitle").textContent = meta.icon + " " + meta.name;
+      document.getElementById("gameRule").textContent = meta.rule;
+      setGestureBadge("手勢：待機");
+
+      document.querySelectorAll(".game-item").forEach(function (el) {
+        el.classList.toggle("active", el.getAttribute("data-id") === id);
+      });
+
+      if (meta.mode === "canvas") {
+        canvas.style.display = "block";
+        domStage.style.display = "none";
+      } else {
+        canvas.style.display = "none";
+        domStage.style.display = "flex";
+      }
+
+      // Initialize per-game state
+      if (id === "timelord") {
+        G = { phase: "ready", start: 0, elapsed: 0, bestDiff: null, lockUntil: 0 };
+      } else if (id === "quiz") {
+        G = { idx: 0, score: 0, wrong: [], feedback: "", finished: false };
+      } else if (id === "dino" || id === "lunch") {
+        G = {
+          running: false, dead: false, deadAt: 0,
+          y: 255, vy: 0, groundY: 255,
+          obs: [], items: [], score: 0, hi: 0, speed: 6.2,
+          spawnT: 40, starTimer: 0
+        };
+      } else if (id === "wheel") {
+        G = {
+          items: ["1號", "2號", "3號", "4號", "5號", "6號", "7號", "8號", "9號", "10號", "11號", "12號"],
+          angle: 0, vel: 0, spinning: false, winner: "", lastTickIdx: -1
+        };
+      } else if (id === "stacker") {
+        G = {
+          running: false, dead: false,
+          blocks: [{ x: 260, w: 200 }],
+          curX: 120, curW: 200, dir: 1, speed: 4.5,
+          debris: [], score: 0, perfects: 0, msg: "拍一下開始疊 101 大樓！"
+        };
+      } else if (id === "bomb") {
+        G = { phase: "ready", explodeAt: 0, nextTick: 0, prompt: "", flash: false };
+      } else if (id === "boba") {
+        G = { phase: "ready", start: 0, left: 10.0, hits: 0, shakeX: 0, pearls: [], lockUntil: 0 };
+        for (let i = 0; i < 16; i++) {
+          G.pearls.push({ x: 310 + Math.random() * 100, y: 245 + Math.random() * 45, vx: 0, vy: 0 });
+        }
+      } else if (id === "fish") {
+        G = { merit: 0, squished: false, ascended: false };
+      } else if (id === "cat") {
+        G = { running: false, green: true, nextSwitch: 0, score: 0, caught: false, msg: "拍一下開始偷吃魚乾！" };
+      } else if (id === "balloon") {
+        G = { phase: "ready", size: 42, limit: 115 + Math.random() * 55, pumping: false, turns: 0, msg: "按住大按鈕吹氣球，放開換下一位！" };
+      } else if (id === "ufo") {
+        G = { idx: 0, saved: 0, abducted: 0, cowY: 255, beam: 0, laser: 0, feedback: "拍 1 下＝對✅、連拍 2 下＝錯❌ 救出乳牛！" };
+      }
+      renderOnce();
+    }
+
+    function resetCurrentGame() {
+      beep(520, 60, "triangle", 0.06);
+      initGame(activeId);
+    }
+
+    function randomGame() {
+      const others = GAMES.filter(function (g) { return g.id !== activeId; });
+      const pick = others[Math.floor(Math.random() * others.length)];
+      beep(780, 70, "triangle", 0.08);
+      initGame(pick.id);
+    }
+
+    // ==================== 6. Per-Game Event Handler ====================
+    function onGameEvent(type, dur) {
+      const now = performance.now();
+
+      if (activeId === "timelord" && type === "PRESS") {
+        if (now < G.lockUntil) return;
+        if (G.phase === "ready") {
+          G.phase = "run"; G.start = now; G.elapsed = 0;
+          beep(880, 90);
+        } else if (G.phase === "run") {
+          if (now - G.start < 200) return;
+          G.elapsed = (now - G.start) / 1000;
+          G.phase = "done";
+          G.lockUntil = now + 800;
+          const diff = Math.abs(G.elapsed - 10.0);
+          if (G.bestDiff === null || diff < G.bestDiff) G.bestDiff = diff;
+          if (diff < 0.35) playVictory(); else beep(620, 140);
+        } else {
+          G.phase = "ready"; G.elapsed = 0;
+          beep(520, 60);
+        }
+      }
+
+      else if (activeId === "quiz" && (type === "SINGLE" || type === "DOUBLE")) {
+        if (G.finished) { initGame("quiz"); return; }
+        const ans = (type === "SINGLE");
+        const q = QUIZ_BANK[G.idx];
+        if (ans === q.a) {
+          G.score++;
+          G.feedback = "✅ 答對了！+1 分！";
+          beep(980, 100, "triangle", 0.09);
+        } else {
+          G.score = Math.max(0, G.score - 1);
+          G.wrong.push(q.q + "（正解：" + (q.a ? "⭕ 對" : "❌ 錯") + "）");
+          G.feedback = "❌ 答錯扣 1 分（0 分保底）！";
+          beep(220, 160, "sawtooth", 0.09);
+          triggerShake();
+        }
+        G.idx++;
+        if (G.idx >= QUIZ_BANK.length) {
+          G.finished = true;
+          playVictory();
+        }
+      }
+
+      else if (activeId === "dino" || activeId === "lunch") {
+        if (type === "PRESS") {
+          if (G.dead) {
+            if (now - G.deadAt > 450) {
+              const oldHi = G.hi;
+              initGame(activeId);
+              G.hi = oldHi; G.running = true;
+              beep(680, 80);
+            }
+            return;
+          }
+          if (!G.running) G.running = true;
+          if (G.y >= G.groundY - 2) {
+            G.vy = -13.5;
+            beep(640, 70, "square", 0.06);
+          }
+        } else if (type === "RELEASE") {
+          // Variable jump height! Short tap = small hop
+          if (G.vy < -5.8) G.vy = -5.8;
+        }
+      }
+
+      else if (activeId === "wheel" && type === "PRESS") {
+        if (!G.spinning) {
+          G.spinning = true;
+          G.vel = 0.34 + Math.random() * 0.22;
+          G.winner = "";
+          beep(700, 90);
+        }
+      }
+
+      else if (activeId === "stacker" && type === "PRESS") {
+        if (G.dead) { initGame("stacker"); return; }
+        if (!G.running) {
+          G.running = true; G.msg = "抓準時機拍下去切齊！";
+          beep(600, 70);
+          return;
+        }
+        const prev = G.blocks[G.blocks.length - 1];
+        const left = Math.max(prev.x, G.curX);
+        const right = Math.min(prev.x + prev.w, G.curX + G.curW);
+        const overlap = right - left;
+        if (overlap <= 6) {
+          G.dead = true;
+          G.msg = "💥 沒對齊摔下去啦！共堆了 " + G.score + " 層（再拍重來）";
+          playBoom(); triggerShake();
+        } else {
+          let newX = left, newW = overlap;
+          if (Math.abs(G.curX - prev.x) < 10) {
+            G.perfects++;
+            newX = prev.x;
+            newW = Math.min(200, prev.w + 8);
+            G.msg = "✨ PERFECT 連擊 ×" + G.perfects + "！方塊回寬！";
+            beep(880 + G.perfects * 70, 110, "triangle", 0.1);
+          } else {
+            G.perfects = 0;
+            const cutX = G.curX < prev.x ? G.curX : right;
+            const cutW = G.curW - overlap;
+            G.debris.push({ x: cutX, y: 260 - Math.min(G.blocks.length, 6) * 26, w: cutW, vy: 0 });
+            G.msg = "🧱 切齊堆上第 " + (G.score + 1) + " 層！";
+            beep(560, 75);
+          }
+          G.blocks.push({ x: newX, w: newW });
+          G.score++;
+          G.curW = newW;
+          G.speed = Math.min(11, 4.5 + G.score * 0.35);
+          G.curX = (G.score % 2 === 0) ? 80 : 640 - newW;
+          G.dir = (G.score % 2 === 0) ? 1 : -1;
+        }
+      }
+
+      else if (activeId === "bomb" && type === "PRESS") {
+        if (G.phase === "ready" || G.phase === "boom") {
+          G.phase = "tick";
+          const sec = 6 + Math.random() * 8;
+          G.explodeAt = now + sec * 1000;
+          G.nextTick = now;
+          G.prompt = "";
+          beep(720, 90);
+        }
+      }
+
+      else if (activeId === "boba" && type === "PRESS") {
+        if (now < G.lockUntil) return;
+        if (G.phase === "ready" || G.phase === "done") {
+          G.phase = "run"; G.start = now; G.left = 10.0; G.hits = 1;
+        } else if (G.phase === "run") {
+          G.hits++;
+        }
+        G.shakeX = (G.hits % 2 === 0 ? 1 : -1) * 16;
+        G.pearls.forEach(function (p) {
+          p.vy = -5 - Math.random() * 8;
+          p.vx = (Math.random() - 0.5) * 9;
+        });
+        beep(520 + (G.hits % 12) * 45, 45, "triangle", 0.06);
+      }
+
+      else if (activeId === "fish" && type === "PRESS") {
+        G.merit++;
+        G.squished = true;
+        setTimeout(function () { G.squished = false; renderDom(); }, 110);
+        // Wooden fish knocking tone
+        beep(360, 55, "sine", 0.14);
+        setTimeout(function () { beep(240, 65, "triangle", 0.1); }, 18);
+        // Spawn floating +1 merit
+        const sp = document.createElement("div");
+        sp.className = "float-merit";
+        sp.textContent = G.merit % 10 === 0 ? "🌟 功德爆擊 +1 ✨" : "功德 +1 ✨";
+        sp.style.left = (38 + Math.random() * 24) + "%";
+        sp.style.top = "40%";
+        stageBox.appendChild(sp);
+        setTimeout(function () { sp.remove(); }, 820);
+        if (G.merit === 50) {
+          G.ascended = true;
+          playVictory();
+        }
+      }
+
+      else if (activeId === "cat" && type === "PRESS") {
+        if (!G.running) {
+          G.running = true; G.green = true; G.score = 0; G.caught = false;
+          G.nextSwitch = now + 1800 + Math.random() * 1800;
+          G.msg = "🟢 老闆背對！快狂拍偷吃魚乾！";
+          beep(760, 70);
+          return;
+        }
+        if (G.green) {
+          G.score++;
+          G.msg = "🐟 偷吃成功！魚乾 ＋1（目前 " + G.score + " 條）";
+          beep(840 + (G.score % 6) * 50, 55, "triangle", 0.07);
+        } else {
+          G.score = Math.max(0, G.score - 3);
+          G.caught = true;
+          G.msg = "🚨 喵嗚！被老闆抓包啦！扣 3 條魚乾！";
+          playBoom(); triggerShake();
+          setTimeout(function () { G.caught = false; }, 500);
+        }
+      }
+
+      else if (activeId === "balloon") {
+        if (type === "PRESS") {
+          if (G.phase === "pop") { initGame("balloon"); return; }
+          G.phase = "pump"; G.pumping = true;
+          G.msg = "💨 充氣中！覺得快爆就趕快放開！";
+        } else if (type === "RELEASE") {
+          if (G.phase === "pump" && G.pumping) {
+            G.pumping = false;
+            G.turns++;
+            G.msg = "😮‍💨 安全過關！已撐過 " + G.turns + " 輪，換下一位按住充氣！";
+            beep(880, 90, "triangle", 0.09);
+          }
+        }
+      }
+
+      else if (activeId === "ufo" && (type === "SINGLE" || type === "DOUBLE")) {
+        const ans = (type === "SINGLE");
+        const q = QUIZ_BANK[G.idx % QUIZ_BANK.length];
+        if (ans === q.a) {
+          G.saved++;
+          G.laser = 18;
+          G.cowY = 255;
+          G.feedback = "⚡ 雷射命中飛碟！成功救回乳牛 🐄（已救 " + G.saved + " 隻）";
+          beep(1040, 110, "triangle", 0.1);
+        } else {
+          G.abducted++;
+          G.beam = 25;
+          G.cowY = 120;
+          G.feedback = "🛸 答錯！乳牛被外星光束吸走啦！（正解：" + (q.a ? "⭕對" : "❌錯") + "）";
+          playBoom(); triggerShake();
+        }
+        G.idx++;
+      }
+
+      renderOnce();
+    }
+
+    // ==================== 7. Fixed 60Hz Physics Update ====================
+    function stepPhysics() {
+      const now = performance.now();
+
+      if (activeId === "timelord" && G.phase === "run") {
+        G.elapsed = (now - G.start) / 1000;
+      }
+
+      if ((activeId === "dino" || activeId === "lunch") && G.running && !G.dead) {
+        G.vy += 0.72;
+        G.y += G.vy;
+        if (G.y > G.groundY) { G.y = G.groundY; G.vy = 0; }
+
+        if (G.starTimer > 0) G.starTimer--;
+        G.score += 0.18;
+        G.speed = Math.min(11.5, 6.2 + G.score * 0.008);
+
+        G.spawnT--;
+        if (G.spawnT <= 0) {
+          const isHigh = Math.random() < 0.25 && G.score > 20;
+          G.obs.push({ x: 740, y: isHigh ? 205 : 258, w: 30, h: 36, high: isHigh });
+          if (activeId === "lunch" && Math.random() < 0.45) {
+            G.items.push({ x: 840, y: 165 + Math.random() * 35 });
+          }
+          G.spawnT = Math.max(36, 68 - G.score * 0.08) + Math.random() * 26;
+        }
+
+        for (let i = G.obs.length - 1; i >= 0; i--) {
+          const o = G.obs[i];
+          o.x -= G.speed;
+          if (o.x < -50) { G.obs.splice(i, 1); continue; }
+          // Hitbox
+          if (Math.abs(o.x - 105) < 26 && Math.abs(o.y - G.y) < 32) {
+            if (G.starTimer > 0) {
+              G.obs.splice(i, 1);
+              G.score += 10;
+              beep(1120, 60, "triangle", 0.08);
+            } else {
+              G.dead = true; G.deadAt = now;
+              if (Math.floor(G.score) > G.hi) G.hi = Math.floor(G.score);
+              playBoom(); triggerShake();
+            }
+          }
+        }
+
+        for (let j = G.items.length - 1; j >= 0; j--) {
+          const it = G.items[j];
+          it.x -= G.speed;
+          if (it.x < -40) { G.items.splice(j, 1); continue; }
+          if (Math.abs(it.x - 105) < 30 && Math.abs(it.y - G.y) < 36) {
+            G.items.splice(j, 1);
+            G.starTimer = 180; // 3 sec rainbow invincibility!
+            G.score += 20;
+            playVictory();
+          }
+        }
+      }
+
+      if (activeId === "wheel" && G.spinning) {
+        G.angle += G.vel;
+        G.vel *= 0.985;
+        const n = G.items.length;
+        const slice = (Math.PI * 2) / n;
+        const norm = (((-G.angle - Math.PI / 2) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const idx = Math.floor(norm / slice);
+        if (idx !== G.lastTickIdx) {
+          G.lastTickIdx = idx;
+          beep(520 + idx * 25, 25, "square", 0.04);
+        }
+        if (G.vel < 0.004) {
+          G.spinning = false;
+          G.vel = 0;
+          G.winner = G.items[idx];
+          playVictory();
+        }
+      }
+
+      if (activeId === "stacker" && G.running && !G.dead) {
+        G.curX += G.dir * G.speed;
+        if (G.curX < 40) { G.curX = 40; G.dir = 1; }
+        if (G.curX + G.curW > 680) { G.curX = 680 - G.curW; G.dir = -1; }
+        for (let i = G.debris.length - 1; i >= 0; i--) {
+          G.debris[i].vy += 0.6;
+          G.debris[i].y += G.debris[i].vy;
+          if (G.debris[i].y > 380) G.debris.splice(i, 1);
+        }
+      }
+
+      if (activeId === "bomb" && G.phase === "tick") {
+        const remain = G.explodeAt - now;
+        if (remain <= 0) {
+          G.phase = "boom";
+          G.prompt = BOMB_QUESTIONS[Math.floor(Math.random() * BOMB_QUESTIONS.length)];
+          playBoom(); triggerShake();
+        } else if (now >= G.nextTick) {
+          G.flash = !G.flash;
+          const interval = Math.max(95, Math.min(550, remain * 0.08));
+          G.nextTick = now + interval;
+          beep(remain < 2500 ? 1100 : 740, 45, "square", 0.07);
+        }
+      }
+
+      if (activeId === "boba") {
+        G.shakeX *= 0.78;
+        if (G.phase === "run") {
+          G.left = Math.max(0, 10.0 - (now - G.start) / 1000);
+          if (G.left <= 0) {
+            G.phase = "done";
+            G.lockUntil = now + 1000;
+            playVictory();
+          }
+        }
+        G.pearls.forEach(function (p) {
+          p.vy += 0.55;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.94;
+          if (p.x < 306) { p.x = 306; p.vx *= -0.6; }
+          if (p.x > 414) { p.x = 414; p.vx *= -0.6; }
+          if (p.y > 286) { p.y = 286; p.vy *= -0.4; }
+          if (p.y < 140) { p.y = 140; p.vy *= -0.5; }
+        });
+      }
+
+      if (activeId === "cat" && G.running && now >= G.nextSwitch) {
+        G.green = !G.green;
+        G.nextSwitch = now + (G.green ? (1400 + Math.random() * 1900) : (1000 + Math.random() * 1300));
+        G.msg = G.green ? "🟢 老闆轉回去了！快狂拍偷吃魚乾！" : "🔴 老闆盯著你！！手不准動！！";
+        beep(G.green ? 780 : 320, 80);
+      }
+
+      if (activeId === "balloon" && G.phase === "pump" && G.pumping) {
+        G.size += 0.95;
+        if (Math.floor(G.size) % 9 === 0) beep(260 + G.size * 3.5, 35, "sine", 0.06);
+        if (G.size >= G.limit) {
+          G.phase = "pop"; G.pumping = false;
+          G.msg = "💥 BOOM！氣球吹爆啦！恭喜中獎回答趣味題！（再拍重來）";
+          playBoom(); triggerShake();
+        }
+      }
+
+      if (activeId === "ufo") {
+        if (G.laser > 0) G.laser--;
+        if (G.beam > 0) G.beam--;
+        G.cowY += (255 - G.cowY) * 0.06;
+      }
+    }
+
+    // ==================== 8. Renderers (DOM + Canvas) ====================
+    function renderDom() {
+      if (activeId === "timelord") {
+        let big = "00.000", msg = "👆 拍第 1 下起跑！目標：10.000 秒";
+        if (G.phase === "run") {
+          big = G.elapsed < 3.0 ? G.elapsed.toFixed(3) : "??.???";
+          msg = G.elapsed < 3.0 ? "⏱️ 抓緊節奏！3 秒後畫面就要遮起來囉..." : "🙈 盲測模式啟動！靠第六感默數到 10 秒拍下去！";
+        } else if (G.phase === "done") {
+          big = G.elapsed.toFixed(3);
+          const diffMs = Math.round(Math.abs(G.elapsed - 10.0) * 1000);
+          msg = (diffMs <= 150 ? "👑 神級時間領主！" : diffMs <= 450 ? "🎉 超準！" : "😂 差一點點！") + " 誤差 " + diffMs + " ms（再拍重來）";
+        }
+        domStage.innerHTML =
+          '<div class="sub-pill">🎯 目標：10.000 秒' + (G.bestDiff !== null ? ' ‧ 最佳誤差 ' + Math.round(G.bestDiff * 1000) + ' ms' : '') + '</div>' +
+          '<div class="big-num">' + big + '</div>' +
+          '<div class="mid-text">' + msg + '</div>';
+      }
+
+      else if (activeId === "quiz") {
+        if (G.finished) {
+          const wHtml = G.wrong.length
+            ? '<div style="text-align:left;font-size:0.84rem;max-width:560px;background:var(--surface);padding:10px 14px;border-radius:12px;border:1px solid var(--line);"><strong>📌 錯題複習：</strong><br/>' + G.wrong.join("<br/>") + '</div>'
+            : '<div class="sub-pill">👑 太神啦！10 題全對零失誤！</div>';
+          domStage.innerHTML =
+            '<div class="big-num">🏆 ' + G.score + ' 分</div>' +
+            '<div class="mid-text">挑戰完成！拍一下重新開始</div>' + wHtml;
+        } else {
+          const q = QUIZ_BANK[G.idx];
+          domStage.innerHTML =
+            '<div class="sub-pill">第 ' + (G.idx + 1) + ' / ' + QUIZ_BANK.length + ' 題 ‧ 目前分數：' + G.score + '</div>' +
+            '<div class="quiz-card">' + q.q + '</div>' +
+            '<div class="mid-text" style="font-size:1rem;">👆 拍 1 下 ＝ ⭕ 對　｜　⚡ 連拍 2 下 ＝ ❌ 錯</div>' +
+            (G.feedback ? '<div class="sub-pill">' + G.feedback + '</div>' : '');
+        }
+      }
+
+      else if (activeId === "bomb") {
+        if (G.phase === "ready") {
+          domStage.innerHTML =
+            '<div style="font-size:4.5rem;">💣</div>' +
+            '<div class="mid-text">不定時炸彈傳球準備好了！</div>' +
+            '<div class="sub-pill">拍一下點燃引信，大家趕快傳按鈕！</div>';
+        } else if (G.phase === "tick") {
+          domStage.innerHTML =
+            '<div style="font-size:5rem; transform:scale(' + (G.flash ? 1.18 : 0.94) + '); transition:transform 0.08s;">' + (G.flash ? '🔥💣🔥' : '💣') + '</div>' +
+            '<div class="big-num" style="color:var(--danger);font-size:2.4rem;">滴答... 滴答... 快傳！</div>' +
+            '<div class="sub-pill">⚠️ 剩餘秒數已隱藏，隨時可能引爆！</div>';
+        } else {
+          domStage.innerHTML =
+            '<div class="big-num" style="color:var(--danger);">💥 BOOM！！</div>' +
+            '<div class="quiz-card">' + G.prompt + '</div>' +
+            '<div class="sub-pill">回答完畢後，拍一下開啟下一顆炸彈！</div>';
+        }
+      }
+
+      else if (activeId === "fish") {
+        const scale = G.squished ? "scale(1.12, 0.84)" : "scale(1)";
+        domStage.innerHTML =
+          '<div class="sub-pill">' + (G.ascended ? '👑 功德圓滿飛升模式啟動！' : '🙏 目標 50 功德解鎖飛升特效') + '</div>' +
+          '<div style="font-size:5.2rem; transform:' + scale + '; transition:transform 0.08s; filter:' + (G.ascended ? 'drop-shadow(0 0 22px gold)' : 'none') + ';">🪵</div>' +
+          '<div class="big-num">功德 ' + G.merit + '</div>' +
+          '<div class="mid-text">' + (G.ascended ? '✨ 佛光普照！老師您今天功德爆表啦！✨' : '拍一下按鈕叩叩積功德，超舒壓！') + '</div>';
+      }
+
+      else if (activeId === "cat") {
+        const boss = G.green ? "👨‍🍳（背對切菜中...）" : "😡👨‍🍳（轉頭緊盯！！）";
+        const cat = G.caught ? "🙀💥" : (G.green ? "🐱🐟" : "🐱😇");
+        domStage.innerHTML =
+          '<div class="sub-pill" style="background:' + (G.green ? '#10b981' : '#ef4444') + ';color:#fff;border:none;font-size:1rem;">' + boss + '</div>' +
+          '<div style="font-size:4.2rem;">' + cat + '</div>' +
+          '<div class="big-num">' + G.score + ' 條魚乾</div>' +
+          '<div class="mid-text">' + G.msg + '</div>';
+      }
+    }
+
+    function renderCanvas() {
+      const T = THEMES[currentTheme];
+      ctx.fillStyle = T.bg;
+      ctx.fillRect(0, 0, 720, 340);
+
+      if (activeId === "dino" || activeId === "lunch") {
+        // Ground
+        ctx.fillStyle = T.ground;
+        ctx.fillRect(0, 290, 720, 6);
+        // Score
+        ctx.fillStyle = T.text;
+        ctx.font = "900 22px 'Noto Sans TC', sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("SCORE " + Math.floor(G.score) + "  |  HI " + G.hi, 696, 36);
+        ctx.textAlign = "left";
+        if (G.starTimer > 0) {
+          ctx.fillStyle = T.accent;
+          ctx.fillText("🌈 雞腿無敵暴衝中！", 24, 36);
+        }
+        // Dino
+        ctx.save();
+        if (G.starTimer > 0) {
+          ctx.shadowColor = T.accent;
+          ctx.shadowBlur = 18;
+        }
+        ctx.font = "44px sans-serif";
+        ctx.fillText("🦖", 84, G.y + 32);
+        ctx.restore();
+        // Obstacles
+        ctx.font = "36px sans-serif";
+        G.obs.forEach(function (o) {
+          ctx.fillText(activeId === "lunch" ? (o.high ? "🥦" : "🫑") : (o.high ? "🦅" : "🌵"), o.x - 16, o.y + 28);
+        });
+        // Chicken legs (lunch mode)
+        G.items.forEach(function (it) {
+          ctx.fillText("🍗", it.x - 16, it.y + 24);
+        });
+
+        if (!G.running || G.dead) {
+          ctx.fillStyle = "rgba(15,23,42,0.68)";
+          drawRoundRect(ctx, 150, 105, 420, 110, 16);
+          ctx.fill();
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "center";
+          ctx.font = "900 26px 'Noto Sans TC', sans-serif";
+          ctx.fillText(G.dead ? "💥 撞到啦！得分 " + Math.floor(G.score) : (activeId === "lunch" ? "🍱 暴走恐龍搶午餐" : "🦖 單鍵小恐龍"), 360, 150);
+          ctx.font = "700 16px 'Noto Sans TC', sans-serif";
+          ctx.fillStyle = "#fde047";
+          ctx.fillText("短按小跳 ‧ 長按大跳 ‧ 拍一下立刻出發！", 360, 186);
+          ctx.textAlign = "left";
+        }
+      }
+
+      else if (activeId === "wheel") {
+        const cx = 240, cy = 172, r = 138;
+        const n = G.items.length;
+        const slice = (Math.PI * 2) / n;
+        for (let i = 0; i < n; i++) {
+          const a0 = G.angle + i * slice;
+          const a1 = a0 + slice;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, r, a0, a1);
+          ctx.closePath();
+          ctx.fillStyle = T.wheel[i % T.wheel.length];
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(a0 + slice / 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 15px 'Noto Sans TC', sans-serif";
+          ctx.textAlign = "right";
+          ctx.fillText(G.items[i], r - 14, 5);
+          ctx.restore();
+        }
+        // Center cap & top pointer
+        ctx.beginPath(); ctx.arc(cx, cy, 24, 0, Math.PI * 2); ctx.fillStyle = "#0f172a"; ctx.fill();
+        ctx.fillStyle = T.accent;
+        ctx.beginPath(); ctx.moveTo(cx, cy - r + 14); ctx.lineTo(cx - 14, cy - r - 14); ctx.lineTo(cx + 14, cy - r - 14); ctx.closePath(); ctx.fill();
+
+        // Right result panel
+        ctx.fillStyle = T.text;
+        ctx.textAlign = "center";
+        ctx.font = "900 22px 'Noto Sans TC', sans-serif";
+        ctx.fillText("🎡 班級幸運抽籤", 545, 110);
+        ctx.fillStyle = T.primary;
+        ctx.font = "900 54px 'Noto Sans TC', sans-serif";
+        ctx.fillText(G.winner || (G.spinning ? "旋轉中..." : "準備抽！"), 545, 190);
+        ctx.fillStyle = T.accent;
+        ctx.font = "800 16px 'Noto Sans TC', sans-serif";
+        ctx.fillText(G.winner ? "🎉 恭喜中獎！再拍抽下一位" : "👇 拍一下大按鈕開始轉盤", 545, 240);
+        ctx.textAlign = "left";
+      }
+
+      else if (activeId === "stacker") {
+        const visible = G.blocks.slice(-7);
+        const baseY = 290;
+        visible.forEach(function (b, idx) {
+          const y = baseY - idx * 28;
+          ctx.fillStyle = T.wheel[idx % T.wheel.length];
+          drawRoundRect(ctx, b.x, y, b.w, 24, 6);
+          ctx.fill();
+        });
+        if (!G.dead) {
+          const curY = baseY - visible.length * 28;
+          ctx.fillStyle = T.accent;
+          drawRoundRect(ctx, G.curX, curY, G.curW, 24, 6);
+          ctx.fill();
+        }
+        ctx.fillStyle = T.danger;
+        G.debris.forEach(function (d) {
+          ctx.fillRect(d.x, d.y, d.w, 20);
+        });
+        ctx.fillStyle = T.text;
+        ctx.font = "900 24px 'Noto Sans TC', sans-serif";
+        ctx.fillText("🏗️ 樓層：" + G.score, 22, 36);
+        ctx.font = "800 16px 'Noto Sans TC', sans-serif";
+        ctx.fillStyle = T.primary;
+        ctx.fillText(G.msg, 22, 66);
+      }
+
+      else if (activeId === "boba") {
+        const cx = 360 + G.shakeX;
+        const isGold = G.hits >= 50;
+        // Straw
+        ctx.fillStyle = isGold ? "#facc15" : T.primary;
+        drawRoundRect(ctx, cx - 10, 42, 20, 96, 6);
+        ctx.fill();
+        // Cup body
+        ctx.fillStyle = isGold ? "#fef08a" : "#fde68a";
+        ctx.strokeStyle = isGold ? "#eab308" : T.text;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(cx - 72, 118); ctx.lineTo(cx + 72, 118);
+        ctx.lineTo(cx + 56, 298); ctx.lineTo(cx - 56, 298);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Milk tea liquid level
+        const foam = Math.min(40, G.hits * 0.8);
+        ctx.fillStyle = isGold ? "#f59e0b" : "#d97706";
+        ctx.fillRect(cx - 58, 165 - foam * 0.5, 116, 128 + foam * 0.5);
+        // Cute face on cup
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(cx - 20, 195, 5, 0, Math.PI * 2); ctx.arc(cx + 20, 195, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(cx, 205, 10, 0, Math.PI); ctx.stroke();
+        // Bouncing pearls
+        ctx.fillStyle = isGold ? "#fef08a" : "#1e1b4b";
+        G.pearls.forEach(function (p) {
+          ctx.beginPath(); ctx.arc(p.x + G.shakeX * 0.6, p.y, 7.5, 0, Math.PI * 2); ctx.fill();
+        });
+        // HUD
+        ctx.fillStyle = T.text;
+        ctx.font = "900 26px 'Noto Sans TC', sans-serif";
+        ctx.fillText("⏱️ " + G.left.toFixed(1) + "s", 24, 42);
+        ctx.textAlign = "right";
+        ctx.fillStyle = isGold ? "#facc15" : T.primary;
+        ctx.fillText((isGold ? "👑 黃金珍珠王 " : "🧋 狂搖 ") + G.hits + " 下", 696, 42);
+        ctx.textAlign = "center";
+        ctx.font = "800 16px 'Noto Sans TC', sans-serif";
+        ctx.fillStyle = T.accent;
+        ctx.fillText(G.phase === "done" ? "🎉 時間到！共搖了 " + G.hits + " 下（再拍重來）" : "瘋狂狂拍大按鈕把珍珠搖飛起來！（滿 50 下變黃金杯）", 360, 328);
+        ctx.textAlign = "left";
+      }
+
+      else if (activeId === "balloon") {
+        const cx = 360, cy = 165;
+        if (G.phase !== "pop") {
+          const ratio = Math.min(1, (G.size - 42) / (G.limit - 42));
+          ctx.fillStyle = ratio > 0.72 ? T.danger : (ratio > 0.4 ? T.accent : T.primary);
+          ctx.beginPath(); ctx.arc(cx, cy, G.size, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 3; ctx.stroke();
+          // Cute scared face as it gets bigger!
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(cx - 16, cy - 8, 5, 0, Math.PI * 2); ctx.arc(cx + 16, cy - 8, 5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath();
+          if (ratio > 0.6) ctx.arc(cx, cy + 16, 9, 0, Math.PI * 2);
+          else ctx.arc(cx, cy + 6, 10, 0, Math.PI);
+          ctx.stroke();
+          // String
+          ctx.strokeStyle = T.text; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.moveTo(cx, cy + G.size); ctx.lineTo(cx, 300); ctx.stroke();
+        } else {
+          ctx.font = "72px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("💥🎈💥", cx, cy + 20);
+        }
+        ctx.fillStyle = T.text;
+        ctx.textAlign = "center";
+        ctx.font = "900 18px 'Noto Sans TC', sans-serif";
+        ctx.fillText(G.msg, 360, 326);
+        ctx.textAlign = "left";
+      }
+
+      else if (activeId === "ufo") {
+        const q = QUIZ_BANK[G.idx % QUIZ_BANK.length];
+        // UFO beam
+        ctx.fillStyle = G.beam > 0 ? "rgba(251,113,133,0.4)" : "rgba(56,189,248,0.18)";
+        ctx.beginPath(); ctx.moveTo(150, 88); ctx.lineTo(220, 88); ctx.lineTo(260, 290); ctx.lineTo(110, 290); ctx.closePath(); ctx.fill();
+        // UFO
+        ctx.font = "62px sans-serif"; ctx.fillText("🛸", 148, 92);
+        // Laser on correct answer
+        if (G.laser > 0) {
+          ctx.strokeStyle = "#fde047"; ctx.lineWidth = 8;
+          ctx.beginPath(); ctx.moveTo(320, 270); ctx.lineTo(185, 80); ctx.stroke();
+        }
+        // Cow
+        ctx.font = "54px sans-serif"; ctx.fillText("🐄", 156, G.cowY + 20);
+        // Right quiz box
+        ctx.fillStyle = T.text;
+        ctx.font = "900 18px 'Noto Sans TC', sans-serif";
+        ctx.fillText("🐄 已救回：" + G.saved + "  ｜  🛸 被吸走：" + G.abducted, 300, 52);
+        // Wrap question text
+        ctx.fillStyle = T.primary;
+        ctx.font = "900 20px 'Noto Sans TC', sans-serif";
+        const chars = q.q.split("");
+        let line = "", y = 120;
+        for (let i = 0; i < chars.length; i++) {
+          line += chars[i];
+          if (line.length >= 16 || i === chars.length - 1) {
+            ctx.fillText(line, 300, y);
+            line = ""; y += 32;
+          }
+        }
+        ctx.fillStyle = T.accent;
+        ctx.font = "800 15px 'Noto Sans TC', sans-serif";
+        ctx.fillText(G.feedback, 300, 280);
+      }
+    }
+
+    function renderOnce() {
+      const meta = GAMES.find(function (x) { return x.id === activeId; });
+      if (meta.mode === "canvas") renderCanvas();
+      else renderDom();
+    }
+
+    function loop(now) {
+      const dt = Math.min(100, now - lastFrameTime);
+      lastFrameTime = now;
+      accMs += dt;
+      while (accMs >= FIXED_STEP) {
+        stepPhysics();
+        accMs -= FIXED_STEP;
+      }
+      renderOnce();
+      requestAnimationFrame(loop);
+    }
+
+    // ==================== 9. Build Left Menu & Start ====================
+    function buildMenu() {
+      const cList = document.getElementById("classicList");
+      const zList = document.getElementById("crazyList");
+      GAMES.forEach(function (g) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-item";
+        btn.setAttribute("data-id", g.id);
+        btn.innerHTML = '<span class="g-ico">' + g.icon + '</span><span class="g-meta"><span class="g-name">' + g.name + '</span><span class="g-sub">' + g.sub + '</span></span>';
+        btn.onclick = function () { beep(640, 55, "triangle", 0.06); initGame(g.id); };
+        if (g.cat === "classic") cList.appendChild(btn);
+        else zList.appendChild(btn);
+      });
+    }
+
+    buildMenu();
+    initGame("timelord");
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

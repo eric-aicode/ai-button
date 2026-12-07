@@ -8,7 +8,8 @@
 🎬 **單元二硬體組裝影音專頁**：https://eric-aicode.github.io/ai-button/02_硬體製作與組裝教學.html  
 🛠️ **單元三 AIoT 環境建置手冊**：https://eric-aicode.github.io/ai-button/03_AIoT開發環境建置.html  
 📡 **單元四 無線傳輸與互動實驗室**：https://eric-aicode.github.io/ai-button/04_無線傳輸的類型與應用.html  
-✨ **單元五 Vibe Coding 無限創意**：https://eric-aicode.github.io/ai-button/05_VibeCoding無限創意.html
+✨ **單元五 Vibe Coding 無限創意**：https://eric-aicode.github.io/ai-button/05_VibeCoding無限創意.html  
+🎮 **12 合一單鍵遊戲試玩遊樂場（4 風格切換）**：https://eric-aicode.github.io/ai-button/06_遊戲創意試玩遊樂場.html
 
 ---
 
