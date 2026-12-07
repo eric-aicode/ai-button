@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《AI 創意程式設計：按鈕無限城》6 小時教師增能工作坊課程計畫表</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --morning: #d97706;
+      --morning-soft: #fffbeb;
+      --morning-border: #fde68a;
+      --afternoon: #0284c7;
+      --afternoon-soft: #f0f9ff;
+      --afternoon-border: #bae6fd;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top utility bar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+    }
+
+    .toolbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .toolbar-badge .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    /* Page wrapper */
+    .container {
+      max-width: 1020px;
+      margin: 16px auto 44px;
+      padding: 0 20px;
+    }
+
+    /* Compact Hero header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 18px 24px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.12);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -60px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(56, 189, 248, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: rgba(241, 245, 249, 0.9);
+      line-height: 1.5;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.82rem;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .meta-item strong {
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    /* Section cards */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #f1f5f9;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.92rem;
+      font-weight: 900;
+    }
+
+    .section-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Quick 5-unit overview strip */
+    .unit-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .unit-chip {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .unit-chip.am {
+      border-top: 3px solid var(--morning);
+    }
+
+    .unit-chip.pm {
+      border-top: 3px solid var(--afternoon);
+    }
+
+    .unit-chip-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .unit-chip-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    /* Schedule Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+      background: #fff;
+    }
+
+    thead th {
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 2px solid var(--line);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 16px;
+      border-bottom: 1px solid #eef2f7;
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .phase-row td {
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+    }
+
+    .phase-morning td {
+      background: var(--morning-soft);
+      color: #92400e;
+      border-top: 1px solid var(--morning-border);
+      border-bottom: 1px solid var(--morning-border);
+    }
+
+    .phase-afternoon td {
+      background: var(--afternoon-soft);
+      color: #075985;
+      border-top: 1px solid var(--afternoon-border);
+      border-bottom: 1px solid var(--afternoon-border);
+    }
+
+    .lunch-row td {
+      background: #f8fafc;
+      color: #475569;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 16px;
+      border-top: 1px dashed #cbd5e1;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .session-pill {
+      display: inline-block;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+
+    .pill-am {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pill-pm {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .time-text {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hours-text {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #64748b;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .unit-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+
+    .unit-subtitle {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .unit-desc {
+      margin: 0;
+      padding-left: 18px;
+      color: #334155;
+      font-size: 0.91rem;
+    }
+
+    .unit-desc li {
+      margin-bottom: 5px;
+    }
+
+    .unit-desc li:last-child {
+      margin-bottom: 0;
+    }
+
+    .outcome-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+
+    /* Goals & Host checklist */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .info-box h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 20px;
+      color: #334155;
+      font-size: 0.92rem;
+    }
+
+    .info-box li {
+      margin-bottom: 6px;
+    }
+
+    .info-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .highlight-strip {
+      margin-top: 16px;
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      color: #1e3a8a;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        padding: 16px 18px;
+      }
+      .unit-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .section {
+        padding: 22px 18px;
+      }
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .unit-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Print / PDF layout */
+    @page {
+      size: A4 portrait;
+      margin: 10mm 11mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 9.5pt;
+        line-height: 1.45;
+      }
+      .toolbar,
+      .toast,
+      .unit-strip {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .hero {
+        box-shadow: none;
+        border-radius: 10px;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .hero h1 {
+        font-size: 14.5pt;
+      }
+      .hero-sub {
+        font-size: 8.8pt;
+        margin-bottom: 8px;
+      }
+      .meta-bar {
+        padding-top: 8px;
+        gap: 6px;
+      }
+      .meta-item {
+        font-size: 8pt;
+        padding: 2px 7px;
+      }
+      .section {
+        box-shadow: none;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .section-header {
+        margin-bottom: 10px;
+        padding-bottom: 6px;
+      }
+      .section-title {
+        font-size: 11.5pt;
+      }
+      .table-wrap {
+        overflow: visible;
+      }
+      table {
+        min-width: 0;
+        width: 100%;
+      }
+      thead {
+        display: table-header-group;
+      }
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      thead th,
+      tbody td {
+        padding: 7px 9px;
+        font-size: 9pt;
+      }
+      .unit-title {
+        font-size: 9.8pt;
+        margin-bottom: 2px;
+      }
+      .unit-subtitle,
+      .unit-desc {
+        font-size: 8.5pt;
+      }
+      .unit-desc li {
+        margin-bottom: 2px;
+      }
+      .outcome-tag {
+        font-size: 8pt;
+        padding: 3px 7px;
+      }
+      .highlight-strip {
+        margin-top: 10px;
+        padding: 8px 12px;
+        font-size: 8.6pt;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .info-box {
+        padding: 10px 12px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .info-box h3 {
+        font-size: 9.5pt;
+        margin-bottom: 6px;
+      }
+      .info-box ul {
+        font-size: 8.5pt;
+      }
+      footer {
+        font-size: 8pt;
+        margin-top: 6px;
+      }
+      .phase-morning td,
+      .phase-afternoon td,
+      .pill-am,
+      .pill-pm,
+      .outcome-tag,
+      .highlight-strip,
+      .info-box {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部功能列（列印時自動隱藏） -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-badge">
+        <span class="dot"></span>
+        主辦單位專用｜研習課程計畫表
+      </div>
+      <div class="toolbar-actions">
+        <a class="btn" href="./index.html" style="text-decoration: none;">
+          🏠 回課程首頁
+        </a>
+        <button class="btn" type="button" onclick="copyPlainSchedule()">
+          📋 複製公文用純文字課表
+        </button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          🖨️ 列印 ／ 另存 A4 PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 主視覺標題區（精簡橫幅） -->
+    <header class="hero">
+      <div class="hero-top">
+        <h1>AI 創意程式設計：按鈕無限城</h1>
+        <span class="hero-eyebrow">跨領域教師增能工作坊 ‧ 全日 6 小時實作</span>
+      </div>
+      <p class="hero-sub">
+        從零完成物聯網硬體焊接組裝、AIoT 開發環境建置與無線傳輸實戰，透過 Vibe Coding 將一顆發光大按鈕化為無限跨科互動教具。
+      </p>
+      <div class="meta-bar">
+        <span class="meta-item"><strong>對象</strong>各領域教師（零基礎友善）</span>
+        <span class="meta-item"><strong>時數</strong>6 小時（五大核心單元）</span>
+        <span class="meta-item"><strong>載具</strong>ESP8266 ＋ 發光街機按鈕</span>
+        <span class="meta-item"><strong>產出</strong>實體互動按鈕 ＋ 原創 AI 遊戲</span>
+      </div>
+    </header>
+
+    <!-- 一、五大課程單元總覽與課表 -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="num">1</span>
+          課程單元名稱與時程規劃
+        </h2>
+        <span class="section-note">可直接用於研習公文、計畫書與全國教師在職進修網登錄</span>
+      </div>
+
+      <!-- 五大單元快速一覽 -->
+      <div class="unit-strip">
+        <div class="unit-chip am">
+          <div class="unit-chip-num"><span>單元一</span><span>0.5 hr</span></div>
+          <div class="unit-chip-name">按鈕無限城互動體驗與專案說明</div>
+        </div>
+        <div class="unit-chip am">
+          <div class="unit-chip-num"><span>單元二</span><span>2.5 hr</span></div>
+          <div class="unit-chip-name">物聯網基礎硬體製作與組裝</div>
+        </div>
+        <div class="unit-chip pm">
+          <div class="unit-chip-num"><span>單元三</span><span>1.0 hr</span></div>
+          <div class="unit-chip-name">AIoT 開發環境建置</div>
+        </div>
+        <div class="unit-chip pm">
+          <div class="unit-chip-num"><span>單元四</span><span>1.0 hr</span></div>
+          <div class="unit-chip-name">無線傳輸的類型與應用</div>
+        </div>
+        <div class="unit-chip pm">
+          <div class="unit-chip-num"><span>單元五</span><span>1.0 hr</span></div>
+          <div class="unit-chip-name">Vibe Coding 無限創意</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 17%;">單元與時間</th>
+              <th style="width: 28%;">課程單元名稱</th>
+              <th style="width: 37%;">教學重點與實作內容</th>
+              <th style="width: 18%;">階段成果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 上午場分隔列 -->
+            <tr class="phase-row phase-morning">
+              <td colspan="4">☀️ 上午場（09:00–12:00，3 小時）｜破冰體驗與物聯網硬體製作組裝</td>
+            </tr>
+
+            <!-- 單元一 -->
+            <tr>
+              <td>
+                <span class="session-pill pill-am">單元一</span>
+                <span class="time-text">09:00–09:30</span>
+                <span class="hours-text">0.5 小時</span>
+              </td>
+              <td>
+                <div class="unit-title">按鈕無限城互動體驗與專案說明</div>
+                <div class="unit-subtitle">成品破冰 PK ‧ 專題藍圖 ‧ 材料清點</div>
+              </td>
+              <td>
+                <ul class="unit-desc">
+                  <li>展示「按鈕無限城」單鍵多玩法成品並邀請現場分組試玩 PK</li>
+                  <li>說明課程整體架構：從實體機電製作邁向 AI 創意程式設計</li>
+                  <li>發放材料包並認識核心元件與全日實作安全守則</li>
+                </ul>
+              </td>
+              <td>
+                <span class="outcome-tag">建立專題全貌<br />確認材料包齊全</span>
+              </td>
+            </tr>
+
+            <!-- 單元二 -->
+            <tr>
+              <td>
+                <span class="session-pill pill-am">單元二</span>
+                <span class="time-text">09:30–12:00</span>
+                <span class="hours-text">2.5 小時（含中場休息）</span>
+              </td>
+              <td>
+                <div class="unit-title">物聯網基礎硬體製作與組裝</div>
+                <div class="unit-subtitle">元件認識 ‧ 電烙鐵焊接 ‧ 安全接線 ‧ 外殼組裝</div>
+              </td>
+              <td>
+                <ul class="unit-desc">
+                  <li>認識 Wemos D1 mini (ESP8266)、發光街機按鈕、微動開關、LED 與無源蜂鳴器極性</li>
+                  <li>電烙鐵安全操作教學、排針與元件導線焊接、熱縮套管絕緣防護</li>
+                  <li>完成右側五腳（D3–D7）免麵包板集中安全接線與軟體虛擬接地配置</li>
+                  <li>雷切外殼組裝理線、逐台電路安全健檢與焊接台斷電收尾</li>
+                </ul>
+              </td>
+              <td>
+                <span class="outcome-tag">完成專屬實體按鈕焊接與機構組裝</span>
+              </td>
+            </tr>
+
+            <!-- 午休 -->
+            <tr class="lunch-row">
+              <td colspan="4">🍱 12:00–13:00 午休時間（開放體驗展示機，並可預先完成 GitHub 帳號註冊）</td>
+            </tr>
+
+            <!-- 下午場分隔列 -->
+            <tr class="phase-row phase-afternoon">
+              <td colspan="4">🚀 下午場（13:00–16:00，3 小時）｜開發環境建置、無線應用與 AI 創意開發</td>
+            </tr>
+
+            <!-- 單元三 -->
+            <tr>
+              <td>
+                <span class="session-pill pill-pm">單元三</span>
+                <span class="time-text">13:00–14:00</span>
+                <span class="hours-text">1.0 小時</span>
+              </td>
+              <td>
+                <div class="unit-title">AIoT 開發環境建置</div>
+                <div class="unit-subtitle">軟體與元件安裝 ‧ GitHub 帳號 ‧ 硬體首燒驗收</div>
+              </td>
+              <td>
+                <ul class="unit-desc">
+                  <li>安裝 CH340 USB 驅動、Arduino IDE 與 ESP8266 開發板核心元件</li>
+                  <li>完成 GitHub 帳號申請登入與 AI 開發協作工具環境設定</li>
+                  <li>燒錄《按鈕聲光自檢程式》驗證按鍵、LED、蜂鳴器功能後正式封盒</li>
+                </ul>
+              </td>
+              <td>
+                <span class="outcome-tag">軟硬體環境全通<br />完成驗收封盒</span>
+              </td>
+            </tr>
+
+            <!-- 單元四 -->
+            <tr>
+              <td>
+                <span class="session-pill pill-pm">單元四</span>
+                <span class="time-text">14:00–15:00</span>
+                <span class="hours-text">1.0 小時</span>
+              </td>
+              <td>
+                <div class="unit-title">無線傳輸的類型與應用</div>
+                <div class="unit-subtitle">物聯網通訊比較 ‧ SoftAP 熱點 ‧ SSE 即時互動</div>
+              </td>
+              <td>
+                <ul class="unit-desc">
+                  <li>介紹常見物聯網無線傳輸類型與課堂應用情境（Wi-Fi AP／STA、HTTP、SSE 即時推播、Web OTA 無線更新，並對照藍牙／ESP-NOW 特性）</li>
+                  <li>拆解「按鍵非阻塞防彈跳 ➔ 免校網 SoftAP ➔ SSE 零延遲網頁互動」核心架構</li>
+                  <li>手機免裝 App 直連按鈕實測單鍵互動遊戲，並認識單鍵四種操作手勢</li>
+                </ul>
+              </td>
+              <td>
+                <span class="outcome-tag">理解無線傳輸架構<br />跑通無線網頁互動</span>
+              </td>
+            </tr>
+
+            <!-- 單元五 -->
+            <tr>
+              <td>
+                <span class="session-pill pill-pm">單元五</span>
+                <span class="time-text">15:00–16:00</span>
+                <span class="hours-text">1.0 小時</span>
+              </td>
+              <td>
+                <div class="unit-title">Vibe Coding 無限創意</div>
+                <div class="unit-subtitle">AI 萬用底座 ‧ 跨科單鍵遊戲創作 ‧ 實機發表</div>
+              </td>
+              <td>
+                <ul class="unit-desc">
+                  <li>導入「硬體鎖定＋遊戲開放」AI 萬用底座與四段式遊戲企劃提示詞心法</li>
+                  <li>依任教領域發想並指揮 AI 打造專屬單鍵遊戲／教具（節奏反應、街機動作、學科是非搶答、抽籤工具等）並實機測試與 GitHub 保存</li>
+                  <li>「按鈕無限城」實機互拍體驗、精選作品與提示詞交流分享</li>
+                </ul>
+              </td>
+              <td>
+                <span class="outcome-tag">完成原創跨科單鍵遊戲與成果交流</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="highlight-strip">
+        <strong>課程節奏設計說明：</strong>上午留足 2.5 小時專注進行物聯網硬體焊接、接線與外殼組裝，讓零焊接經驗教師也能從容完成；下午依序推進「AIoT 開發環境建置 ➔ 無線傳輸的類型與應用 ➔ Vibe Coding 無限創意」，循序漸進完成屬於自己的跨科實體互動作品。
+      </div>
+    </section>
+
+    <!-- 二、課程特色與主辦單位協辦事項參考 -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="num">2</span>
+          課程特色與主辦單位協辦事項參考
+        </h2>
+        <span class="section-note">協助承辦單位快速規劃場地、設備與研習通知</span>
+      </div>
+
+      <div class="two-col">
+        <div class="info-box">
+          <h3>✨ 課程核心亮點（適用公文／宣傳文案）</h3>
+          <ul>
+            <li><strong>零基礎友善：</strong>無須焊接或寫程式背景，透過結構化步驟與 AI 協作，各領域教師皆可上手。</li>
+            <li><strong>免校網即開即玩：</strong>按鈕內建離線無線熱點（SoftAP），學生使用手機或平板免裝 App 即可互動。</li>
+            <li><strong>一鍵跨科無限延伸：</strong>可靈活應用於國英數自社是非搶答、體適能反應測試、班級抽籤與街機小遊戲。</li>
+            <li><strong>實品與雲端雙成果：</strong>結業可帶回親手製作的發光實體按鈕、完整教材與個人 GitHub 專案成果。</li>
+          </ul>
+        </div>
+
+        <div class="info-box">
+          <h3>🛠️ 建議場地與學員行前準備</h3>
+          <ul>
+            <li><strong>場地需求：</strong>通風良好教室（上午焊接實作）、充足電源插座與延長線（供電烙鐵與筆電使用）、投影設備與音響。</li>
+            <li><strong>網路環境：</strong>下午軟體安裝、GitHub 註冊與 AI 工具操作需穩定 Wi-Fi（現場另備離線安裝隨身碟備援）。</li>
+            <li><strong>學員自備：</strong>個人筆電（Windows／Mac 皆可，附充電器）與可連 Wi-Fi 之手機或平板（測試互動網頁用）。</li>
+            <li><strong>行前提醒：</strong>建議學員先準備常用電子信箱，利於下午快速完成 GitHub 與 AI 工具帳號認證。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      《AI 創意程式設計：按鈕無限城》教師增能工作坊課程計畫表 ‧ 支援一鍵複製純文字課表與 A4 列印匯出 PDF
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">✅ 已複製公文用純文字課表，可直接貼上使用！</div>
+
+  <script>
+    function copyPlainSchedule() {
+      const text = [
+        "課程名稱：AI 創意程式設計：按鈕無限城（6 小時全日教師增能工作坊）",
+        "研習對象：各領域教師（零焊接、零程式基礎友善）",
+        "",
+        "【上午場 09:00–12:00】",
+        "09:00–09:30（0.5小時）單元一：按鈕無限城互動體驗與專案說明",
+        "09:30–12:00（2.5小時）單元二：物聯網基礎硬體製作與組裝",
+        "",
+        "【午休時間】12:00–13:00",
+        "",
+        "【下午場 13:00–16:00】",
+        "13:00–14:00（1.0小時）單元三：AIoT 開發環境建置",
+        "14:00–15:00（1.0小時）單元四：無線傳輸的類型與應用",
+        "15:00–16:00（1.0小時）單元五：Vibe Coding 無限創意"
+      ].join("\n");
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(function () {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast();
+      } catch (e) {
+        alert("請手動複製課表文字");
+      }
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer = null;
+    function showToast() {
+      const el = document.getElementById("toast");
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        el.classList.remove("show");
+      }, 2600);
+    }
+  </script>
+</body>
+</html>

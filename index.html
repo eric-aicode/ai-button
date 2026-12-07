@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 創意程式設計：按鈕無限城｜課程入口首頁</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-soft: #eff6ff;
+      --morning: #d97706;
+      --morning-soft: #fffbeb;
+      --afternoon: #0284c7;
+      --afternoon-soft: #f0f9ff;
+      --teal: #0f766e;
+      --teal-soft: #f0fdfa;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 20px;
+    }
+
+    .topnav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .brand-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .nav-btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .nav-btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1060px;
+      margin: 22px auto 56px;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 32px;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      right: -70px;
+      top: -90px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #e0f2fe;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: rgba(241, 245, 249, 0.92);
+      font-size: 0.96rem;
+      max-width: 740px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: all 0.18s ease;
+    }
+
+    .cta-white {
+      background: #ffffff;
+      color: var(--primary-dark);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+    }
+
+    .cta-white:hover {
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .cta-ghost {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .cta-ghost:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-head span {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Quick Resource Cards */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .res-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .res-card.active-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.12);
+    }
+
+    .res-card.coming {
+      opacity: 0.78;
+      background: #fafcff;
+    }
+
+    .res-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .res-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      background: var(--primary-soft);
+    }
+
+    .status-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .status-ready {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border: 1px solid #99f6e4;
+    }
+
+    .status-soon {
+      background: #f1f5f9;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+    }
+
+    .res-card h3 {
+      margin: 4px 0 0;
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .res-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .res-link-text {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    /* 5-Unit Roadmap */
+    .unit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary);
+    }
+
+    .unit-card.am {
+      border-left-color: var(--morning);
+    }
+
+    .unit-card.pm {
+      border-left-color: var(--afternoon);
+    }
+
+    .unit-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .unit-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .u-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .u-pill-am {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .u-pill-pm {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .u-time {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .unit-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .unit-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: #334155;
+    }
+
+    /* Hardware Pinout Card */
+    .pin-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pin-box {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .pin-box.warn {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .pin-code {
+      display: inline-block;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #fff;
+      background: #0f172a;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+    }
+
+    .pin-gpio {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pin-role {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .pin-note {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #92400e;
+      background: #fffbeb;
+      border-left: 4px solid #d97706;
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 900px) {
+      .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 22px 20px;
+      }
+      .resource-grid,
+      .unit-list,
+      .pin-grid {
+        grid-template-columns: 1fr;
+      }
+      .unit-card.full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="./">
+        <span class="brand-icon">⚡</span>
+        <span>AI 創意程式設計：按鈕無限城</span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-btn nav-btn-primary" href="./00_主辦單位課程計畫表.html">📋 主辦單位課程計畫表</a>
+        <a class="nav-btn" href="https://github.com/eric-aicode/ai-button" target="_blank" rel="noopener">💻 GitHub 儲存庫</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-badge">6 小時全日教師增能工作坊 ‧ 教材與程式總入口</div>
+      <h1>AI 創意程式設計：按鈕無限城</h1>
+      <p>
+        結合「機電焊接組裝 ✕ AIoT 環境建置 ✕ 無線傳輸應用 ✕ Vibe Coding 創意開發」，帶領各領域零基礎教師親手打造一顆發光街機大按鈕，並用 AI 創造無限種跨科課堂互動遊戲。
+      </p>
+      <div class="hero-actions">
+        <a class="cta cta-white" href="./00_主辦單位課程計畫表.html">📋 開啟主辦單位課程計畫表（可列印 A4）</a>
+        <a class="cta cta-ghost" href="https://github.com/eric-aicode/ai-button/blob/main/00_%E8%AA%B2%E7%A8%8B%E8%A6%8F%E5%8A%83%E8%88%87%E6%95%99%E5%AD%B8%E5%A4%A7%E7%B6%B1.md" target="_blank" rel="noopener">📘 檢視完整教學大綱</a>
+      </div>
+    </header>
+
+    <!-- 教材資源快速入口 -->
+    <section class="section">
+      <div class="section-head">
+        <h2>🗂️ 課程資源與文件入口</h2>
+        <span>本入口頁將隨課程建置進度持續更新各單元講義與程式碼</span>
+      </div>
+      <div class="resource-grid">
+        <a class="res-card active-card" href="./00_主辦單位課程計畫表.html">
+          <div class="res-top">
+            <span class="res-icon">📋</span>
+            <span class="status-pill status-ready">已就緒</span>
+          </div>
+          <h3>主辦單位課程計畫表</h3>
+          <p>五大單元時程表、一鍵複製公文純文字課表、支援 A4 列印匯出 PDF。</p>
+          <span class="res-link-text">立即開啟 ➔</span>
+        </a>
+
+        <a class="res-card active-card" href="https://github.com/eric-aicode/ai-button/blob/main/00_%E8%AA%B2%E7%A8%8B%E8%A6%8F%E5%8A%83%E8%88%87%E6%95%99%E5%AD%B8%E5%A4%A7%E7%B6%B1.md" target="_blank" rel="noopener">
+          <div class="res-top">
+            <span class="res-icon">📘</span>
+            <span class="status-pill status-ready">已就緒</span>
+          </div>
+          <h3>完整教學大綱與流程</h3>
+          <p>詳列上下午分段節奏、硬體安全規格、現場防卡關設計與專案目錄藍圖。</p>
+          <span class="res-link-text">前往 GitHub 閱讀 ➔</span>
+        </a>
+
+        <div class="res-card coming">
+          <div class="res-top">
+            <span class="res-icon">🔧</span>
+            <span class="status-pill status-soon">建置中</span>
+          </div>
+          <h3>焊接組裝 ＆ 環境建置手冊</h3>
+          <p>單元二焊接與 D3–D7 接線圖解 SOP、單元三驅動／ESP8266／GitHub 安裝指南。</p>
+        </div>
+
+        <div class="res-card coming">
+          <div class="res-top">
+            <span class="res-icon">🚀</span>
+            <span class="status-pill status-soon">建置中</span>
+          </div>
+          <h3>階段式教學程式 ＆ AI 提示詞卡</h3>
+          <p>Stage 1 自檢、Stage 2 無線 SSE、Stage 3 AI 萬用底座與零基礎詠唱配方。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 五大單元學習地圖 -->
+    <section class="section">
+      <div class="section-head">
+        <h2>🗺️ 五大核心單元學習地圖（全日 6 小時）</h2>
+        <span>上午 3 小時專心造機 ➔ 下午 3 小時建環境、懂無線、玩 AI 創意</span>
+      </div>
+      <div class="unit-list">
+        <div class="unit-card am">
+          <div class="unit-meta">
+            <span class="u-pill u-pill-am">單元一 ‧ 上午</span>
+            <span class="u-time">09:00–09:30（0.5 小時）</span>
+          </div>
+          <h3>按鈕無限城互動體驗與專案說明</h3>
+          <p>成品試玩 PK 破冰、課程藍圖導覽、發放材料包並清點電子與雷切外殼元件。</p>
+        </div>
+
+        <div class="unit-card am">
+          <div class="unit-meta">
+            <span class="u-pill u-pill-am">單元二 ‧ 上午</span>
+            <span class="u-time">09:30–12:00（2.5 小時）</span>
+          </div>
+          <h3>物聯網基礎硬體製作與組裝</h3>
+          <p>元件極性認識、電烙鐵安全焊接、熱縮套管絕緣、D3–D7 免麵包板接線、雷切外殼組裝與電路健檢。</p>
+        </div>
+
+        <div class="unit-card pm">
+          <div class="unit-meta">
+            <span class="u-pill u-pill-pm">單元三 ‧ 下午</span>
+            <span class="u-time">13:00–14:00（1.0 小時）</span>
+          </div>
+          <h3>AIoT 開發環境建置</h3>
+          <p>安裝 CH340 驅動與 ESP8266 核心、申請 GitHub 與設定 AI 協作工具、燒錄聲光自檢程式並正式封盒。</p>
+        </div>
+
+        <div class="unit-card pm">
+          <div class="unit-meta">
+            <span class="u-pill u-pill-pm">單元四 ‧ 下午</span>
+            <span class="u-time">14:00–15:00（1.0 小時）</span>
+          </div>
+          <h3>無線傳輸的類型與應用</h3>
+          <p>認識物聯網無線傳輸型態與教學情境，拆解「防彈跳 ➔ SoftAP 離線熱點 ➔ SSE 即時網頁」與單鍵四手勢。</p>
+        </div>
+
+        <div class="unit-card pm full">
+          <div class="unit-meta">
+            <span class="u-pill u-pill-pm">單元五 ‧ 下午</span>
+            <span class="u-time">15:00–16:00（1.0 小時）</span>
+          </div>
+          <h3>Vibe Coding 無限創意</h3>
+          <p>透過「硬體鎖定＋遊戲開放」AI 萬用底座與四段式提示詞心法，創作專屬跨科單鍵互動遊戲並實機體驗與分享。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 硬體接線速查 -->
+    <section class="section">
+      <div class="pin-card">
+        <div class="section-head" style="margin-bottom: 4px;">
+          <h2>🔌 硬體統一接線速查（Wemos D1 mini 右側五腳集中接法）</h2>
+          <span>免麵包板 ‧ 軟體虛擬接地</span>
+        </div>
+        <div class="pin-grid">
+          <div class="pin-box warn">
+            <span class="pin-code">D3</span>
+            <span class="pin-gpio">GPIO0</span>
+            <div class="pin-role">微動開關訊號<br />(INPUT_PULLUP)</div>
+          </div>
+          <div class="pin-box">
+            <span class="pin-code">D4</span>
+            <span class="pin-gpio">GPIO2</span>
+            <div class="pin-role">按鈕 ＆ LED<br />共負極虛擬接地</div>
+          </div>
+          <div class="pin-box">
+            <span class="pin-code">D5</span>
+            <span class="pin-gpio">GPIO14</span>
+            <div class="pin-role">街機按鈕 LED<br />正極 (＋)</div>
+          </div>
+          <div class="pin-box">
+            <span class="pin-code">D6</span>
+            <span class="pin-gpio">GPIO12</span>
+            <div class="pin-role">無源蜂鳴器<br />正極 (＋)</div>
+          </div>
+          <div class="pin-box">
+            <span class="pin-code">D7</span>
+            <span class="pin-gpio">GPIO13</span>
+            <div class="pin-role">無源蜂鳴器<br />負極虛擬接地</div>
+          </div>
+        </div>
+        <div class="pin-note">
+          ⚠️ <strong>安全提醒：</strong><code>D3 (GPIO0)</code> 為 ESP8266 硬體燒錄啟動腳位，插電開機時請勿按住按鈕；編譯開發板一律使用標準預設 <code>LOLIN(WEMOS) D1 R2 &amp; mini</code>（不可修改 MMU 設定）。
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      AI 創意程式設計：按鈕無限城 ‧ GitHub Pages 課程入口網站 ‧
+      <a href="https://github.com/eric-aicode/ai-button" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700;">eric-aicode/ai-button</a>
+    </footer>
+  </main>
+
+</body>
+</html>

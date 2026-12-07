@@ -1,0 +1,8 @@
+# Build & temporary files
+build/
+*.bin.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
