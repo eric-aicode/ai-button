@@ -591,9 +591,9 @@
     <!-- Hero -->
     <header class="hero">
       <div>
-        <span class="hero-badge">🚀 下午場 ‧ 單元三（13:00–14:00）‧ 先 GitHub 後 Antigravity</span>
+        <span class="hero-badge">🚀 下午場 ‧ 單元三（13:00–14:00）‧ 從無到有建置自己的第一個專案</span>
         <h1>AIoT 開發環境建置 ＆ 首次燒錄驗收</h1>
-        <p>跟著以下 5 大關卡走完「驅動 ➔ 0 Token 編譯環境 ➔ GitHub ➔ Antigravity ➔ Stage 1 聲光自檢」，三合一驗收全過就能安心鎖螺絲封盒！</p>
+        <p>不複製現成專案包！從一張白紙起步，走完「驅動 ➔ 自建 GitHub 倉庫 ➔ 0 Token 裝 ESP8266 ➔ Antigravity 從零生成第一支程式 ➔ 聲光驗收封盒」！</p>
       </div>
       <!-- Cute ESP8266 Chip Robot -->
       <div aria-hidden="true">
@@ -617,8 +617,8 @@
     <div class="token-banner">
       <div class="token-icon">💎</div>
       <div>
-        <strong>省 Token 黃金法則：環境安裝與編譯燒錄「全程 0 Token」！</strong>
-        <span>千萬不要請 AI 幫你慢慢裝驅動、裝 ESP8266 核心或執行燒錄！全部交給我們準備好的<strong>一鍵批次檔（.bat）</strong>處理，把 100% 寶貴的 AI 額度保留給下午最精彩的「Vibe Coding 創意遊戲創作」！</span>
+        <strong>省 Token 黃金法則：環境安裝與編譯指令「全程 0 Token」！</strong>
+        <span>不要請 AI 幫你慢慢裝驅動或裝 ESP8266 核心！底層環境直接複製下方指令（或跑隨身碟安裝包）<strong>0 Token 搞定</strong>，把 100% 寶貴的 AI 額度保留給「從無到有寫出自己的第一支按鈕程式與創意遊戲」！</span>
       </div>
     </div>
 
@@ -659,33 +659,35 @@
         </div>
       </article>
 
-      <!-- Step 2: GitHub FIRST -->
+      <!-- Step 2: GitHub FIRST (From Scratch!) -->
       <article id="step-2" class="step-card">
         <div class="step-head">
           <div class="step-left">
             <span class="step-num">關卡 2</span>
-            <h2>🐙 先搞定 GitHub 帳號 ＆ 下載課程專案包</h2>
+            <h2>🐙 註冊 GitHub ＆ 親手建立自己的空白專案</h2>
           </div>
-          <span class="token-pill">💎 0 Token ‧ 先 GitHub</span>
+          <span class="token-pill">💎 0 Token ‧ 從無到有</span>
         </div>
         <div class="step-body">
           <div class="callout info">
-            💡 <strong>為什麼先教 GitHub 再開 Antigravity？</strong>註冊 GitHub 常需收 Email 驗證碼與人機驗證，先過關就不會打斷下午創作心流；而且我們能直接從 GitHub 把「課程教材包＋一鍵工具」整包帶回家，下午做完作品也能存回自己的雲端書櫃！
+            💡 <strong>為什麼先教 GitHub、而且不複製別人專案包？</strong>自己從零建立倉庫與空白資料夾，才能真正學會 GitHub（雲端版本備份 ＋ 免費個人展示網站 GitHub Pages），下午所有程式碼都是 100% 屬於您自己的作品！
           </div>
           <ol>
-            <li>點開下方 GitHub 網站，登入或註冊個人帳號（完成 Email 驗證碼）。</li>
-            <li>前往本課程儲存庫 <code>eric-aicode/ai-button</code>，點綠色按鈕 <strong><code>&lt;&gt; Code</code> ➔ <code>Download ZIP</code></strong>（或已安裝 Git 者可直接 <code>git clone</code>）。</li>
-            <li>將壓縮包解壓縮到乾淨的本機資料夾（例如 <strong><code>D:\ai-button</code></strong> 或桌面，建議避開雲端硬碟同步資料夾以免編譯卡檔）。</li>
+            <li>點開下方 GitHub 網站，註冊或登入個人帳號（完成 Email 驗證碼）。</li>
+            <li>登入後點右上角 <strong><code>+</code> ➔ <code>New repository</code></strong>，建立自己的第一個儲存庫：
+              <ul>
+                <li>Repository name 填入英文名稱（例如 <code>my-ai-button</code>）</li>
+                <li>權限選擇 <strong>Public</strong>（免費啟用 GitHub Pages 必選）</li>
+                <li>下方 README / .gitignore 皆先<strong>不勾選</strong>，按下 <strong>Create repository</strong>。</li>
+              </ul>
+            </li>
+            <li>回到自己電腦的本機磁碟（如 <strong><code>D:\my-ai-button</code></strong> 或桌面），親手<strong>新建一個完全空白的資料夾</strong>（避開雲端同步磁碟以免編譯鎖檔）。</li>
           </ol>
           <div class="action-row">
             <a class="link-btn dark" href="https://github.com/signup" target="_blank" rel="noopener">🐙 註冊／登入 GitHub</a>
-            <a class="link-btn" href="https://github.com/eric-aicode/ai-button" target="_blank" rel="noopener">📦 前往課程儲存庫下載範本</a>
+            <a class="link-btn" href="https://github.com/new" target="_blank" rel="noopener">➕ 建立我的新儲存庫 (New Repository)</a>
           </div>
-          <div class="code-box">
-            <code>git clone https://github.com/eric-aicode/ai-button.git</code>
-            <button class="copy-mini" type="button" onclick="copyText('git clone https://github.com/eric-aicode/ai-button.git')">複製指令</button>
-          </div>
-          <button class="done-btn" type="button" onclick="toggleStep(2)">⬜ 完成關卡 2（GitHub 登入 OK ＋ 教材已解壓縮！）</button>
+          <button class="done-btn" type="button" onclick="toggleStep(2)">⬜ 完成關卡 2（已建好自己的 GitHub 倉庫與空白資料夾！）</button>
         </div>
       </article>
 
@@ -694,61 +696,88 @@
         <div class="step-head">
           <div class="step-left">
             <span class="step-num">關卡 3</span>
-            <h2>🛠️ 一鍵安裝 ESP8266 編譯環境（免開 AI）</h2>
+            <h2>🛠️ 0 Token 安裝 ESP8266 編譯環境（免開 AI）</h2>
           </div>
-          <span class="token-pill">💎 0 Token ‧ 一鍵自動化</span>
+          <span class="token-pill">💎 0 Token ‧ 複製貼上即裝好</span>
         </div>
         <div class="step-body">
           <ol>
-            <li>打開剛剛解壓縮好的專案資料夾，進入裡面的 <strong><code>tools\</code></strong> 資料夾。</li>
-            <li>對著 <strong><code>01_一鍵安裝ESP8266環境.bat</code></strong> 連續點兩下，程式會自動安裝 Arduino CLI 並設定 ESP8266 開發板核心（首次約需 1～3 分鐘）。</li>
-            <li>看到綠色提示「<code>🎉 恭喜！ESP8266 開發環境已安裝完成</code>」即大功告成！</li>
+            <li>在 Windows 開始搜尋打開 <strong>PowerShell</strong>（藍色終端機視窗）。</li>
+            <li>依序複製下方兩段指令貼上按 Enter，即可 <strong>0 Token</strong> 自動裝好 <code>arduino-cli</code> 與 ESP8266 開發板核心（首次安裝約 1～3 分鐘）：</li>
           </ol>
-          <div class="callout warn">
-            💾 <strong>離線隨身碟備援：</strong>若現場教室網路塞車或電腦權限無法自動下載，請直接向講師借用隨身碟，複製「免安裝 Arduino 綠色包」即可跳過等待！
+          <div class="code-box">
+            <code>winget install --id ArduinoSA.CLI -e --accept-source-agreements --accept-package-agreements</code>
+            <button class="copy-mini" type="button" onclick="copyText('winget install --id ArduinoSA.CLI -e --accept-source-agreements --accept-package-agreements')">複製第 1 段</button>
           </div>
-          <button class="done-btn" type="button" onclick="toggleStep(3)">⬜ 完成關卡 3（ESP8266 核心已安裝就緒！）</button>
+          <div class="code-box">
+            <code>& "C:\Program Files\Arduino CLI\arduino-cli.exe" config init --overwrite; & "C:\Program Files\Arduino CLI\arduino-cli.exe" config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json; & "C:\Program Files\Arduino CLI\arduino-cli.exe" core update-index; & "C:\Program Files\Arduino CLI\arduino-cli.exe" core install esp8266:esp8266</code>
+            <button class="copy-mini" type="button" onclick="copyText('& \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" config init --overwrite; & \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json; & \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" core update-index; & \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" core install esp8266:esp8266')">複製第 2 段</button>
+          </div>
+          <div class="callout warn">
+            💾 <strong>離線隨身碟備援：</strong>若現場教室網路塞車或電腦權限受限，直接向講師借用隨身碟，複製「免安裝 Arduino 綠色包」或直接雙擊隨身碟的 <code>01_一鍵安裝ESP8266環境.bat</code> 即可！
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(3)">⬜ 完成關卡 3（ESP8266 編譯核心已安裝就緒！）</button>
         </div>
       </article>
 
-      <!-- Step 4: Antigravity Setup -->
+      <!-- Step 4: Antigravity Setup (From Blank Folder!) -->
       <article id="step-4" class="step-card">
         <div class="step-head">
           <div class="step-left">
             <span class="step-num">關卡 4</span>
-            <h2>✨ 開啟 Antigravity 載入專案（免裝複雜擴充！）</h2>
+            <h2>✨ 開啟 Antigravity：從空白資料夾生出第一支程式！</h2>
           </div>
-          <span class="token-pill">🤖 準備好 AI 助手</span>
+          <span class="token-pill">🤖 從 0 到 1 實戰</span>
         </div>
         <div class="step-body">
           <ol>
-            <li>安裝並開啟 <strong>Antigravity</strong>，使用 Google 帳號完成登入。</li>
-            <li>點擊左上角 <strong><code>File</code> ➔ <code>Open Folder...</code></strong>，選擇剛剛解壓縮好的 <code>ai-button</code> 專案資料夾。</li>
-            <li><strong>不需安裝任何複雜的 C++ / Arduino 擴充元件！</strong>（編譯與燒錄由 <code>tools\</code> 的一鍵批次檔負責，既省時又不怕跳一堆紅字警告；若想切換繁體中文介面，點左側方塊圖示 Extensions 搜尋 <code>Chinese (Traditional)</code> 安裝重開即可）。</li>
-            <li>試著在右側對話框貼上下方「破冰體驗指令」，認識你的 AI 工程師夥伴！</li>
+            <li>安裝並開啟 <strong>Antigravity</strong>，使用 Google 帳號登入。</li>
+            <li>點擊左上角 <strong><code>File</code> ➔ <code>Open Folder...</code></strong>，開啟剛剛自己建好的<strong>空白資料夾（例如 <code>D:\my-ai-button</code>）</strong>。</li>
+            <li><strong>不需安裝複雜的 C++ / Arduino 擴充元件！</strong>（若想切換繁體中文介面，點左側方塊圖示 Extensions 搜尋 <code>Chinese (Traditional)</code> 安裝重開即可）。</li>
+            <li>在右側對話框貼上下方「<strong>從零生成硬體自檢程式提示詞</strong>」，看 AI 如何依照您的實體接線，從一張白紙幫您寫出第一支 ESP8266 程式！</li>
           </ol>
           <div class="code-box">
-            <code>請用白話文，3 句話向零基礎老師介紹 Stage1_HardwareCheck.ino 做了哪 3 件酷事？</code>
-            <button class="copy-mini" type="button" onclick="copyText('請用白話文，3 句話向零基礎老師介紹 Stage1_HardwareCheck.ino 做了哪 3 件酷事？')">複製提問</button>
+            <code>請幫我在目前空白資料夾建立一個名為 ButtonCheck/ButtonCheck.ino 的 ESP8266 (Wemos D1 mini V4) 硬體聲光自檢程式。
+硬體接線：
+- 按鈕微動開關：GPIO0 (INPUT_PULLUP)
+- 按鈕與LED共用虛擬接地：GPIO2 (OUTPUT LOW)
+- 按鈕 LED 正極：GPIO14
+- 無源蜂鳴器正極：GPIO12；負極虛擬接地：GPIO13（靜音時切 INPUT 消底噪）
+- 選配電量偵測：A0 串 100kΩ 接 VBUS（總分壓比 4.2）
+功能要求：
+1. 開機播 Do-Mi-Sol-高Do 並讓 LED 閃 3 下。
+2. 全程在 loop() 使用 millis() 非阻塞設計（不可用 delay），按鍵做 25ms 防彈跳。
+3. 每拍一下按鈕亮燈並循環彈奏 C 大調升階音階；長按 2 秒播過關慶祝音樂。
+4. 序列埠 115200 印出拍擊次數與 A0 電壓。
+請只寫好程式碼，不要幫我安裝環境或編譯。</code>
+            <button class="copy-mini" type="button" onclick="copyText('請幫我在目前空白資料夾建立一個名為 ButtonCheck/ButtonCheck.ino 的 ESP8266 (Wemos D1 mini V4) 硬體聲光自檢程式。\n硬體接線：\n- 按鈕微動開關：GPIO0 (INPUT_PULLUP)\n- 按鈕與LED共用虛擬接地：GPIO2 (OUTPUT LOW)\n- 按鈕 LED 正極：GPIO14\n- 無源蜂鳴器正極：GPIO12；負極虛擬接地：GPIO13（靜音時切 INPUT 消底噪）\n- 選配電量偵測：A0 串 100kΩ 接 VBUS（總分壓比 4.2）\n功能要求：\n1. 開機播 Do-Mi-Sol-高Do 並讓 LED 閃 3 下。\n2. 全程在 loop() 使用 millis() 非阻塞設計（不可用 delay），按鍵做 25ms 防彈跳。\n3. 每拍一下按鈕亮燈並循環彈奏 C 大調升階音階；長按 2 秒播過關慶祝音樂。\n4. 序列埠 115200 印出拍擊次數與 A0 電壓。\n請只寫好程式碼，不要幫我安裝環境或編譯。')">複製詠唱詞</button>
           </div>
-          <button class="done-btn" type="button" onclick="toggleStep(4)">⬜ 完成關卡 4（Antigravity 已開啟專案並能對話！）</button>
+          <div class="callout info">
+            💎 <strong>省 Token 小心機：</strong>提示詞最後一句加上「<code>請只寫好程式碼，不要幫我安裝環境或編譯</code>」，可以避免 AI 多跑好幾輪終端機指令，把額度省到極致！
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(4)">⬜ 完成關卡 4（AI 已從零幫我寫出第一支 ButtonCheck.ino！）</button>
         </div>
       </article>
 
-      <!-- Step 5: Stage 1 First Burn & Seal the Box -->
+      <!-- Step 5: First Burn & Seal the Box -->
       <article id="step-5" class="step-card">
         <div class="step-head">
           <div class="step-left">
             <span class="step-num">關卡 5 ‧ 大魔王驗收</span>
-            <h2>🔥 Stage 1 聲光自檢首次燒錄 ＆ 正式封盒！</h2>
+            <h2>🔥 燒錄自己的第一支程式 ＆ 三合一驗收封盒！</h2>
           </div>
-          <span class="token-pill">💎 0 Token 一鍵燒錄</span>
+          <span class="token-pill">💎 0 Token 燒錄</span>
         </div>
         <div class="step-body">
           <ol>
-            <li>確認按鈕已透過 Type-C 線接上電腦，且沒有壓著大按鈕。</li>
-            <li>進入 <code>tools\</code> 資料夾，雙擊 <strong><code>02_一鍵編譯並燒錄按鈕.bat</code></strong>。</li>
-            <li>選單按 Enter（預設選擇 <code>[1] Stage1_HardwareCheck</code>），工具會自動偵測 COM 埠、以安全預設值 <code>d1_mini</code> 編譯並寫入按鈕！</li>
+            <li>確認按鈕已透過 Type-C 資料線接上電腦，且沒有壓著大按鈕（<code>GPIO0</code>）。</li>
+            <li>在 Antigravity 下方終端機（或 PowerShell，切到您的資料夾）貼入下方 <strong>0 Token 編譯並燒錄指令</strong>（記得把 <code>COM3</code> 改成您在關卡 1 看到的編號；若編譯報錯，再把紅字貼給 AI 修！）：</li>
+          </ol>
+          <div class="code-box">
+            <code>& "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini ButtonCheck; & "C:\Program Files\Arduino CLI\arduino-cli.exe" upload -p COM3 --fqbn esp8266:esp8266:d1_mini ButtonCheck</code>
+            <button class="copy-mini" type="button" onclick="copyText('& \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" compile --fqbn esp8266:esp8266:d1_mini ButtonCheck; & \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" upload -p COM3 --fqbn esp8266:esp8266:d1_mini ButtonCheck')">複製燒錄指令</button>
+          </div>
+          <ol start="3">
             <li>燒錄成功後，立刻完成以下「<strong>三合一硬體驗收</strong>」：</li>
           </ol>
 
@@ -766,14 +795,14 @@
             <div class="verify-box">
               <span class="v-emoji">🏆</span>
               <strong>3. 長按 2 秒過關曲</strong>
-              <span>按住大按鈕 2 秒響起勝利慶祝音樂並狂閃 5 下！</span>
+              <span>按住大按鈕 2 秒響起勝利慶祝音樂並狂閃！</span>
             </div>
           </div>
 
           <div class="callout ok">
-            🎉 <strong>恭喜過關！</strong>只要以上三項全部通過，代表你的焊接、電源、蜂鳴器、微動開關、LED 與電腦燒錄全部 100% 正常——現在可以拿出十字起子，<strong>正式鎖上 4 顆螺絲封盒</strong>，準備進入單元四無線黑科技！
+            🎉 <strong>恭喜過關！</strong>這支程式是您 100% 從無到有親手打造的！三項驗收全過後，現在就可以拿出十字起子<strong>正式鎖上 4 顆螺絲封盒</strong>，並順手請 AI 或用 Git 把第一個版本推送到您剛建好的 GitHub 倉庫保存！
           </div>
-          <button class="done-btn" type="button" onclick="toggleStep(5)">⬜ 完成關卡 5（三合一驗收全過，已正式封盒！）</button>
+          <button class="done-btn" type="button" onclick="toggleStep(5)">⬜ 完成關卡 5（從零寫碼＋燒錄驗收全過，已正式封盒！）</button>
         </div>
       </article>
     </section>
@@ -822,10 +851,10 @@
     let state = { 1: false, 2: false, 3: false, 4: false, 5: false };
     const labels = {
       1: "關卡 1（已看到我的 COM 埠！）",
-      2: "關卡 2（GitHub 登入 OK ＋ 教材已解壓縮！）",
-      3: "關卡 3（ESP8266 核心已安裝就緒！）",
-      4: "關卡 4（Antigravity 已開啟專案並能對話！）",
-      5: "關卡 5（三合一驗收全過，已正式封盒！）"
+      2: "關卡 2（已建好自己的 GitHub 倉庫與空白資料夾！）",
+      3: "關卡 3（ESP8266 編譯核心已安裝就緒！）",
+      4: "關卡 4（AI 已從零幫我寫出第一支 ButtonCheck.ino！）",
+      5: "關卡 5（從零寫碼＋燒錄驗收全過，已正式封盒！）"
     };
 
     try {
