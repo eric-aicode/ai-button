@@ -678,8 +678,9 @@
       <div class="nav-links">
         <a class="nav-btn" href="./index.html">🏠 首頁</a>
         <a class="nav-btn" href="./04_無線傳輸的類型與應用.html">📡 單元四無線</a>
-        <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 回單元五煉金爐</a>
-        <button id="wifiNetBtn" class="nav-btn" type="button" onclick="openWifiModal()" style="border-color:var(--accent);">⚙️ 外網 Wi-Fi 設定</button>
+        <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 單元五煉金爐</a>
+        <button id="serialBtn" class="nav-btn" type="button" onclick="toggleWebSerial()" style="border-color:var(--ok);">🔌 連實體按鈕 (USB)</button>
+        <button id="wifiNetBtn" class="nav-btn" type="button" onclick="openWifiModal()" style="border-color:var(--accent);">⚙️ 外網設定</button>
         <button id="muteBtn" class="nav-btn" type="button" onclick="toggleMute()">🔊 音效：開</button>
       </div>
     </div>
@@ -712,7 +713,7 @@
           <h1 id="gameTitle">⏱️ 十秒盲測停秒王</h1>
           <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
             <span id="netHeaderPill" class="sub-pill" style="cursor:pointer;" onclick="openWifiModal()">📡 SoftAP: 192.168.4.1 ‧ 🔋 86%</span>
-            <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 生成 ESP8266 咒語 ➔</a>
+            <a id="forgeLinkBtn" class="nav-btn" href="./05_VibeCoding無限創意.html?game=timelord&style=cyber" style="border-color:var(--accent);">🪄 帶這款去生成 ESP8266 咒語 ➔</a>
           </div>
         </div>
 
@@ -744,14 +745,48 @@
           <div class="dock-side">
             <div class="kbd-hint">⌨️ 也可用鍵盤 <span class="kbd-key">空白鍵 Space</span> 模擬實體大按鈕！</div>
             <div id="extraControls" style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="reset-btn" type="button" onclick="resetCurrentGame()">🔄 重新開始本局</button>
-              <button class="reset-btn" type="button" onclick="randomGame()">🎲 隨機換一款玩</button>
+              <button class="reset-btn" type="button" onclick="resetCurrentGame()">🔄 重新開始</button>
+              <button class="reset-btn" type="button" onclick="randomGame()">🎲 隨機換款</button>
+              <button class="reset-btn" type="button" onclick="openCustomModal()" style="border-color:var(--accent);">⚙️ 自訂題庫／轉盤</button>
             </div>
           </div>
         </div>
       </section>
     </div>
   </main>
+
+  <!-- Custom Quiz Bank & Lucky Wheel Editor Modal -->
+  <div id="customModal" class="modal-backdrop" onclick="if(event.target===this) closeCustomModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="老師自訂是非題庫與轉盤名單">
+      <div class="modal-head">
+        <h2>⚙️ 老師現場自訂：是非題庫 ＆ 幸運轉盤名單</h2>
+        <button class="nav-btn" type="button" onclick="closeCustomModal()">✖ 關閉</button>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;">📚 是非題庫（適用《學科是非閃電戰》＆《外星人抓乳牛》）</strong>
+          <button class="nav-btn" type="button" onclick="restoreDefaultQuiz()" style="font-size:0.74rem; padding:3px 8px;">🔄 恢復預設 10 題</button>
+        </div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-bottom:6px;">每行 1 題，格式：<code>題目,O</code> 或 <code>題目,X</code>（也支援直接從 Excel 貼上兩欄！）</div>
+        <textarea id="customQuizInput" class="modal-input" rows="5" style="resize:vertical; font-size:0.82rem;"></textarea>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;">🎡 幸運轉盤選項（適用《班級幸運抽籤大轉盤》）</strong>
+          <div style="display:flex; gap:6px;">
+            <button class="nav-btn" type="button" onclick="fillWheelRange(12)" style="font-size:0.74rem; padding:3px 8px;">1～12 號</button>
+            <button class="nav-btn" type="button" onclick="fillWheelRange(30)" style="font-size:0.74rem; padding:3px 8px;">1～30 號</button>
+          </div>
+        </div>
+        <div style="font-size:0.76rem; color:var(--muted); margin-bottom:6px;">每行 1 個選項（例如座號、同學名字、組別或加分懲罰任務）：</div>
+        <textarea id="customWheelInput" class="modal-input" rows="4" style="resize:vertical; font-size:0.82rem;"></textarea>
+      </div>
+
+      <button class="wifi-save-btn" type="button" onclick="saveCustomData()">💾 立即套用至遊樂場（自動存於瀏覽器）</button>
+    </div>
+  </div>
 
   <!-- Simulated External Wi-Fi (AP+STA / EEPROM / mDNS / OTA) Demo Modal -->
   <div id="wifiModal" class="modal-backdrop" onclick="if(event.target===this) closeWifiModal()">
@@ -887,8 +922,14 @@
       document.body.className = "theme-" + name;
       document.querySelectorAll("#themePills .t-pill").forEach(function (b) { b.classList.remove("active"); });
       if (btnEl) btnEl.classList.add("active");
+      updateForgeLink();
       beep(660, 70, "triangle", 0.07);
       renderOnce();
+    }
+
+    function updateForgeLink() {
+      const a = document.getElementById("forgeLinkBtn");
+      if (a) a.href = "./05_VibeCoding無限創意.html?game=" + encodeURIComponent(activeId) + "&style=" + encodeURIComponent(currentTheme);
     }
 
     function drawRoundRect(ctx, x, y, w, h, r) {
@@ -918,7 +959,7 @@
       { id: "lunch", cat: "crazy", icon: "🍱", name: "暴走恐龍搶營養午餐", sub: "躲青椒🫑・吃雞腿🍗無敵", rule: "短按小跳／長按大跳躲過討厭的青椒🫑，吃空中香噴噴大雞腿🍗立刻 3 秒彩虹無敵暴衝！", mode: "canvas" }
     ];
 
-    const QUIZ_BANK = [
+    const DEFAULT_QUIZ_BANK = [
       { q: "Wemos D1 mini 的 14500 鋰電池正極應該接在 VBUS (5V)，而不是 3.3V？", a: true },
       { q: "ESP8266 內建的 GPIO0 (D3) 在插電開機瞬間可以按著按鈕不放？", a: false },
       { q: "SSE 的英文全名是 Server-Sent Events（伺服器推送事件）？", a: true },
@@ -930,6 +971,15 @@
       { q: "透過 Web OTA (/update)，封盒後不用插 USB 線也能無線更新韌體？", a: true },
       { q: "ESP-NOW 可以讓兩顆按鈕不透過路由器直接隔空極速互傳訊號？", a: true }
     ];
+    let QUIZ_BANK = DEFAULT_QUIZ_BANK.slice();
+    let WHEEL_ITEMS = ["1號", "2號", "3號", "4號", "5號", "6號", "7號", "8號", "9號", "10號", "11號", "12號"];
+
+    try {
+      const sq = JSON.parse(localStorage.getItem("ai_button_custom_quiz_v1") || "null");
+      if (Array.isArray(sq) && sq.length > 0) QUIZ_BANK = sq;
+      const sw = JSON.parse(localStorage.getItem("ai_button_custom_wheel_v1") || "null");
+      if (Array.isArray(sw) && sw.length >= 2) WHEEL_ITEMS = sw;
+    } catch (e) {}
 
     const BOMB_QUESTIONS = [
       "🎤 請說出今天學到最酷的一個硬體元件名稱！",
@@ -1050,6 +1100,14 @@
       document.getElementById("gameTitle").textContent = meta.icon + " " + meta.name;
       document.getElementById("gameRule").textContent = meta.rule;
       setGestureBadge("手勢：待機");
+      updateForgeLink();
+      try {
+        const played = JSON.parse(localStorage.getItem("ai_button_played_games_v1") || "[]");
+        if (played.indexOf(id) === -1) {
+          played.push(id);
+          localStorage.setItem("ai_button_played_games_v1", JSON.stringify(played));
+        }
+      } catch (e) {}
 
       document.querySelectorAll(".game-item").forEach(function (el) {
         el.classList.toggle("active", el.getAttribute("data-id") === id);
@@ -1077,7 +1135,7 @@
         };
       } else if (id === "wheel") {
         G = {
-          items: ["1號", "2號", "3號", "4號", "5號", "6號", "7號", "8號", "9號", "10號", "11號", "12號"],
+          items: WHEEL_ITEMS.slice(),
           angle: 0, vel: 0, spinning: false, winner: "", lastTickIdx: -1
         };
       } else if (id === "stacker") {
@@ -1919,6 +1977,128 @@
       }
     }
 
+    // ==================== 9.5 Web Serial Physical ESP8266 Button Bridge ====================
+    let serialPort = null;
+    let serialReader = null;
+    let serialRunning = false;
+
+    async function toggleWebSerial() {
+      const btn = document.getElementById("serialBtn");
+      if (serialRunning) {
+        serialRunning = false;
+        try { if (serialReader) await serialReader.cancel(); } catch (e) {}
+        try { if (serialPort) await serialPort.close(); } catch (e) {}
+        serialPort = null; serialReader = null;
+        btn.textContent = "🔌 連實體按鈕 (USB)";
+        btn.style.background = "";
+        btn.style.color = "";
+        setGestureBadge("手勢：已斷開實體 USB 按鈕");
+        return;
+      }
+
+      if (!("serial" in navigator)) {
+        alert("您的瀏覽器尚未支援 Web Serial！請使用電腦版 Chrome 或 Edge 瀏覽器即可直連實體按鈕喔！");
+        return;
+      }
+
+      try {
+        serialPort = await navigator.serial.requestPort();
+        await serialPort.open({ baudRate: 115200 });
+        serialRunning = true;
+        btn.textContent = "🟢 已連實體按鈕 (點此斷開)";
+        btn.style.background = "#059669";
+        btn.style.color = "#ffffff";
+        playVictory();
+        setGestureBadge("🟢 實體 USB 按鈕直連成功！拍下去試試！");
+
+        const decoder = new TextDecoderStream();
+        serialPort.readable.pipeTo(decoder.writable).catch(function () {});
+        serialReader = decoder.readable.getReader();
+        let buf = "";
+
+        while (serialRunning) {
+          const res = await serialReader.read();
+          if (res.done) break;
+          buf += res.value;
+          const lines = buf.split(/\r?\n/);
+          buf = lines.pop();
+          lines.forEach(processSerialLine);
+        }
+      } catch (err) {
+        serialRunning = false;
+        btn.textContent = "🔌 連實體按鈕 (USB)";
+        btn.style.background = "";
+        btn.style.color = "";
+      }
+    }
+
+    function processSerialLine(line) {
+      const s = line.trim();
+      if (!s) return;
+      if (s.indexOf("拍擊") !== -1 || /\b(PRESS|DOWN|TAP)\b/i.test(s)) {
+        handleBtnDown();
+      } else if (s.indexOf("放開") !== -1 || /\b(RELEASE|UP)\b/i.test(s)) {
+        handleBtnUp();
+      }
+      const batMatch = s.match(/(\d+\.\d+)\s*V[^0-9]*(\d+)%/);
+      if (batMatch) {
+        const pill = document.getElementById("netHeaderPill");
+        if (pill) pill.textContent = (simConnectedSsid ? "🌐 a0c8.local" : "🔌 USB 直連") + " ‧ 🔋 " + batMatch[2] + "% (" + batMatch[1] + "V)";
+      }
+    }
+
+    // ==================== 9.6 Custom Quiz & Wheel Editor ====================
+    function openCustomModal() {
+      document.getElementById("customQuizInput").value = QUIZ_BANK.map(function (x) {
+        return x.q + "," + (x.a ? "O" : "X");
+      }).join("\n");
+      document.getElementById("customWheelInput").value = WHEEL_ITEMS.join("\n");
+      document.getElementById("customModal").classList.add("open");
+    }
+
+    function closeCustomModal() {
+      document.getElementById("customModal").classList.remove("open");
+    }
+
+    function restoreDefaultQuiz() {
+      document.getElementById("customQuizInput").value = DEFAULT_QUIZ_BANK.map(function (x) {
+        return x.q + "," + (x.a ? "O" : "X");
+      }).join("\n");
+    }
+
+    function fillWheelRange(maxN) {
+      const arr = [];
+      for (let i = 1; i <= maxN; i++) arr.push(i + "號");
+      document.getElementById("customWheelInput").value = arr.join("\n");
+    }
+
+    function saveCustomData() {
+      const qLines = document.getElementById("customQuizInput").value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      const parsedQ = [];
+      qLines.forEach(function (l) {
+        const parts = l.split(/[\t,，]/);
+        if (parts.length >= 2) {
+          const ansRaw = parts.pop().trim().toUpperCase();
+          const text = parts.join("，").trim();
+          if (text) parsedQ.push({ q: text, a: (ansRaw === "O" || ansRaw === "1" || ansRaw === "TRUE" || ansRaw === "對" || ansRaw === "是" || ansRaw === "✅") });
+        }
+      });
+      if (parsedQ.length > 0) {
+        QUIZ_BANK = parsedQ;
+        try { localStorage.setItem("ai_button_custom_quiz_v1", JSON.stringify(QUIZ_BANK)); } catch (e) {}
+      }
+
+      const wLines = document.getElementById("customWheelInput").value.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+      if (wLines.length >= 2) {
+        WHEEL_ITEMS = wLines;
+        try { localStorage.setItem("ai_button_custom_wheel_v1", JSON.stringify(WHEEL_ITEMS)); } catch (e) {}
+      }
+
+      closeCustomModal();
+      playVictory();
+      initGame(activeId);
+    }
+
     // ==================== 10. Build Left Menu & Start ====================
     function buildMenu() {
       const cList = document.getElementById("classicList");
@@ -1940,5 +2120,6 @@
     initGame("timelord");
     requestAnimationFrame(loop);
   </script>
+  <script src="./assets/qr-helper.js"></script>
 </body>
 </html>

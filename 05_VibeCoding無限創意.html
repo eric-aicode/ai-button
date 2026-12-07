@@ -1289,7 +1289,60 @@
       document.getElementById("pvHint").textContent = "🎮 玩法：" + h;
     }
 
+    // Auto-load ?game=...&style=... when jumping from 12-in-1 Playground!
+    const PLAYGROUND_STYLE_MAP = {
+      cyber: { idx: 0, text: "賽博霓虹夜光電競風（深藍黑底＋發光青紫字）" },
+      candy: { idx: 1, text: "超可愛糖果馬卡龍風（圓潤卡片＋粉嫩漸層＋慶祝紙花）" },
+      retro: { idx: 2, text: "復古 8-bit 像素街機風（高對比亮黃與螢光綠）" },
+      classroom: { idx: 3, text: "高對比教室投影大字版（白底粗黑字，最後一排也看超清楚）" }
+    };
+
+    const PLAYGROUND_CRAZY_MAP = {
+      boba: 0, fish: 1, cat: 2, balloon: 3, ufo: 4, lunch: 5
+    };
+
+    function applyUrlParamsIfAny() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const gParam = params.get("game");
+        const sParam = params.get("style");
+        let loadedName = "";
+
+        if (sParam && PLAYGROUND_STYLE_MAP[sParam]) {
+          const st = PLAYGROUND_STYLE_MAP[sParam];
+          const pills = document.querySelectorAll("#styleRow .style-pill");
+          selectStyle(st.text, pills[st.idx]);
+        }
+
+        if (gParam) {
+          if (GAME_SPECS[gParam]) {
+            const btn = document.querySelector('#gameChoices .choice-btn[data-game="' + gParam + '"]');
+            selectGame(gParam, btn);
+            loadedName = GAME_SPECS[gParam].defaultTitle;
+          } else if (gParam in PLAYGROUND_CRAZY_MAP) {
+            const pick = CRAZY_IDEAS[PLAYGROUND_CRAZY_MAP[gParam]];
+            const btn = document.querySelector('#gameChoices .choice-btn[data-game="' + pick.game + '"]');
+            selectGame(pick.game, btn);
+            document.getElementById("customTitle").value = pick.title;
+            document.getElementById("customExtra").value = pick.extra;
+            document.getElementById("reel1").textContent = pick.r1;
+            document.getElementById("reel2").textContent = pick.r2;
+            document.getElementById("reel3").textContent = pick.r3;
+            loadedName = pick.title;
+          }
+          buildPrompt();
+          if (loadedName) {
+            setTimeout(function () {
+              showToast("🎮 已自動帶入遊樂場選擇：「" + loadedName + "」！");
+            }, 250);
+          }
+        }
+      } catch (e) {}
+    }
+
     buildPrompt();
+    applyUrlParamsIfAny();
   </script>
+  <script src="./assets/qr-helper.js"></script>
 </body>
 </html>

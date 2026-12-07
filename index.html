@@ -786,8 +786,9 @@
           結合「機電焊接組裝 ✕ AIoT 環境建置 ✕ 無線傳輸應用 ✕ Vibe Coding 創意開發」，帶領各領域零基礎教師親手打造一顆發光街機大按鈕，並用 AI 創造無限種跨科課堂互動遊戲！
         </p>
         <div class="hero-actions">
-          <a class="cta cta-white" href="./06_遊戲創意試玩遊樂場.html">🎮 立即試玩：12 合一遊戲遊樂場（4 風格切換）</a>
-          <a class="cta cta-ghost" href="./00_主辦單位課程計畫表.html">📋 主辦單位課程計畫表（A4）</a>
+          <a class="cta cta-white" href="./06_遊戲創意試玩遊樂場.html">🎮 12 合一遊戲遊樂場（可連實體鈕）</a>
+          <a class="cta cta-ghost" href="./07_講師授課簡報.html">📺 講師 6 小時投影簡報</a>
+          <a class="cta cta-ghost" href="./00_主辦單位課程計畫表.html">📋 主辦單位課表（A4）</a>
         </div>
       </div>
 
@@ -843,6 +844,31 @@
         <div id="tapCounter" class="tap-counter">⚡ 拍擊次數：0（連拍 10 下有彩蛋！）</div>
       </div>
     </header>
+
+    <!-- 🏅 按鈕無限城・冒險護照（自動串聯全站闖關進度！） -->
+    <section class="section">
+      <div style="background:linear-gradient(135deg,#ffffff 0%,#fdf2f8 50%,#eff6ff 100%); border:2px solid #c4b5fd; border-radius:20px; padding:18px 22px; box-shadow:var(--shadow);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span id="passportBadge" style="font-size:1.8rem;">🧭</span>
+            <div>
+              <strong style="font-size:1.05rem; color:#4c1d95; display:block;">🏅 我的「按鈕無限城」冒險護照</strong>
+              <span id="passportRank" style="font-size:0.83rem; color:#64748b; font-weight:700;">完成各單元清點、影音、環境建置與遊戲試玩，解鎖「無線大魔導師」稱號！</span>
+            </div>
+          </div>
+          <span id="passportPct" style="font-size:0.9rem; font-weight:900; background:#ede9fe; color:#5b21b6; padding:5px 14px; border-radius:999px;">總進度 0%</span>
+        </div>
+        <div style="height:12px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin-bottom:12px;">
+          <div id="passportBar" style="height:100%; width:0%; background:linear-gradient(90deg,#f59e0b,#ec4899,#7c3aed,#06b6d4); border-radius:999px; transition:width 0.4s ease;"></div>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap:8px; font-size:0.82rem; font-weight:800;">
+          <a href="./01_材料清點清單.html" id="pp-u1" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:8px 11px;display:flex;justify-content:space-between;"><span>📦 材料清點</span><span>0 / 10</span></a>
+          <a href="./02_硬體製作與組裝教學.html" id="pp-u2" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:8px 11px;display:flex;justify-content:space-between;"><span>🎬 硬體影音</span><span>0 / 4</span></a>
+          <a href="./03_AIoT開發環境建置.html" id="pp-u3" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:8px 11px;display:flex;justify-content:space-between;"><span>🛠️ 環境建置</span><span>0 / 5</span></a>
+          <a href="./06_遊戲創意試玩遊樂場.html" id="pp-u6" style="background:#fff;border:1.5px solid #e2e8f0;border-radius:11px;padding:8px 11px;display:flex;justify-content:space-between;"><span>🎮 試玩遊戲</span><span>0 / 12</span></a>
+        </div>
+      </div>
+    </section>
 
     <!-- 教材資源快速入口 -->
     <section class="section">
@@ -1236,6 +1262,59 @@
         }, 680);
       }
     }
+
+    // Aggregate Adventure Passport progress from all unit pages
+    (function loadAdventurePassport() {
+      function countTrue(key, maxN) {
+        try {
+          const obj = JSON.parse(localStorage.getItem(key) || "{}");
+          return Math.min(maxN, Object.keys(obj).filter(function (k) { return !!obj[k]; }).length);
+        } catch (e) { return 0; }
+      }
+      function countArr(key, maxN) {
+        try {
+          const arr = JSON.parse(localStorage.getItem(key) || "[]");
+          return Array.isArray(arr) ? Math.min(maxN, arr.length) : 0;
+        } catch (e) { return 0; }
+      }
+      const c1 = countTrue("ai_button_parts_checklist_v2", 10);
+      const c2 = countTrue("ai_button_unit2_progress_v1", 4);
+      const c3 = countTrue("ai_button_unit3_progress_v1", 5);
+      const c6 = countArr("ai_button_played_games_v1", 12);
+
+      function paint(id, cur, max) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.lastElementChild.textContent = (cur >= max ? "✅ " : "") + cur + " / " + max;
+        if (cur >= max) {
+          el.style.borderColor = "#10b981";
+          el.style.background = "#ecfdf5";
+          el.style.color = "#065f46";
+        }
+      }
+      paint("pp-u1", c1, 10);
+      paint("pp-u2", c2, 4);
+      paint("pp-u3", c3, 5);
+      paint("pp-u6", c6, 12);
+
+      const pct = Math.round(((c1 / 10) * 25) + ((c2 / 4) * 25) + ((c3 / 5) * 25) + (Math.min(1, c6 / 3) * 25));
+      document.getElementById("passportBar").style.width = pct + "%";
+      document.getElementById("passportPct").textContent = "總進度 " + pct + "%";
+      const rank = document.getElementById("passportRank");
+      const badge = document.getElementById("passportBadge");
+      if (pct >= 100) {
+        badge.textContent = "👑";
+        rank.textContent = "🎉 恭喜晉升【按鈕無限城・傳奇大魔導師】！全部實作關卡大滿貫！";
+        rank.style.color = "#be185d";
+      } else if (pct >= 50) {
+        badge.textContent = "🚀";
+        rank.textContent = "🔥 進度過半！稱號：【AIoT 進階鍊金術師】繼續衝向大滿貫！";
+      } else if (pct > 0) {
+        badge.textContent = "⚡";
+        rank.textContent = "✨ 冒險啟程！稱號：【見習按鈕勇者】持續點亮更多關卡徽章！";
+      }
+    })();
   </script>
+  <script src="./assets/qr-helper.js"></script>
 </body>
 </html>

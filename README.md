@@ -9,7 +9,8 @@
 🛠️ **單元三 AIoT 環境建置手冊**：https://eric-aicode.github.io/ai-button/03_AIoT開發環境建置.html  
 📡 **單元四 無線傳輸與互動實驗室**：https://eric-aicode.github.io/ai-button/04_無線傳輸的類型與應用.html  
 ✨ **單元五 Vibe Coding 無限創意**：https://eric-aicode.github.io/ai-button/05_VibeCoding無限創意.html  
-🎮 **12 合一單鍵遊戲試玩遊樂場（4 風格切換）**：https://eric-aicode.github.io/ai-button/06_遊戲創意試玩遊樂場.html
+🎮 **12 合一單鍵遊戲試玩遊樂場（4 風格＋Web Serial 實體鈕直連）**：https://eric-aicode.github.io/ai-button/06_遊戲創意試玩遊樂場.html  
+📺 **講師 6 小時大螢幕互動授課簡報（含課堂倒數計時器）**：https://eric-aicode.github.io/ai-button/07_講師授課簡報.html
 
 ---
 
