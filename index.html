@@ -1094,43 +1094,55 @@
       </div>
     </section>
 
-    <!-- 硬體接線速查 -->
+    <!-- 硬體接線速查（同步 V4.0.0 實品對色接線） -->
     <section class="section">
       <div class="pin-card">
-        <div class="section-head" style="margin-bottom: 4px;">
-          <h2>🔌 硬體統一接線速查（Wemos D1 mini 右側五腳特攻隊）</h2>
-          <span>免麵包板 ‧ 軟體虛擬接地</span>
+        <div class="section-head" style="margin-bottom: 10px;">
+          <h2>🔌 硬體對色接線速查（ESP8266 D1 mini V4.0.0）</h2>
+          <span>免麵包板 ‧ 低功耗元件導入虛擬接地 ‧ <a href="./02_硬體製作與組裝教學.html" style="color:var(--primary);font-weight:800;">查看實品板對色接線大圖 ➔</a></span>
         </div>
-        <div class="pin-grid">
+        <div class="pin-grid" style="grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));">
+          <div class="pin-box" style="background:#fef2f2;border-color:#fecaca;">
+            <div class="pin-face">🔋</div>
+            <span class="pin-code" style="background:#dc2626;">VBUS (5V)</span>
+            <span class="pin-gpio">右側第 8 孔</span>
+            <div class="pin-role">電源模組正極<br />(紅線 ＋)</div>
+          </div>
+          <div class="pin-box">
+            <div class="pin-face">⬛</div>
+            <span class="pin-code">GND</span>
+            <span class="pin-gpio">右側第 7 孔</span>
+            <div class="pin-role">電源模組負極<br />(電源黑線 －)</div>
+          </div>
+          <div class="pin-box" style="background:#eff6ff;border-color:#bfdbfe;">
+            <div class="pin-face">🔵</div>
+            <span class="pin-code" style="background:#2563eb;">GPIO14</span>
+            <span class="pin-gpio">D5 ‧ 左第 4 孔</span>
+            <div class="pin-role">按鈕 LED 正極<br />(藍線 ＋)</div>
+          </div>
+          <div class="pin-box" style="background:#fff7ed;border-color:#fed7aa;">
+            <div class="pin-face">🟠</div>
+            <span class="pin-code" style="background:#ea580c;">GPIO12</span>
+            <span class="pin-gpio">D6 ‧ 左第 5 孔</span>
+            <div class="pin-role">蜂鳴器正極<br />(橘線 ＋)</div>
+          </div>
+          <div class="pin-box">
+            <div class="pin-face">⚫</div>
+            <span class="pin-code">GPIO13</span>
+            <span class="pin-gpio">D7 ‧ 左第 6 孔</span>
+            <div class="pin-role">蜂鳴器虛擬 GND<br />(黑線 －)</div>
+          </div>
           <div class="pin-box warn">
-            <div class="pin-face">⚡</div>
-            <span class="pin-code">D3</span>
-            <span class="pin-gpio">GPIO0</span>
-            <div class="pin-role">微動開關訊號<br />(INPUT_PULLUP)</div>
+            <div class="pin-face">🟢</div>
+            <span class="pin-code" style="background:#16a34a;">GPIO0</span>
+            <span class="pin-gpio">D3 ‧ 右第 5 孔</span>
+            <div class="pin-role">按鈕微動開關<br />(綠線 ⚠️)</div>
           </div>
-          <div class="pin-box">
-            <div class="pin-face">🧲</div>
-            <span class="pin-code">D4</span>
-            <span class="pin-gpio">GPIO2</span>
-            <div class="pin-role">按鈕 ＆ LED<br />共負極虛擬接地</div>
-          </div>
-          <div class="pin-box">
-            <div class="pin-face">💡</div>
-            <span class="pin-code">D5</span>
-            <span class="pin-gpio">GPIO14</span>
-            <div class="pin-role">街機按鈕 LED<br />正極 (＋)</div>
-          </div>
-          <div class="pin-box">
-            <div class="pin-face">🎵</div>
-            <span class="pin-code">D6</span>
-            <span class="pin-gpio">GPIO12</span>
-            <div class="pin-role">無源蜂鳴器<br />正極 (＋)</div>
-          </div>
-          <div class="pin-box">
-            <div class="pin-face">🤫</div>
-            <span class="pin-code">D7</span>
-            <span class="pin-gpio">GPIO13</span>
-            <div class="pin-role">無源蜂鳴器<br />負極虛擬接地</div>
+          <div class="pin-box" style="background:#fefce8;border-color:#fde68a;">
+            <div class="pin-face">🟤</div>
+            <span class="pin-code" style="background:#92400e;">GPIO2</span>
+            <span class="pin-gpio">D4 ‧ 右第 6 孔</span>
+            <div class="pin-role">按鈕＆LED 虛擬 GND<br />(咖啡線)</div>
           </div>
         </div>
         <div class="pin-note">
@@ -1141,7 +1153,7 @@
             <ellipse cx="20" cy="26" rx="4" ry="5" fill="#ef4444" />
           </svg>
           <div>
-            <strong>GPIO0 小怪獸提醒：</strong><code>D3 (GPIO0)</code> 是 ESP8266 開機燒錄腳位，<strong>插電瞬間千萬不要按住我喔！</strong>另外編譯開發板一律維持預設 <code>LOLIN(WEMOS) D1 R2 &amp; mini</code>（不可修改 MMU 設定）。
+            <strong>GPIO0 小怪獸提醒：</strong><code>GPIO0 (D3 綠線)</code> 是 ESP8266 開機燒錄腳位，<strong>插電或開電源瞬間千萬不要按住按鈕喔！</strong>另外 14500 鋰電池請接 <code>VBUS (5V)</code>，不可直插 <code>3.3V</code>；編譯維持標準 <code>LOLIN(WEMOS) D1 R2 &amp; mini</code>（不可修改 MMU）。
           </div>
         </div>
       </div>

@@ -436,6 +436,107 @@
       margin-top: 14px;
     }
 
+    .wiring-stage {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .wiring-stage svg {
+      display: block;
+      margin: 0 auto;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .wire-group {
+      transition: opacity 0.18s ease;
+      cursor: pointer;
+    }
+
+    .wiring-stage svg:hover .wire-group {
+      opacity: 0.35;
+    }
+
+    .wiring-stage svg .wire-group:hover {
+      opacity: 1 !important;
+    }
+
+    .color-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      vertical-align: -1px;
+      margin-right: 4px;
+      border: 1.5px solid rgba(15, 23, 42, 0.25);
+    }
+
+    .wire-list-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .wire-mod-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .wire-mod-box h3 {
+      margin: 0 0 8px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .wire-mod-box ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+
+    .wire-mod-box li {
+      padding: 5px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .wire-mod-box li:last-child {
+      border-bottom: none;
+    }
+
+    .pin-tag-mini {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      font-size: 0.78rem;
+      background: #0f172a;
+      color: #fde047;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .virtual-gnd-tip {
+      margin-top: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid #2563eb;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.86rem;
+      color: #1e3a8a;
+    }
+
     .safety-item {
       background: #fffbeb;
       border: 1px solid #fde68a;
@@ -463,8 +564,8 @@
       .video-grid {
         grid-template-columns: 1fr;
       }
-      .pin-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+      .wire-list-grid {
+        grid-template-columns: 1fr;
       }
       .safety-grid {
         grid-template-columns: 1fr;
@@ -611,8 +712,8 @@
         </div>
         <div class="step-body">
           <ul class="step-tips">
-            <li>辨識無源蜂鳴器正極（＋／長腳）接 <code>D6 (GPIO12)</code>，負極接 <code>D7 (GPIO13)</code> 虛擬接地。</li>
-            <li>檢查 Wemos D1 mini 排針與焊點，確保相鄰腳位沒有錫橋短路。</li>
+            <li>辨識無源蜂鳴器正極（＋／長腳）用<strong>🟠 橘線</strong>接左側 <code>GPIO12 (D6)</code>，負極用<strong>⚫ 黑線</strong>接 <code>GPIO13 (D7)</code> 虛擬接地。</li>
+            <li>檢查 ESP8266 D1 mini V4 排針與焊點，確保相鄰腳位沒有錫橋短路。</li>
           </ul>
           <button class="check-btn" type="button" onclick="toggleStep(3)">⬜ 標記「03 蜂鳴器與開發版」已完成</button>
         </div>
@@ -638,43 +739,153 @@
         </div>
         <div class="step-body">
           <ul class="step-tips">
-            <li>區分大型街機按鈕的「微動開關接腳」與「內部 LED 正負極接腳」。</li>
-            <li>依序接上右側安全腳位：訊號 <code>D3</code>、共負極 <code>D4</code>、LED 正極 <code>D5</code>（先暫不鎖死外殼，待下午首燒自檢通過再封盒）。</li>
+            <li>區分 6cm 街機按鈕的「微動開關接腳」與「內部 LED 正負極接腳」。</li>
+            <li>對色接線：LED+ <strong>🔵 藍線</strong>接左側 <code>GPIO14 (D5)</code>；微動 <strong>🟢 綠線</strong>接右側 <code>GPIO0 (D3)</code>；虛擬 GND <strong>🟤 咖啡線</strong>接右側 <code>GPIO2 (D4)</code>。</li>
           </ul>
           <button class="check-btn" type="button" onclick="toggleStep(4)">⬜ 標記「04 按鈕模組」已完成</button>
         </div>
       </article>
     </section>
 
-    <!-- Pinout & Safety Quick Check -->
+    <!-- Real-Board Interactive Color Wiring Diagram -->
     <section class="info-card">
-      <h2>🔌 右側五腳集中安全接線核對卡（Wemos D1 mini）</h2>
-      <div class="pin-grid">
-        <div class="pin-box warn">
-          <span class="pin-code">D3</span>
-          <span class="pin-gpio">GPIO0</span>
-          <div class="pin-role">⚡ 微動開關訊號<br />(INPUT_PULLUP)</div>
+      <h2>🔌 ESP8266 D1 mini V4.0.0 實品對色接線圖（滑鼠移到導線可高亮查看！）</h2>
+
+      <div class="wiring-stage">
+        <svg viewBox="0 0 960 448" width="940" height="438" role="img" aria-label="ESP8266 D1 mini V4.0.0 實品彩色對色接線圖">
+          <defs>
+            <pattern id="pcbGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="960" height="448" rx="12" fill="url(#pcbGrid)" />
+
+          <text x="155" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#bae6fd">◀ 左側接線（由上往下第 4、5、6 孔）</text>
+          <text x="805" y="34" text-anchor="middle" font-size="14" font-weight="900" fill="#fde047">右側接線（最下方連續 4 孔）▶</text>
+
+          <!-- Real D1 mini V4.0.0 photo centered -->
+          <rect x="326" y="14" width="308" height="418" rx="18" fill="#ffffff" />
+          <image href="./images/d1_mini_v4.jpg" x="332" y="20" width="296" height="406" preserveAspectRatio="xMidYMid meet" />
+
+          <!-- Unused pin gray subtle labels -->
+          <g font-size="11.5" font-weight="700" fill="#94a3b8" font-family="ui-monospace, monospace">
+            <text x="316" y="115" text-anchor="end">RST</text>
+            <text x="316" y="144" text-anchor="end">A0</text>
+            <text x="316" y="172" text-anchor="end">16 (D0)</text>
+            <text x="316" y="314" text-anchor="end" fill="#fca5a5">3.3V (勿接電池)</text>
+
+            <text x="644" y="115" text-anchor="start">TX</text>
+            <text x="644" y="144" text-anchor="start">RX</text>
+            <text x="644" y="172" text-anchor="start">5 (D1)</text>
+            <text x="644" y="201" text-anchor="start">4 (D2)</text>
+          </g>
+
+          <!-- LEFT WIRE 1: GPIO14 (D5) - Blue (Button LED +) -->
+          <g class="wire-group">
+            <path d="M 260 170 L 308 170 L 326 197 L 352 197" fill="none" stroke="#3b82f6" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="352" cy="197" r="7" fill="#3b82f6" stroke="#ffffff" stroke-width="2.5" />
+            <rect x="18" y="152" width="244" height="36" rx="10" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2" />
+            <circle cx="35" cy="170" r="6" fill="#60a5fa" stroke="#fff" stroke-width="1.5" />
+            <text x="48" y="167" font-size="13" font-weight="900" fill="#ffffff">GPIO14 (D5) ‧ 藍線</text>
+            <text x="48" y="182" font-size="11" font-weight="700" fill="#dbeafe">按鈕模組：LED 正極 (＋)</text>
+          </g>
+
+          <!-- LEFT WIRE 2: GPIO12 (D6) - Orange (Buzzer +) -->
+          <g class="wire-group">
+            <line x1="260" y1="225" x2="352" y2="225" stroke="#f97316" stroke-width="5.5" stroke-linecap="round" />
+            <circle cx="352" cy="225" r="7" fill="#f97316" stroke="#ffffff" stroke-width="2.5" />
+            <rect x="18" y="207" width="244" height="36" rx="10" fill="#c2410c" stroke="#fdba74" stroke-width="2" />
+            <circle cx="35" cy="225" r="6" fill="#fb923c" stroke="#fff" stroke-width="1.5" />
+            <text x="48" y="222" font-size="13" font-weight="900" fill="#ffffff">GPIO12 (D6) ‧ 橘線</text>
+            <text x="48" y="237" font-size="11" font-weight="700" fill="#ffedd5">無源蜂鳴器：正極 (＋長腳)</text>
+          </g>
+
+          <!-- LEFT WIRE 3: GPIO13 (D7) - Black (Buzzer Virtual GND) -->
+          <g class="wire-group">
+            <path d="M 260 280 L 308 280 L 326 253 L 352 253" fill="none" stroke="#94a3b8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 260 280 L 308 280 L 326 253 L 352 253" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="352" cy="253" r="7" fill="#0f172a" stroke="#ffffff" stroke-width="2.5" />
+            <rect x="18" y="262" width="244" height="36" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+            <circle cx="35" cy="280" r="6" fill="#0f172a" stroke="#fff" stroke-width="1.5" />
+            <text x="48" y="277" font-size="13" font-weight="900" fill="#ffffff">GPIO13 (D7) ‧ 黑線</text>
+            <text x="48" y="292" font-size="11" font-weight="700" fill="#cbd5e1">無源蜂鳴器：虛擬 GND (－)</text>
+          </g>
+
+          <!-- RIGHT WIRE 1: GPIO0 (D3) - Green (Microswitch) -->
+          <g class="wire-group">
+            <path d="M 608 225 L 642 225 L 666 194 L 700 194" fill="none" stroke="#22c55e" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="608" cy="225" r="7" fill="#22c55e" stroke="#ffffff" stroke-width="2.5" />
+            <rect x="698" y="176" width="246" height="36" rx="10" fill="#15803d" stroke="#86efac" stroke-width="2" />
+            <circle cx="715" cy="194" r="6" fill="#4ade80" stroke="#fff" stroke-width="1.5" />
+            <text x="728" y="191" font-size="13" font-weight="900" fill="#ffffff">GPIO0 (D3) ‧ 綠線</text>
+            <text x="728" y="206" font-size="11" font-weight="700" fill="#dcfce7">按鈕模組：微動開關訊號 ⚠️</text>
+          </g>
+
+          <!-- RIGHT WIRE 2: GPIO2 (D4) - Brown (Virtual GND) -->
+          <g class="wire-group">
+            <path d="M 608 253 L 642 253 L 666 242 L 700 242" fill="none" stroke="#a16207" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="608" cy="253" r="7" fill="#92400e" stroke="#ffffff" stroke-width="2.5" />
+            <rect x="698" y="224" width="246" height="36" rx="10" fill="#78350f" stroke="#fcd34d" stroke-width="2" />
+            <circle cx="715" cy="242" r="6" fill="#b45309" stroke="#fff" stroke-width="1.5" />
+            <text x="728" y="239" font-size="13" font-weight="900" fill="#ffffff">GPIO2 (D4) ‧ 咖啡線</text>
+            <text x="728" y="254" font-size="11" font-weight="700" fill="#fef3c7">按鈕＆LED 共用：虛擬 GND</text>
+          </g>
+
+          <!-- RIGHT WIRE 3: GND - Power Black -->
+          <g class="wire-group">
+            <path d="M 608 281 L 642 281 L 666 290 L 700 290" fill="none" stroke="#94a3b8" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 608 281 L 642 281 L 666 290 L 700 290" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="608" cy="281" r="7" fill="#0f172a" stroke="#ffffff" stroke-width="2.5" />
+            <rect x="698" y="272" width="246" height="36" rx="10" fill="#1e293b" stroke="#94a3b8" stroke-width="2" />
+            <circle cx="715" cy="290" r="6" fill="#0f172a" stroke="#fff" stroke-width="1.5" />
+            <text x="728" y="287" font-size="13" font-weight="900" fill="#ffffff">GND ‧ 電源負極 (－)</text>
+            <text x="728" y="302" font-size="11" font-weight="700" fill="#cbd5e1">電源模組（TP4056 OUT-）</text>
+          </g>
+
+          <!-- RIGHT WIRE 4: VBUS (5V) - Power Red -->
+          <g class="wire-group">
+            <path d="M 608 310 L 642 310 L 666 338 L 700 338" fill="none" stroke="#ef4444" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="608" cy="310" r="7" fill="#ef4444" stroke="#ffffff" stroke-width="2.5" />
+            <rect x="698" y="320" width="246" height="36" rx="10" fill="#b91c1c" stroke="#fca5a5" stroke-width="2" />
+            <circle cx="715" cy="338" r="6" fill="#ef4444" stroke="#fff" stroke-width="1.5" />
+            <text x="728" y="335" font-size="13" font-weight="900" fill="#ffffff">VBUS (5V) ‧ 電源正極 (＋)</text>
+            <text x="728" y="350" font-size="11" font-weight="700" fill="#fee2e2">電源模組（經 12mm 開關輸入）</text>
+          </g>
+
+          <!-- Bottom callouts for RST & Type-C -->
+          <text x="278" y="394" text-anchor="end" font-size="11.5" font-weight="800" fill="#cbd5e1">◀ RST 重置鍵</text>
+          <text x="480" y="442" text-anchor="middle" font-size="12" font-weight="800" fill="#38bdf8">▲ Type-C 燒錄連接埠</text>
+        </svg>
+      </div>
+
+      <!-- 3-Module Wiring Checklist Cards -->
+      <div class="wire-list-grid">
+        <div class="wire-mod-box">
+          <h3>🔋 電源模組（右側最下 2 孔）</h3>
+          <ul>
+            <li><span><span class="color-dot" style="background:#ef4444;"></span>電源正極（＋）</span><span class="pin-tag-mini">VBUS (5V)</span></li>
+            <li><span><span class="color-dot" style="background:#0f172a;"></span>電源負極（－）</span><span class="pin-tag-mini">GND</span></li>
+          </ul>
         </div>
-        <div class="pin-box">
-          <span class="pin-code">D4</span>
-          <span class="pin-gpio">GPIO2</span>
-          <div class="pin-role">🧲 開關 ＆ LED<br />共負極虛擬接地</div>
+        <div class="wire-mod-box">
+          <h3>🔊 無源蜂鳴器（左側第 5、6 孔）</h3>
+          <ul>
+            <li><span><span class="color-dot" style="background:#f97316;"></span>蜂鳴器正極 ＋（橘）</span><span class="pin-tag-mini">GPIO12 (D6)</span></li>
+            <li><span><span class="color-dot" style="background:#0f172a;"></span>蜂鳴器負極 －（黑）</span><span class="pin-tag-mini">GPIO13 (D7)</span></li>
+          </ul>
         </div>
-        <div class="pin-box">
-          <span class="pin-code">D5</span>
-          <span class="pin-gpio">GPIO14</span>
-          <div class="pin-role">💡 街機按鈕 LED<br />正極 (＋)</div>
+        <div class="wire-mod-box">
+          <h3>🔴 按鈕模組（左第 4 ＋ 右第 5、6 孔）</h3>
+          <ul>
+            <li><span><span class="color-dot" style="background:#3b82f6;"></span>LED 正極 ＋（藍）</span><span class="pin-tag-mini">GPIO14 (D5)</span></li>
+            <li><span><span class="color-dot" style="background:#22c55e;"></span>微動開關（綠）</span><span class="pin-tag-mini">GPIO0 (D3)</span></li>
+            <li><span><span class="color-dot" style="background:#92400e;"></span>虛擬 GND（咖啡）</span><span class="pin-tag-mini">GPIO2 (D4)</span></li>
+          </ul>
         </div>
-        <div class="pin-box">
-          <span class="pin-code">D6</span>
-          <span class="pin-gpio">GPIO12</span>
-          <div class="pin-role">🎵 無源蜂鳴器<br />正極 (＋)</div>
-        </div>
-        <div class="pin-box">
-          <span class="pin-code">D7</span>
-          <span class="pin-gpio">GPIO13</span>
-          <div class="pin-role">🤫 無源蜂鳴器<br />負極虛擬接地</div>
-        </div>
+      </div>
+
+      <div class="virtual-gnd-tip">
+        💡 <strong>為什麼要導入「虛擬接地（GPIO13、GPIO2）」？</strong>因為 D1 mini 硬體只有 1 支 <code>GND</code> 腳位（已由電源模組使用）；對於<strong>低功耗元件</strong>（微動開關、按鈕 LED、無源蜂鳴器），可透過程式將 GPIO 輸出 <code>LOW (0V)</code> 作為虛擬接地，免麵包板也能輕鬆完成接線！
       </div>
 
       <div class="safety-grid">
@@ -684,7 +895,7 @@
         </div>
         <div class="safety-item">
           <strong>🚨 GPIO0 開機禁忌</strong>
-          <code>D3 (GPIO0)</code> 為 ESP8266 燒錄啟動腳，插電或打開電源瞬間切勿按住大按鈕！
+          <code>GPIO0 (D3 綠線)</code> 為 ESP8266 燒錄啟動腳，插電或打開電源開關瞬間切勿按住大按鈕！
         </div>
         <div class="safety-item">
           <strong>📦 封盒黃金時機</strong>

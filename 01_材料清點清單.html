@@ -713,33 +713,12 @@
           <span class="step-tag tag-03">STEP 03 開發版</span>
           <span class="qty-badge">× 1 組</span>
         </div>
-        <div class="part-art" aria-hidden="true">
-          <svg viewBox="0 0 180 110" width="166" height="102">
-            <!-- Blue PCB -->
-            <rect x="46" y="10" width="88" height="86" rx="7" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5" />
-            <!-- Gold Wi-Fi PCB Antenna -->
-            <path d="M56 18 H124 V25 H68 V31 H118" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
-            <!-- ESP-12F Silver Shield with cute eyes -->
-            <rect x="64" y="36" width="52" height="36" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-width="2" />
-            <circle cx="80" cy="52" r="3" fill="#0f172a" />
-            <circle cx="100" cy="52" r="3" fill="#0f172a" />
-            <path d="M85 59 Q90 64 95 59" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
-            <!-- Pin headers -->
-            <g fill="#facc15" stroke="#92400e" stroke-width="1">
-              <circle cx="53" cy="32" r="3" /><circle cx="53" cy="42" r="3" /><circle cx="53" cy="52" r="3" /><circle cx="53" cy="62" r="3" /><circle cx="53" cy="72" r="3" /><circle cx="53" cy="82" r="3" />
-              <circle cx="127" cy="32" r="3" /><circle cx="127" cy="42" r="3" /><circle cx="127" cy="52" r="3" /><circle cx="127" cy="62" r="3" /><circle cx="127" cy="72" r="3" /><circle cx="127" cy="82" r="3" />
-            </g>
-            <!-- Type-C port (rounded) -->
-            <rect x="74" y="86" width="32" height="15" rx="6" fill="#94a3b8" stroke="#334155" stroke-width="2" />
-            <rect x="81" y="91" width="18" height="5" rx="2.5" fill="#1e293b" />
-            <!-- Highlight D3~D7 right side -->
-            <rect x="121" y="27" width="12" height="60" rx="5" fill="none" stroke="#f43f5e" stroke-width="2" stroke-dasharray="3 2" />
-            <text x="138" y="59" font-size="10" font-weight="900" fill="#e11d48">D3~D7</text>
-          </svg>
+        <div class="part-art" style="background:#ffffff; border-style:solid;" aria-hidden="true">
+          <img src="./images/d1_mini_v4.jpg" alt="ESP8266 D1 MINI V4.0.0 Type-C 實品圖" style="max-height:112px; width:auto; object-fit:contain;" />
         </div>
-        <h3 class="part-name">ESP8266 D1 MINI</h3>
-        <p class="part-spec">內建 Wi-Fi 的超強迷你大腦（含排針）！負責讀取按鈕拍擊、發聲發光，並開出手機免裝 App 的互動網頁。</p>
-        <div class="part-tip warn">💡 核對排針有沒有壓彎；右側 D3–D7 是我們的主要安全接線區！</div>
+        <h3 class="part-name">ESP8266 D1 MINI（V4 Type-C）</h3>
+        <p class="part-spec">內建 2.4GHz Wi-Fi 的超強迷你大腦（含排針）！單面藍色裸晶片＋底部 Type-C 接口，負責感測按鈕與開啟互動網頁。</p>
+        <div class="part-tip warn">💡 核對排針有沒有壓彎；左側用 <code>14 / 12 / 13</code>，右側最下 4 腳用 <code>0 / 2 / GND / VBUS</code>！</div>
         <div class="check-footer">⬜ 點擊確認已點收</div>
       </article>
 
@@ -768,7 +747,7 @@
           </svg>
         </div>
         <h3 class="part-name">無源蜂鳴器</h3>
-        <p class="part-spec">能用 <code>tone()</code> 演奏 Do-Mi-Sol 開機音與各種遊戲音效的小喇叭，接在 <code>D6(+) / D7(-)</code>。</p>
+        <p class="part-spec">能用 <code>tone()</code> 演奏 Do-Mi-Sol 開機音與各種遊戲音效的小喇叭，接左側 <code>GPIO12(+橘) / GPIO13(黑)</code>。</p>
         <div class="part-tip">💡 辨認「無源」特徵：翻到背面會看到綠色電路板（非全黑封膠）；長腳為正極（＋）。</div>
         <div class="check-footer">⬜ 點擊確認已點收</div>
       </article>
@@ -799,7 +778,7 @@
         </div>
         <h3 class="part-name">14500 電池（含電池座）</h3>
         <p class="part-spec">3.7V（滿電 4.2V）可充電鋰電池與單節電池盒，讓按鈕擺脫電源線，無線帶著到處玩！</p>
-        <div class="part-tip danger">🚨 安全紅線：電池正極經充電板／開關接主板 <code>5V</code> 腳位，切勿直插 <code>3.3V</code>！</div>
+        <div class="part-tip danger">🚨 安全紅線：電池正極經充電板／開關接主板 <code>VBUS (5V)</code> 腳位，切勿直插 <code>3.3V</code>！</div>
         <div class="check-footer">⬜ 點擊確認已點收</div>
       </article>
 
