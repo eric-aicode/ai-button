@@ -5,7 +5,8 @@
 🌐 **線上課程入口網站（GitHub Pages）**：https://eric-aicode.github.io/ai-button/  
 📋 **主辦單位專用課程計畫表**：https://eric-aicode.github.io/ai-button/00_主辦單位課程計畫表.html  
 📦 **圖文並茂材料清點清單**：https://eric-aicode.github.io/ai-button/01_材料清點清單.html  
-🎬 **單元二硬體組裝影音專頁**：https://eric-aicode.github.io/ai-button/02_硬體製作與組裝教學.html
+🎬 **單元二硬體組裝影音專頁**：https://eric-aicode.github.io/ai-button/02_硬體製作與組裝教學.html  
+🛠️ **單元三 AIoT 環境建置手冊**：https://eric-aicode.github.io/ai-button/03_AIoT開發環境建置.html
 
 ---
 

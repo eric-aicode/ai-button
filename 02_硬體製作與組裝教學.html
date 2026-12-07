@@ -591,10 +591,10 @@
         <span>⚡ AI 創意程式設計：按鈕無限城</span>
       </a>
       <div class="nav-links">
-        <a class="nav-btn" href="./index.html">🏠 回課程首頁</a>
+        <a class="nav-btn" href="./index.html">🏠 首頁</a>
         <a class="nav-btn" href="./01_材料清點清單.html">📦 材料清點</a>
-        <a class="nav-btn" href="./00_主辦單位課程計畫表.html">📋 主辦單位計畫表</a>
-        <a class="nav-btn" href="https://github.com/eric-aicode/ai-button" target="_blank" rel="noopener">💻 GitHub</a>
+        <a class="nav-btn" href="./03_AIoT開發環境建置.html">🛠️ 單元三環境</a>
+        <a class="nav-btn" href="./00_主辦單位課程計畫表.html">📋 課程計畫表</a>
       </div>
     </div>
   </nav>
@@ -770,7 +770,6 @@
           <!-- Unused pin gray subtle labels -->
           <g font-size="11.5" font-weight="700" fill="#94a3b8" font-family="ui-monospace, monospace">
             <text x="316" y="115" text-anchor="end">RST</text>
-            <text x="316" y="144" text-anchor="end">A0</text>
             <text x="316" y="172" text-anchor="end">16 (D0)</text>
             <text x="316" y="314" text-anchor="end" fill="#fca5a5">3.3V (勿接電池)</text>
 
@@ -778,6 +777,16 @@
             <text x="644" y="144" text-anchor="start">RX</text>
             <text x="644" y="172" text-anchor="start">5 (D1)</text>
             <text x="644" y="201" text-anchor="start">4 (D2)</text>
+          </g>
+
+          <!-- OPTIONAL LEFT WIRE 0: A0 - Purple Dashed (100kΩ Battery Monitor) -->
+          <g class="wire-group">
+            <path d="M 260 118 L 308 118 L 326 140 L 352 140" fill="none" stroke="#c084fc" stroke-width="4.5" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="352" cy="140" r="6.5" fill="#a855f7" stroke="#ffffff" stroke-width="2.2" />
+            <rect x="18" y="100" width="244" height="36" rx="10" fill="#581c87" stroke="#d8b4fe" stroke-width="2" stroke-dasharray="5 3" />
+            <circle cx="35" cy="118" r="5.5" fill="#c084fc" stroke="#fff" stroke-width="1.5" />
+            <text x="48" y="115" font-size="12.5" font-weight="900" fill="#ffffff">✨ 選配 A0 ‧ 串 100kΩ 電阻</text>
+            <text x="48" y="130" font-size="10.8" font-weight="700" fill="#f3e8ff">另一端接 VBUS ➔ 即時測電池電量</text>
           </g>
 
           <!-- LEFT WIRE 1: GPIO14 (D5) - Blue (Button LED +) -->
@@ -852,6 +861,13 @@
             <text x="728" y="350" font-size="11" font-weight="700" fill="#fee2e2">電源模組（經 12mm 開關輸入）</text>
           </g>
 
+          <!-- OPTIONAL RIGHT NOTE: Electrolytic Capacitor across GND & VBUS -->
+          <g class="wire-group">
+            <rect x="698" y="368" width="246" height="36" rx="10" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5 3" />
+            <text x="714" y="384" font-size="12" font-weight="900" fill="#fef08a">✨ 選配：並聯 470–1000µF 電容</text>
+            <text x="714" y="398" font-size="10.5" font-weight="700" fill="#ede9fe">長腳(＋)接 VBUS、條紋短腳(－)接 GND</text>
+          </g>
+
           <!-- Bottom callouts for RST & Type-C -->
           <text x="278" y="394" text-anchor="end" font-size="11.5" font-weight="800" fill="#cbd5e1">◀ RST 重置鍵</text>
           <text x="480" y="442" text-anchor="middle" font-size="12" font-weight="800" fill="#38bdf8">▲ Type-C 燒錄連接埠</text>
@@ -886,6 +902,18 @@
 
       <div class="virtual-gnd-tip">
         💡 <strong>為什麼要導入「虛擬接地（GPIO13、GPIO2）」？</strong>因為 D1 mini 硬體只有 1 支 <code>GND</code> 腳位（已由電源模組使用）；對於<strong>低功耗元件</strong>（微動開關、按鈕 LED、無源蜂鳴器），可透過程式將 GPIO 輸出 <code>LOW (0V)</code> 作為虛擬接地，免麵包板也能輕鬆完成接線！
+      </div>
+
+      <!-- Pro Hardware Upgrade Tips: A0 Battery + Decoupling Capacitor -->
+      <div class="safety-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px;">
+        <div class="safety-item" style="background:#f5f3ff; border-color:#c4b5fd; color:#4c1d95;">
+          <strong style="color:#5b21b6;">🔋 進階強化 1：A0 ＋ 100kΩ 電阻測電池電量</strong>
+          D1 mini 的 <code>A0</code> 內建 220k＋100k 分壓器（上限 3.2V）。只要在 <code>VBUS</code>（電池正極）與 <code>A0</code> 之間再串聯 <strong>1 顆 100kΩ 電阻</strong>，滿電 4.2V 剛好縮小為安全上限 1.0V（<code>電壓 ≈ analogRead(A0) / 1023.0 × 4.2V</code>），就能在網頁即時顯示電量％！
+        </div>
+        <div class="safety-item" style="background:#f0fdf4; border-color:#86efac; color:#065f46;">
+          <strong style="color:#047857;">🛡️ 進階強化 2：並聯 470–1000µF 電容防重開機</strong>
+          ESP8266 發射 Wi-Fi 瞬間會產生 300～450mA 突波電流，電池電壓若瞬間掉壓就會重開機。在 <code>VBUS</code> 與 <code>GND</code> 間並聯一顆 <strong>470µF～1000µF 電解電容</strong>當作「電力小水塔」，就能穩穩扛住瞬時大電流！（⚠️ 長腳 <code>+</code> 接 VBUS、條紋短腳 <code>-</code> 接 GND，不可接反）
+        </div>
       </div>
 
       <div class="safety-grid">

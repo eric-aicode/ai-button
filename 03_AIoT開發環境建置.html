@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元三：AIoT 開發環境建置｜按鈕無限城</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #f0f9ff;
+      --indigo: #4338ca;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --green-border: #a7f3d0;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(14, 165, 233, 0.13), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.1), transparent 30%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 20px;
+    }
+
+    .topnav-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 20px auto 56px;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 52%, #4338ca 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 22px 28px;
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.22);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #fef08a;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(240, 249, 255, 0.94);
+    }
+
+    /* Token Saver Golden Rule Banner */
+    .token-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .token-icon {
+      font-size: 2rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .token-banner strong {
+      display: block;
+      font-size: 0.98rem;
+      color: #92400e;
+      margin-bottom: 2px;
+    }
+
+    .token-banner span {
+      font-size: 0.87rem;
+      color: #78350f;
+    }
+
+    /* Progress Bar */
+    .progress-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      flex: 1;
+      min-width: 180px;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0284c7, #10b981);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .progress-status {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .progress-status.done {
+      color: var(--green);
+    }
+
+    /* Step Cards */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .step-card.completed {
+      border-color: var(--green);
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
+    }
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid #f1f5f9;
+    }
+
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bae6fd;
+      font-size: 0.82rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .step-card.completed .step-num {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: var(--green-border);
+    }
+
+    .step-card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .token-pill {
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      white-space: nowrap;
+    }
+
+    .step-body {
+      font-size: 0.93rem;
+      color: #334155;
+    }
+
+    .step-body ol,
+    .step-body ul {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+
+    .step-body li {
+      margin-bottom: 6px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bae6fd;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .link-btn.dark {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .link-btn.dark:hover {
+      background: #1e293b;
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0 14px;
+      overflow-x: auto;
+    }
+
+    .code-box code {
+      color: #7dd3fc;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .copy-mini {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-mini:hover {
+      background: #0284c7;
+      border-color: #0284c7;
+    }
+
+    .callout {
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.87rem;
+      margin: 10px 0 14px;
+    }
+
+    .callout.info {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      color: #1e3a8a;
+    }
+
+    .callout.warn {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      border-left: 4px solid var(--amber);
+      color: #92400e;
+    }
+
+    .callout.ok {
+      background: var(--green-soft);
+      border: 1px solid var(--green-border);
+      border-left: 4px solid var(--green);
+      color: #065f46;
+    }
+
+    /* 3-in-1 Check Grid */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .verify-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .verify-box .v-emoji {
+      font-size: 1.6rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .verify-box strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .verify-box span {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .done-btn {
+      appearance: none;
+      width: 100%;
+      margin-top: 8px;
+      border: 1.5px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 800;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .done-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+      background: var(--green-soft);
+    }
+
+    .step-card.completed .done-btn {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    /* FAQ Accordion */
+    .faq-card {
+      background: var(--surface);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .faq-card h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+
+    details:last-child {
+      margin-bottom: 0;
+    }
+
+    summary {
+      font-weight: 800;
+      font-size: 0.93rem;
+      cursor: pointer;
+      color: var(--ink);
+    }
+
+    details p {
+      margin: 8px 0 2px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 18px;
+      }
+      .verify-grid {
+        grid-template-columns: 1fr;
+      }
+      .step-card {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="./index.html">⚡ AI 創意程式設計：按鈕無限城</a>
+      <div class="nav-links">
+        <a class="nav-btn" href="./index.html">🏠 首頁</a>
+        <a class="nav-btn" href="./01_材料清點清單.html">📦 材料清點</a>
+        <a class="nav-btn" href="./02_硬體製作與組裝教學.html">🎬 單元二硬體</a>
+        <a class="nav-btn" href="./00_主辦單位課程計畫表.html">📋 課程計畫表</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div>
+        <span class="hero-badge">🚀 下午場 ‧ 單元三（13:00–14:00）‧ 先 GitHub 後 Antigravity</span>
+        <h1>AIoT 開發環境建置 ＆ 首次燒錄驗收</h1>
+        <p>跟著以下 5 大關卡走完「驅動 ➔ 0 Token 編譯環境 ➔ GitHub ➔ Antigravity ➔ Stage 1 聲光自檢」，三合一驗收全過就能安心鎖螺絲封盒！</p>
+      </div>
+      <!-- Cute ESP8266 Chip Robot -->
+      <div aria-hidden="true">
+        <svg viewBox="0 0 76 76" width="76" height="76">
+          <g stroke="#bae6fd" stroke-width="3.2" stroke-linecap="round">
+            <line x1="10" y1="28" x2="18" y2="28" /><line x1="10" y1="40" x2="18" y2="40" /><line x1="10" y1="52" x2="18" y2="52" />
+            <line x1="58" y1="28" x2="66" y2="28" /><line x1="58" y1="40" x2="66" y2="40" /><line x1="58" y1="52" x2="66" y2="52" />
+          </g>
+          <line x1="38" y1="18" x2="38" y2="9" stroke="#fef08a" stroke-width="3.2" />
+          <circle cx="38" cy="8" r="4.5" fill="#fde047" />
+          <rect x="18" y="18" width="40" height="44" rx="10" fill="#0ea5e9" stroke="#fff" stroke-width="2.5" />
+          <rect x="24" y="25" width="28" height="19" rx="6" fill="#0f172a" />
+          <circle cx="32" cy="34.5" r="3.4" fill="#38bdf8" />
+          <circle cx="44" cy="34.5" r="3.4" fill="#38bdf8" />
+          <path d="M32 52 Q38 57 44 52" fill="none" stroke="#fef08a" stroke-width="2.6" stroke-linecap="round" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Token Saver Rule -->
+    <div class="token-banner">
+      <div class="token-icon">💎</div>
+      <div>
+        <strong>省 Token 黃金法則：環境安裝與編譯燒錄「全程 0 Token」！</strong>
+        <span>千萬不要請 AI 幫你慢慢裝驅動、裝 ESP8266 核心或執行燒錄！全部交給我們準備好的<strong>一鍵批次檔（.bat）</strong>處理，把 100% 寶貴的 AI 額度保留給下午最精彩的「Vibe Coding 創意遊戲創作」！</span>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-card">
+      <span style="font-weight:900; font-size:0.95rem;">🧭 單元三建置進度</span>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <span id="progressStatus" class="progress-status">已完成 0 / 5 關卡</span>
+    </div>
+
+    <!-- 5 Steps -->
+    <section class="step-list">
+      <!-- Step 1: USB & CH340 -->
+      <article id="step-1" class="step-card">
+        <div class="step-head">
+          <div class="step-left">
+            <span class="step-num">關卡 1</span>
+            <h2>🔌 連接 Type-C 資料線 ＆ 確認 CH340 驅動</h2>
+          </div>
+          <span class="token-pill">💎 0 Token</span>
+        </div>
+        <div class="step-body">
+          <ol>
+            <li>確認按鈕側邊電源開關先切為「關閉」，用 <strong>Type-C 資料傳輸線</strong>將 D1 mini V4 接到電腦（⚠️ 插電瞬間不要按住大按鈕！）。</li>
+            <li>在 Windows 開始按鈕按右鍵 ➔ 打開「<strong>裝置管理員</strong>」➔ 展開「<strong>連接埠 (COM 和 LPT)</strong>」。</li>
+            <li>若已看到 <code>USB-SERIAL CH340 (COMx)</code> 代表驅動已就緒，記下你的 COM 編號（例如 <code>COM3</code> 或 <code>COM4</code>）即可直接過關！</li>
+            <li>若出現黃色驚嘆號或沒看到 COM 埠：請執行現場隨身碟或下方官網的 <strong>CH340 驅動安裝程式</strong>，點 <code>INSTALL</code> 後重新插拔線材。</li>
+          </ol>
+          <div class="action-row">
+            <a class="link-btn" href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener">⬇️ 下載官方 CH340 驅動 (Windows)</a>
+          </div>
+          <div class="callout warn">
+            ⚠️ <strong>踩雷提醒：</strong>如果換了驅動還是完全沒聲音也沒出現新裝置，90% 是拿到「純充電線」！請換一條確定能傳手機照片的 Type-C 傳輸線。
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(1)">⬜ 完成關卡 1（已看到我的 COM 埠！）</button>
+        </div>
+      </article>
+
+      <!-- Step 2: GitHub FIRST -->
+      <article id="step-2" class="step-card">
+        <div class="step-head">
+          <div class="step-left">
+            <span class="step-num">關卡 2</span>
+            <h2>🐙 先搞定 GitHub 帳號 ＆ 下載課程專案包</h2>
+          </div>
+          <span class="token-pill">💎 0 Token ‧ 先 GitHub</span>
+        </div>
+        <div class="step-body">
+          <div class="callout info">
+            💡 <strong>為什麼先教 GitHub 再開 Antigravity？</strong>註冊 GitHub 常需收 Email 驗證碼與人機驗證，先過關就不會打斷下午創作心流；而且我們能直接從 GitHub 把「課程教材包＋一鍵工具」整包帶回家，下午做完作品也能存回自己的雲端書櫃！
+          </div>
+          <ol>
+            <li>點開下方 GitHub 網站，登入或註冊個人帳號（完成 Email 驗證碼）。</li>
+            <li>前往本課程儲存庫 <code>eric-aicode/ai-button</code>，點綠色按鈕 <strong><code>&lt;&gt; Code</code> ➔ <code>Download ZIP</code></strong>（或已安裝 Git 者可直接 <code>git clone</code>）。</li>
+            <li>將壓縮包解壓縮到乾淨的本機資料夾（例如 <strong><code>D:\ai-button</code></strong> 或桌面，建議避開雲端硬碟同步資料夾以免編譯卡檔）。</li>
+          </ol>
+          <div class="action-row">
+            <a class="link-btn dark" href="https://github.com/signup" target="_blank" rel="noopener">🐙 註冊／登入 GitHub</a>
+            <a class="link-btn" href="https://github.com/eric-aicode/ai-button" target="_blank" rel="noopener">📦 前往課程儲存庫下載範本</a>
+          </div>
+          <div class="code-box">
+            <code>git clone https://github.com/eric-aicode/ai-button.git</code>
+            <button class="copy-mini" type="button" onclick="copyText('git clone https://github.com/eric-aicode/ai-button.git')">複製指令</button>
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(2)">⬜ 完成關卡 2（GitHub 登入 OK ＋ 教材已解壓縮！）</button>
+        </div>
+      </article>
+
+      <!-- Step 3: 0-Token One-Click ESP8266 Core -->
+      <article id="step-3" class="step-card">
+        <div class="step-head">
+          <div class="step-left">
+            <span class="step-num">關卡 3</span>
+            <h2>🛠️ 一鍵安裝 ESP8266 編譯環境（免開 AI）</h2>
+          </div>
+          <span class="token-pill">💎 0 Token ‧ 一鍵自動化</span>
+        </div>
+        <div class="step-body">
+          <ol>
+            <li>打開剛剛解壓縮好的專案資料夾，進入裡面的 <strong><code>tools\</code></strong> 資料夾。</li>
+            <li>對著 <strong><code>01_一鍵安裝ESP8266環境.bat</code></strong> 連續點兩下，程式會自動安裝 Arduino CLI 並設定 ESP8266 開發板核心（首次約需 1～3 分鐘）。</li>
+            <li>看到綠色提示「<code>🎉 恭喜！ESP8266 開發環境已安裝完成</code>」即大功告成！</li>
+          </ol>
+          <div class="callout warn">
+            💾 <strong>離線隨身碟備援：</strong>若現場教室網路塞車或電腦權限無法自動下載，請直接向講師借用隨身碟，複製「免安裝 Arduino 綠色包」即可跳過等待！
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(3)">⬜ 完成關卡 3（ESP8266 核心已安裝就緒！）</button>
+        </div>
+      </article>
+
+      <!-- Step 4: Antigravity Setup -->
+      <article id="step-4" class="step-card">
+        <div class="step-head">
+          <div class="step-left">
+            <span class="step-num">關卡 4</span>
+            <h2>✨ 開啟 Antigravity 載入專案（免裝複雜擴充！）</h2>
+          </div>
+          <span class="token-pill">🤖 準備好 AI 助手</span>
+        </div>
+        <div class="step-body">
+          <ol>
+            <li>安裝並開啟 <strong>Antigravity</strong>，使用 Google 帳號完成登入。</li>
+            <li>點擊左上角 <strong><code>File</code> ➔ <code>Open Folder...</code></strong>，選擇剛剛解壓縮好的 <code>ai-button</code> 專案資料夾。</li>
+            <li><strong>不需安裝任何複雜的 C++ / Arduino 擴充元件！</strong>（編譯與燒錄由 <code>tools\</code> 的一鍵批次檔負責，既省時又不怕跳一堆紅字警告；若想切換繁體中文介面，點左側方塊圖示 Extensions 搜尋 <code>Chinese (Traditional)</code> 安裝重開即可）。</li>
+            <li>試著在右側對話框貼上下方「破冰體驗指令」，認識你的 AI 工程師夥伴！</li>
+          </ol>
+          <div class="code-box">
+            <code>請用白話文，3 句話向零基礎老師介紹 Stage1_HardwareCheck.ino 做了哪 3 件酷事？</code>
+            <button class="copy-mini" type="button" onclick="copyText('請用白話文，3 句話向零基礎老師介紹 Stage1_HardwareCheck.ino 做了哪 3 件酷事？')">複製提問</button>
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(4)">⬜ 完成關卡 4（Antigravity 已開啟專案並能對話！）</button>
+        </div>
+      </article>
+
+      <!-- Step 5: Stage 1 First Burn & Seal the Box -->
+      <article id="step-5" class="step-card">
+        <div class="step-head">
+          <div class="step-left">
+            <span class="step-num">關卡 5 ‧ 大魔王驗收</span>
+            <h2>🔥 Stage 1 聲光自檢首次燒錄 ＆ 正式封盒！</h2>
+          </div>
+          <span class="token-pill">💎 0 Token 一鍵燒錄</span>
+        </div>
+        <div class="step-body">
+          <ol>
+            <li>確認按鈕已透過 Type-C 線接上電腦，且沒有壓著大按鈕。</li>
+            <li>進入 <code>tools\</code> 資料夾，雙擊 <strong><code>02_一鍵編譯並燒錄按鈕.bat</code></strong>。</li>
+            <li>選單按 Enter（預設選擇 <code>[1] Stage1_HardwareCheck</code>），工具會自動偵測 COM 埠、以安全預設值 <code>d1_mini</code> 編譯並寫入按鈕！</li>
+            <li>燒錄成功後，立刻完成以下「<strong>三合一硬體驗收</strong>」：</li>
+          </ol>
+
+          <div class="verify-grid">
+            <div class="verify-box">
+              <span class="v-emoji">🎵</span>
+              <strong>1. 開機歡迎音＋閃燈</strong>
+              <span>自動響起 Do-Mi-Sol-高Do，按鈕 LED 同步快閃 3 下</span>
+            </div>
+            <div class="verify-box">
+              <span class="v-emoji">🎹</span>
+              <strong>2. 拍擊亮燈＋彈音階</strong>
+              <span>每拍一下按鈕立刻亮燈，依序彈出 Do-Re-Mi-Fa-Sol-La-Si-Do！</span>
+            </div>
+            <div class="verify-box">
+              <span class="v-emoji">🏆</span>
+              <strong>3. 長按 2 秒過關曲</strong>
+              <span>按住大按鈕 2 秒響起勝利慶祝音樂並狂閃 5 下！</span>
+            </div>
+          </div>
+
+          <div class="callout ok">
+            🎉 <strong>恭喜過關！</strong>只要以上三項全部通過，代表你的焊接、電源、蜂鳴器、微動開關、LED 與電腦燒錄全部 100% 正常——現在可以拿出十字起子，<strong>正式鎖上 4 顆螺絲封盒</strong>，準備進入單元四無線黑科技！
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(5)">⬜ 完成關卡 5（三合一驗收全過，已正式封盒！）</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Troubleshooting FAQ -->
+    <section class="faq-card">
+      <h2>🚑 現場 5 大常見問題排錯急救箱</h2>
+
+      <details>
+        <summary>❓ 1. Type-C 線插上去電腦完全沒出現 COM 埠怎麼辦？</summary>
+        <p>① 先確認不是拿到「純充電線」（可借鄰座確定能燒錄的線交叉測試）；② 確認已安裝 CH340 驅動；③ 檢查按鈕盒側邊電源開關或電池模組沒有短路發燙。</p>
+      </details>
+
+      <details>
+        <summary>❓ 2. 燒錄卡在 Connecting........_____ 失敗怎麼辦？</summary>
+        <p>① 檢查是否有開著 Arduino 序列埠監控視窗佔住 COM 埠（先關閉它）；② 確認沒有誤壓著大按鈕（<code>GPIO0</code>）；③ 打開盒蓋按一下板子左下角 <code>RST</code> 重置鍵後重跑 <code>02_一鍵編譯並燒錄按鈕.bat</code>。</p>
+      </details>
+
+      <details>
+        <summary>❓ 3. 開機有聽到聲音、燈也會閃，但拍按鈕完全沒反應？</summary>
+        <p>請檢查按鈕模組的 <strong>🟢 綠線（GPIO0 / D3）</strong>與 <strong>🟤 咖啡線（GPIO2 / D4 虛擬 GND）</strong>是否插牢或鬆脫，並確認微動開關接腳確實有接在常開接點（NO 與 COM）。</p>
+      </details>
+
+      <details>
+        <summary>❓ 4. 拍按鈕有聲音，但是按鈕 LED 不會亮？</summary>
+        <p>① 檢查 <strong>🔵 藍線（GPIO14 / D5）</strong>與 <strong>🟤 咖啡線（GPIO2 / D4）</strong>是否接反或接觸不良；② 大按鈕內部的 LED 燈泡具有正負極性，拔出來旋轉 180 度重新裝回通常就會亮了！</p>
+      </details>
+
+      <details>
+        <summary>❓ 5. 按鈕燈會亮，但是完全沒有聲音？</summary>
+        <p>① 檢查蜂鳴器 <strong>🟠 橘線（GPIO12 / D6 正極＋）</strong>與 <strong>⚫ 黑線（GPIO13 / D7 負極－）</strong>是否焊牢或插對孔位（左側第 5、6 孔）；② 確認使用的是「無源蜂鳴器」（背面看得到綠色電路板）。</p>
+      </details>
+    </section>
+
+    <footer>
+      AI 創意程式設計：按鈕無限城 ‧ 單元三 AIoT 開發環境建置手冊 ‧
+      <a href="./index.html" style="color: var(--primary); font-weight: 700;">回課程首頁</a>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">✅ 已複製到剪貼簿！</div>
+
+  <script>
+    const STORAGE_KEY = "ai_button_unit3_progress_v1";
+    const TOTAL = 5;
+    let state = { 1: false, 2: false, 3: false, 4: false, 5: false };
+    const labels = {
+      1: "關卡 1（已看到我的 COM 埠！）",
+      2: "關卡 2（GitHub 登入 OK ＋ 教材已解壓縮！）",
+      3: "關卡 3（ESP8266 核心已安裝就緒！）",
+      4: "關卡 4（Antigravity 已開啟專案並能對話！）",
+      5: "關卡 5（三合一驗收全過，已正式封盒！）"
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      for (let i = 1; i <= TOTAL; i++) {
+        if (saved[i]) state[i] = true;
+      }
+    } catch (e) {}
+
+    function render() {
+      let done = 0;
+      for (let i = 1; i <= TOTAL; i++) {
+        const card = document.getElementById("step-" + i);
+        const btn = card.querySelector(".done-btn");
+        if (state[i]) {
+          done++;
+          card.classList.add("completed");
+          btn.textContent = "✅ 已完成 " + labels[i] + "（再點可取消）";
+        } else {
+          card.classList.remove("completed");
+          btn.textContent = "⬜ 完成" + labels[i];
+        }
+      }
+      document.getElementById("progressFill").style.width = (done / TOTAL) * 100 + "%";
+      const st = document.getElementById("progressStatus");
+      if (done === TOTAL) {
+        st.textContent = "🎉 5 / 5 全部完成！可以進入單元四無線實戰！";
+        st.classList.add("done");
+      } else {
+        st.textContent = "已完成 " + done + " / " + TOTAL + " 關卡";
+        st.classList.remove("done");
+      }
+    }
+
+    function toggleStep(n) {
+      state[n] = !state[n];
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      render();
+    }
+
+    let toastTimer = null;
+    function copyText(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(showToast).catch(function () { fallbackCopy(str); });
+      } else {
+        fallbackCopy(str);
+      }
+    }
+
+    function fallbackCopy(str) {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast() {
+      const t = document.getElementById("toast");
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+
+    render();
+  </script>
+</body>
+</html>
