@@ -890,7 +890,8 @@
             <div class="check-opts">
               <label><input type="checkbox" id="optDualWifi" checked onchange="buildPrompt()" /> 🌐 <strong>雙模 Wi-Fi（AP+STA）＋ 網頁設定外網帳密</strong>（EEPROM 記憶最後 3 組 ＋ 4 碼 mDNS 短網址）</label>
               <label><input type="checkbox" id="optOta" checked onchange="buildPrompt()" /> 📡 內建 <code>/update</code> Web OTA（封盒後可用手機免拆線換新遊戲！）</label>
-              <label><input type="checkbox" id="optCloudOta" onchange="buildPrompt()" /> ☁️ 進階：GitHub 雲端一鍵 OTA（連外網後長按 8 秒從個人 GitHub 更新 <code>.bin</code>）</label>
+              <label><input type="checkbox" id="optCloudOta" checked onchange="buildPrompt()" /> ☁️ <strong>神技：GitHub 固定檔名雲端 OTA</strong>（長按 8 秒，全班不管幾顆按鈕同步抓最新 <code>.bin</code>！）</label>
+              <input id="customOtaUrl" class="input-field" type="text" placeholder="選填你的 GitHub 固定網址（例：https://raw.githubusercontent.com/你的帳號/my-ai-button/main/firmware_latest.bin）" oninput="buildPrompt()" style="margin:2px 0 4px; font-size:0.8rem;" />
               <label><input type="checkbox" id="optBat" checked onchange="buildPrompt()" /> 🔋 支援 <code>A0</code> 100kΩ 電池電量顯示（未接電阻自動隱藏）</label>
               <label><input type="checkbox" id="optCompat" checked onchange="buildPrompt()" /> 📺 舊平板／教室大螢幕相容保護（Canvas 不用 CSS 變數、roundRect 降級）</label>
               <label><input type="checkbox" id="optSaveToken" checked onchange="buildPrompt()" /> 💎 省 Token 護盾（請 AI 只寫程式碼，不浪費額度跑終端機編譯）</label>
@@ -993,6 +994,43 @@
             <button class="u-prompt-btn" type="button" onclick="copyRaw('請在網頁右上角新增一個「⚙️ 老師自訂題庫」按鈕，讓我可以直接貼上自己的跨科題目並自動存進瀏覽器 localStorage，不要改硬體腳位。')">📚 「幫我加一個『老師自訂題庫』貼上視窗！」</button>
             <button class="u-prompt-btn" type="button" onclick="copyRaw('請在網頁加上「本機前三名英雄榜」，破紀錄時顯示「👑 新紀錄誕生！」並讓實體按鈕 LED 快閃 5 下慶祝，不要改硬體腳位。')">👑 「幫我加上前三名英雄榜＋破紀錄狂閃慶祝！」</button>
           </div>
+        </div>
+      </div>
+      <!-- Pro Trick Card: Fixed GitHub .bin URL + 8-Second Long Press Fleet OTA -->
+      <div style="margin-top:16px; background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 60%,#312e81 100%); color:#ffffff; border:2px solid #38bdf8; border-radius:18px; padding:20px 22px; box-shadow:0 14px 32px rgba(15,23,42,0.22);">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+          <strong style="font-size:1.08rem; color:#fde047;">☁️ 講師私房神技：GitHub 固定檔名 `.bin` ➔ 長按 8 秒全班 30 顆同步升級！</strong>
+          <span style="font-size:0.78rem; font-weight:900; background:rgba(56,189,248,0.2); border:1px solid #38bdf8; color:#bae6fd; padding:3px 10px; border-radius:999px;">零拆盒 ‧ 零插線 ‧ 一對多批量升級</span>
+        </div>
+
+        <p style="margin:0 0 12px; font-size:0.88rem; color:#e2e8f0; line-height:1.6;">
+          以後班上有 <strong>10 顆、30 顆</strong>封好盒的按鈕想改遊戲或換段考題庫，千萬別一顆顆拆螺絲插 USB！只要把最新編譯好的 <code>.bin</code> 永遠覆蓋成 GitHub 裡的<strong>同一個固定檔名（例如 <code>firmware_latest.bin</code>）</strong>推上 <code>main</code>，它的下載網址永遠不變：
+        </p>
+
+        <div class="code-mini" style="border:1px solid #38bdf8; margin-bottom:12px;">
+          <code>https://raw.githubusercontent.com/你的帳號/my-ai-button/main/firmware_latest.bin</code>
+          <button class="copy-sm" type="button" onclick="copyMini(this)">複製網址格式</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:10px; margin-bottom:12px; font-size:0.83rem;">
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:11px 13px;">
+            <strong style="color:#7dd3fc; display:block; margin-bottom:3px;">① 電腦編譯覆蓋固定檔名</strong>
+            每次改版完，編譯出 <code>.bin</code> 直接覆蓋 <code>firmware_latest.bin</code> 並 <code>git push</code> 上公開（Public）倉庫。
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:11px 13px;">
+            <strong style="color:#fde047; display:block; margin-bottom:3px;">② 全班一起長按按鈕 8 秒</strong>
+            只要按鈕連上教室 Wi-Fi，長按 8 秒聽到「三連升調」放開，所有按鈕依晶片 ID 自動錯峰排隊下載最新韌體！
+          </div>
+          <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:11px 13px;">
+            <strong style="color:#86efac; display:block; margin-bottom:3px;">③ 不變磚安全鐵律</strong>
+            編譯永遠鎖定預設 <code>esp8266:esp8266:d1_mini</code>（絕不改 MMU），下載成功自動重開機並響起 <code>Do-Mi-Sol-高Do</code>！
+          </div>
+        </div>
+
+        <div style="font-size:0.8rem; font-weight:800; color:#bae6fd; margin-bottom:4px;">⚡ 0 Token 一鍵編譯 ➔ 覆蓋固定檔名 <code>firmware_latest.bin</code> ➔ 推送 GitHub 指令（把 MyGame 換成你的資料夾）：</div>
+        <div class="code-mini" style="border:1px solid rgba(253,224,71,0.45);">
+          <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini --export-binaries MyGame; Copy-Item "MyGame\build\esp8266.esp8266.d1_mini\MyGame.ino.bin" "firmware_latest.bin" -Force; git add firmware_latest.bin; git commit -m "更新最新雲端 OTA 韌體"; git push origin main</code>
+          <button class="copy-sm" type="button" onclick="copyMini(this)">複製發布指令</button>
         </div>
       </div>
     </section>
@@ -1146,8 +1184,9 @@
       }
 
       const extras = [];
+      const otaUrl = (document.getElementById("customOtaUrl") ? document.getElementById("customOtaUrl").value.trim() : "") || "https://raw.githubusercontent.com/你的帳號/my-ai-button/main/firmware_latest.bin";
       if (useOta) extras.push("- 內建 ESP8266HTTPUpdateServer，打開 http://192.168.4.1/update（或 http://<後4碼>.local/update）可免拆線無線 Web OTA 更新韌體。");
-      if (useCloudOta) extras.push("- 內建 GitHub 雲端一鍵 OTA（實體按鈕長按 8 秒或網頁觸發，從 GitHub raw .bin 直連下載寫入；下載時呼叫 WiFi.setSleepMode(WIFI_NONE_SLEEP) 且不可呼叫 WiFi.mode(WIFI_STA) 避免踢斷外網，含錯峰重試保護）。");
+      if (useCloudOta) extras.push("- 內建 GitHub 固定檔名雲端一鍵 OTA：固定抓取 " + otaUrl + " ；不管有幾顆按鈕，只要連上外網並長按實體按鈕 8 秒（播放三連升調啟動音，成功播 Do-Mi-Sol-高Do，失敗播低音提示），即依晶片 ID 隨機錯峰排隊下載最新 .bin 自動寫入重啟！下載流程務必呼叫 WiFi.setSleepMode(WIFI_NONE_SLEEP)、server.stop()、設定 25 秒逾時與 5 次退避重試，且絕不可呼叫 WiFi.mode(WIFI_STA) 以免踢斷外網。");
       if (useBat) extras.push("- 支援 A0 串接 100kΩ 電阻至 VBUS 偵測 14500 電量（總分壓比 4.2；若讀值低於 2.2V 代表未接電阻，網頁自動隱藏電量圖示）。");
       if (useCompat) extras.push("- 確保舊平板／大螢幕瀏覽器相容：Canvas 繪圖不可用 CSS var(--xxx) 色碼，roundRect 必須加降級保護。");
       if (extras.length > 0) {
