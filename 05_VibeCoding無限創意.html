@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元五：Vibe Coding 無限創意｜按鈕無限城</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f3ff;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --pink: #ec4899;
+      --cyan: #0284c7;
+      --amber: #f59e0b;
+      --green: #059669;
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(91, 33, 182, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(236, 72, 153, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(124, 58, 237, 0.14), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.12), transparent 36%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    @keyframes magicFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 20px;
+    }
+
+    .topnav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 20px auto 56px;
+      padding: 0 20px;
+    }
+
+    /* Magic Hero */
+    .hero {
+      background: linear-gradient(130deg, #3b0764 0%, #7c3aed 45%, #db2777 82%, #f59e0b 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 26px 30px;
+      box-shadow: 0 18px 42px rgba(124, 58, 237, 0.25);
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: #fef08a;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 900;
+      line-height: 1.25;
+      text-shadow: 0 3px 14px rgba(15, 23, 42, 0.25);
+    }
+
+    .hero p {
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 660px;
+    }
+
+    .mantra-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mantra-chip {
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 4px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fef9c3;
+    }
+
+    .wizard-mascot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .wizard-bubble {
+      background: #ffffff;
+      color: #4c1d95;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
+      margin-bottom: 6px;
+      white-space: nowrap;
+    }
+
+    .wizard-mascot svg {
+      animation: magicFloat 3s ease-in-out infinite;
+      transition: transform 0.12s ease;
+    }
+
+    .wizard-mascot:active svg {
+      transform: scale(0.92) rotate(-8deg);
+    }
+
+    /* Crazy Idea Slot Machine */
+    .slot-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 55%, #eff6ff 100%);
+      border: 2.5px dashed #ec4899;
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .slot-reels {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .reel-box {
+      background: #0f172a;
+      color: #fde047;
+      border: 2px solid #a855f7;
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      min-width: 140px;
+      text-align: center;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease;
+    }
+
+    .reel-box.spin {
+      transform: scale(1.06);
+      color: #38bdf8;
+      border-color: #ec4899;
+    }
+
+    .slot-go-btn {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #f59e0b, #ec4899, #7c3aed);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 900;
+      padding: 11px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.34);
+      transition: transform 0.14s ease;
+      white-space: nowrap;
+    }
+
+    .slot-go-btn:hover { transform: translateY(-2px) scale(1.04); }
+    .slot-go-btn:active { transform: scale(0.95); }
+
+    @keyframes confettiFly {
+      0% { transform: translate(0, 0) scale(0.7) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--cx), var(--cy)) scale(1.25) rotate(var(--cr)); opacity: 0; }
+    }
+
+    .confetti-bit {
+      position: fixed;
+      font-size: 1.25rem;
+      pointer-events: none;
+      z-index: 200;
+      animation: confettiFly 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sec-pill {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #fdf2f8;
+      color: #be185d;
+      border: 1px solid #fbcfe8;
+    }
+
+    /* 1. Interactive Prompt Alchemy Forge */
+    .forge-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .forge-group {
+      margin-bottom: 14px;
+    }
+
+    .forge-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 7px;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      text-align: left;
+      border: 2px solid var(--line);
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: #c084fc;
+      background: #faf5ff;
+    }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: linear-gradient(135deg, #f5f3ff, #fdf2f8);
+      color: var(--primary-dark);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.16);
+    }
+
+    .choice-btn small {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .style-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .style-pill {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .style-pill.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .input-field {
+      width: 100%;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14);
+    }
+
+    .check-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .check-opts label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .prompt-output-box {
+      background: #0f172a;
+      border-radius: 16px;
+      padding: 16px;
+      color: #e2e8f0;
+      border: 2px solid #7c3aed;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.22);
+      position: sticky;
+      top: 74px;
+    }
+
+    .prompt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .prompt-top span {
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .copy-big {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 900;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .copy-big:hover { transform: scale(1.05); }
+
+    .prompt-pre {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #bae6fd;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    /* 2. 5 Cross-Disciplinary Blueprint Cards */
+    .idea-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .idea-card {
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease;
+    }
+
+    .idea-card:hover {
+      transform: translateY(-5px) rotate(-0.8deg);
+      border-color: var(--pink);
+    }
+
+    .idea-emoji { font-size: 1.9rem; line-height: 1; }
+    .idea-card h3 { margin: 0; font-size: 0.94rem; font-weight: 900; }
+    .idea-card p { margin: 0; font-size: 0.8rem; color: var(--muted); flex: 1; }
+
+    .apply-btn {
+      appearance: none;
+      width: 100%;
+      border: 1.5px solid #e9d5ff;
+      background: #faf5ff;
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 6px 8px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .apply-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* 3. Web OTA + Debug 3 Steps */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .sub-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .sub-box h3 {
+      margin: 0 0 10px;
+      font-size: 1.03rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sub-box ol, .sub-box ul {
+      margin: 0 0 10px;
+      padding-left: 20px;
+      font-size: 0.87rem;
+      color: #334155;
+    }
+
+    .sub-box li { margin-bottom: 6px; }
+
+    .code-mini {
+      background: #0f172a;
+      color: #7dd3fc;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      overflow-x: auto;
+    }
+
+    .code-mini code { white-space: pre-wrap; word-break: break-all; }
+
+    .copy-sm {
+      background: #334155;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-sm:hover { background: var(--primary); }
+
+    .upgrade-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .u-prompt-btn {
+      appearance: none;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .u-prompt-btn:hover {
+      border-color: var(--pink);
+      background: #fdf2f8;
+      color: #9d174d;
+    }
+
+    /* 4. Expo Booth Badge Generator + GitHub Save */
+    .booth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .booth-preview {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #be185d 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 22px 24px;
+      border: 3px solid #fde047;
+      box-shadow: 0 16px 36px rgba(49, 46, 129, 0.28);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booth-tag {
+      display: inline-block;
+      background: #fde047;
+      color: #0f172a;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .booth-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin: 0 0 6px;
+      color: #ffffff;
+    }
+
+    .booth-author {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #bae6fd;
+      margin-bottom: 12px;
+    }
+
+    .booth-rule {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #fef9c3;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .forge-grid, .two-col, .booth-grid { grid-template-columns: 1fr; }
+      .idea-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prompt-output-box { position: static; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .choice-grid, .idea-grid { grid-template-columns: 1fr; }
+      .section-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="./index.html">⚡ AI 創意程式設計：按鈕無限城</a>
+      <div class="nav-links">
+        <a class="nav-btn" href="./index.html">🏠 首頁</a>
+        <a class="nav-btn" href="./01_材料清點清單.html">📦 材料清點</a>
+        <a class="nav-btn" href="./02_硬體製作與組裝教學.html">🎬 單元二硬體</a>
+        <a class="nav-btn" href="./03_AIoT開發環境建置.html">🛠️ 單元三環境</a>
+        <a class="nav-btn" href="./04_無線傳輸的類型與應用.html">📡 單元四無線</a>
+        <a class="nav-btn" href="./00_主辦單位課程計畫表.html">📋 計畫表</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">✨ 下午場 ‧ 單元五（15:00–16:00）‧ 終極創意爆發時刻！</span>
+        <h1>Vibe Coding 無限創意</h1>
+        <p>不用背語法，老師當「遊戲導演」、Antigravity 當「全端工程師」！用下方的魔法咒語煉金爐，把你剛組好的實體大按鈕變成全世界獨一無二的跨科互動神器！</p>
+        <div class="mantra-row">
+          <span class="mantra-chip">🎬 1. 說人話講玩法</span>
+          <span class="mantra-chip">🔒 2. 自動鎖死硬體腳位</span>
+          <span class="mantra-chip">💎 3. 0 Token 燒錄 / Web OTA</span>
+        </div>
+      </div>
+
+      <!-- Crazy-Cute Clickable AI Wizard Cat Mascot -->
+      <div class="wizard-mascot" onclick="castWizardSpell(event)" title="點我施放 Vibe Coding 魔法！">
+        <div id="wizardBubble" class="wizard-bubble">🪄 點我施法！</div>
+        <svg viewBox="0 0 180 156" width="166" height="144">
+          <!-- Magic sparkles -->
+          <path d="M22 36 L26 26 L30 36 L40 40 L30 44 L26 54 L22 44 L12 40 Z" fill="#fde047" />
+          <path d="M152 24 L156 14 L160 24 L170 28 L160 32 L156 42 L152 32 L142 28 Z" fill="#38bdf8" />
+          <circle cx="154" cy="94" r="6" fill="#f472b6" />
+          <!-- Wizard Hat -->
+          <polygon points="90,8 46,56 134,56" fill="#4c1d95" stroke="#fde047" stroke-width="3" stroke-linejoin="round" />
+          <ellipse cx="90" cy="56" rx="52" ry="12" fill="#6d28d9" stroke="#fde047" stroke-width="3" />
+          <path d="M88 23 L92 31 L100 33 L93 38 L94 46 L88 41 L82 46 L83 38 L76 33 L84 31 Z" fill="#fde047" />
+          <!-- Cat Ears peeking & Cute Face -->
+          <circle cx="90" cy="96" r="38" fill="#ffffff" stroke="#ec4899" stroke-width="3.5" />
+          <circle cx="75" cy="92" r="6.5" fill="#0f172a" />
+          <circle cx="105" cy="92" r="6.5" fill="#0f172a" />
+          <circle cx="73" cy="90" r="2.2" fill="#ffffff" />
+          <circle cx="103" cy="90" r="2.2" fill="#ffffff" />
+          <ellipse cx="62" cy="102" rx="7" ry="4" fill="#fbcfe8" />
+          <ellipse cx="118" cy="102" rx="7" ry="4" fill="#fbcfe8" />
+          <path d="M80 105 Q85 112 90 105 Q95 112 100 105" fill="none" stroke="#db2777" stroke-width="3" stroke-linecap="round" />
+          <!-- Magic wand in right paw -->
+          <line x1="124" y1="118" x2="158" y2="70" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+          <path d="M158 54 L163 65 L175 67 L165 74 L167 86 L158 79 L149 86 L151 74 L141 67 L153 65 Z" fill="#fde047" stroke="#f59e0b" stroke-width="1.5" />
+          <!-- Mini glowing red button in left paw -->
+          <rect x="20" y="108" width="38" height="20" rx="10" fill="#f43f5e" stroke="#ffffff" stroke-width="2.5" />
+          <rect x="16" y="122" width="46" height="12" rx="6" fill="#1e293b" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- SECTION 1: Interactive AI Prompt Alchemy Forge -->
+    <section id="forgeSection" class="section-card" style="border-color:#c4b5fd;">
+      <div class="sec-head">
+        <h2>🪄 第一關：Vibe Coding 魔法咒語煉金爐（自動組裝安全提示詞）</h2>
+        <span class="sec-pill">點一點勾一勾 ➔ 一鍵複製貼給 Antigravity！</span>
+      </div>
+
+      <!-- Crazy Idea Slot Machine! -->
+      <div class="slot-banner">
+        <div style="width:100%; font-size:0.86rem; font-weight:900; color:#9d174d;">
+          🎰 沒靈感嗎？按一下「瘋狂靈感老虎機」，直接幫你隨機抽出爆笑又好玩的單鍵遊戲並自動寫進咒語！
+        </div>
+        <div class="slot-reels">
+          <div id="reel1" class="reel-box">🧋 珍奶手搖大賽</div>
+          <span style="font-weight:900; color:#ec4899;">✕</span>
+          <div id="reel2" class="reel-box">⚡ 10 秒狂拍搖珍珠</div>
+          <span style="font-weight:900; color:#ec4899;">✕</span>
+          <div id="reel3" class="reel-box">👑 解鎖黃金珍珠王</div>
+        </div>
+        <button class="slot-go-btn" type="button" onclick="spinCrazySlot(event)">🎲 狂轉一次抽奇葩靈感！</button>
+      </div>
+
+      <div class="forge-grid">
+        <!-- Left Controls -->
+        <div>
+          <div class="forge-group">
+            <span class="forge-label">1️⃣ 挑選你想變出來的單鍵遊戲（或點下方跨科靈感卡）</span>
+            <div class="choice-grid" id="gameChoices">
+              <button class="choice-btn selected" type="button" data-game="timelord" onclick="selectGame('timelord', this)">
+                ⏱️ 十秒盲測停秒王
+                <small>拍1下起跑 ➔ 拍2下定格拚 10.000 秒</small>
+              </button>
+              <button class="choice-btn" type="button" data-game="quiz" onclick="selectGame('quiz', this)">
+                📚 學科是非閃電戰
+                <small>拍1下＝對✅、連拍2下＝錯❌，自訂題庫</small>
+              </button>
+              <button class="choice-btn" type="button" data-game="dino" onclick="selectGame('dino', this)">
+                🦖 單鍵離線小恐龍
+                <small>短按小跳、長按大跳閃避仙人掌！</small>
+              </button>
+              <button class="choice-btn" type="button" data-game="wheel" onclick="selectGame('wheel', this)">
+                🎡 班級幸運抽籤大轉盤
+                <small>拍一下狂轉抽座號／組別／懲罰任務</small>
+              </button>
+              <button class="choice-btn" type="button" data-game="stacker" onclick="selectGame('stacker', this)">
+                🏗️ 極限摩天疊疊樂
+                <small>看準時機拍一下切齊堆出 101 大樓</small>
+              </button>
+              <button class="choice-btn" type="button" data-game="bomb" onclick="selectGame('bomb', this)">
+                💣 課堂炸彈傳球計時器
+                <small>隨機秒數滴答加速，傳到誰炸開就答題！</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="forge-group">
+            <span class="forge-label">2️⃣ 挑選畫面視覺風格</span>
+            <div class="style-row" id="styleRow">
+              <button class="style-pill selected" type="button" onclick="selectStyle('賽博霓虹夜光電競風（深藍黑底＋發光青紫字）', this)">🌌 賽博霓虹</button>
+              <button class="style-pill" type="button" onclick="selectStyle('超可愛糖果馬卡龍風（圓潤卡片＋粉嫩漸層＋慶祝紙花）', this)">🍬 可愛馬卡龍</button>
+              <button class="style-pill" type="button" onclick="selectStyle('復古 8-bit 像素街機風（高對比亮黃與螢光綠）', this)">🕹️ 像素街機</button>
+              <button class="style-pill" type="button" onclick="selectStyle('高對比教室投影大字版（白底粗黑字，最後一排也看超清楚）', this)">🏫 教室大字版</button>
+            </div>
+          </div>
+
+          <div class="forge-group">
+            <span class="forge-label">3️⃣ 幫你的作品取名字 ＆ 加上個人創意（選填，想到什麼寫什麼！）</span>
+            <input id="customTitle" class="input-field" type="text" placeholder="例如：八年級自然是非大挑戰、王董專屬抽籤神器..." oninput="buildPrompt()" style="margin-bottom:8px;" />
+            <input id="customExtra" class="input-field" type="text" placeholder="例如：加入 10 題台灣地理是非題、每次過關噴出愛心煙火、座號從 1 到 30 號..." oninput="buildPrompt()" />
+          </div>
+
+          <div class="forge-group" style="margin-bottom:0;">
+            <span class="forge-label">4️⃣ 自動掛載安全與省 Token 護欄</span>
+            <div class="check-opts">
+              <label><input type="checkbox" id="optOta" checked onchange="buildPrompt()" /> 📡 內建 <code>/update</code> Web OTA（封盒後可用手機免拆線換新遊戲！）</label>
+              <label><input type="checkbox" id="optBat" checked onchange="buildPrompt()" /> 🔋 支援 <code>A0</code> 100kΩ 電池電量顯示（未接電阻自動隱藏）</label>
+              <label><input type="checkbox" id="optCompat" checked onchange="buildPrompt()" /> 📺 舊平板／教室大螢幕相容保護（Canvas 不用 CSS 變數、roundRect 降級）</label>
+              <label><input type="checkbox" id="optSaveToken" checked onchange="buildPrompt()" /> 💎 省 Token 護盾（請 AI 只寫程式碼，不浪費額度跑終端機編譯）</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live Prompt Preview -->
+        <div class="prompt-output-box">
+          <div class="prompt-top">
+            <span>📜 已煉成專屬魔法詠唱詞（即時更新）</span>
+            <button class="copy-big" type="button" onclick="copyBuiltPrompt(event)">🪄 一鍵複製咒語</button>
+          </div>
+          <pre id="promptOutput" class="prompt-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 5 Cross-Disciplinary Idea Cards -->
+    <section class="section-card">
+      <div class="sec-head">
+        <h2>🎨 第二關：五大跨科創意靈感庫（點一下直接套用！）</h2>
+        <span class="sec-pill">國英數自社・體育・班級經營・藝文通通都能玩！</span>
+      </div>
+
+      <div class="idea-grid">
+        <article class="idea-card">
+          <span class="idea-emoji">📚</span>
+          <h3>國英數自社是非戰</h3>
+          <p>拍 1 下＝對✅、連拍 2 下＝錯❌！內建老師自訂題庫，段考複習全班搶拍超嗨！</p>
+          <button class="apply-btn" type="button" onclick="applyPreset('quiz', '跨科是非閃電戰', '內建 10 題國中生活科技／自然科學趣味是非題，並保留網頁右上角讓老師可貼上自訂題庫，答對 +1、答錯 -1（0分保底）＋錯題複習')">⚡ 套用到煉金爐</button>
+        </article>
+
+        <article class="idea-card">
+          <span class="idea-emoji">🏃</span>
+          <h3>體育反應 ＆ 停秒王</h3>
+          <p>訓練運動員節奏感與神經反應速度！毫秒精度挑戰 10.000 秒完美定格！</p>
+          <button class="apply-btn" type="button" onclick="applyPreset('timelord', '極限十秒神準停秒王', '過了 3.000 秒後自動把畫面數字遮住變成盲測模式，拍第 2 下揭曉成績並顯示誤差幾毫秒與英雄榜前 5 名')">⚡ 套用到煉金爐</button>
+        </article>
+
+        <article class="idea-card">
+          <span class="idea-emoji">🦖</span>
+          <h3>街機單鍵小恐龍</h3>
+          <p>短按小跳、長按大跳！用物理加速感＋實體大按鈕狂拍閃避仙人掌與翼龍！</p>
+          <button class="apply-btn" type="button" onclick="applyPreset('dino', '按鈕無限城小恐龍', '使用 60Hz 固定物理步長，按下立刻起跳、短按提早放開送 RELEASE 截斷跳躍高度實現小跳，死亡 500ms 防誤觸並記錄最高分')">⚡ 套用到煉金爐</button>
+        </article>
+
+        <article class="idea-card">
+          <span class="idea-emoji">🎡</span>
+          <h3>班級經營幸運轉盤</h3>
+          <p>點名抽座號、決定值日生、抽分組加分任務——學生搶著上台拍大按鈕！</p>
+          <button class="apply-btn" type="button" onclick="applyPreset('wheel', '班級幸運大轉盤', '預設 1 到 30 號彩色轉盤，支援網頁即時修改選項清單與「已抽中不重複」開關，轉動時蜂鳴器發出答答減速音效，中獎放煙火')">⚡ 套用到煉金爐</button>
+        </article>
+
+        <article class="idea-card">
+          <span class="idea-emoji">💣</span>
+          <h3>炸彈傳球問答機</h3>
+          <p>拍一下啟動隨機 8～20 秒倒數，按鈕愈閃愈快、嗶聲愈急，炸開在誰手上就回答問題！</p>
+          <button class="apply-btn" type="button" onclick="applyPreset('bomb', '不定時炸彈問答傳球', '每局隨機 8 到 20 秒不顯示剩餘秒數，越接近爆炸按鈕 LED 閃爍與蜂鳴器嗶聲越急促，爆炸瞬間全螢幕震動顯示「💥 BOOM！」並隨機抽一個趣味問題')">⚡ 套用到煉金爐</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Web OTA + AI Debug 3 Steps -->
+    <section class="section-card">
+      <div class="sec-head">
+        <h2>🚀 第三關：Web OTA 免拆線更新 ＆ AI 除錯／進化小抄</h2>
+        <span class="sec-pill">封盒後再也不用插線拆螺絲！</span>
+      </div>
+
+      <div class="two-col">
+        <!-- Web OTA Box -->
+        <div class="sub-box" style="border-color:#bae6fd; background:#f0f9ff;">
+          <h3>📡 封盒後如何「無線換遊戲」（Web OTA）？</h3>
+          <ol>
+            <li>先用下方 0 Token 指令編譯並匯出 <code>.bin</code> 韌體檔（把 <code>MyGame</code> 換成您的資料夾名稱）：</li>
+            <li>手機或筆電連上按鈕熱點 <code>ButtonCity_XXXX</code>。</li>
+            <li>瀏覽器打開 <strong><code>http://192.168.4.1/update</code></strong>。</li>
+            <li>選擇 <code>build/.../*.ino.bin</code> 按下 Update，等 10 秒自動重啟就換好全新遊戲囉！</li>
+          </ol>
+          <div class="code-mini">
+            <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini --export-binaries MyGame</code>
+            <button class="copy-sm" type="button" onclick="copyMini(this)">複製</button>
+          </div>
+          <div style="margin-top:8px; font-size:0.8rem; font-weight:800; color:#b91c1c;">
+            ⚠️ 安全鐵律：編譯 FQBN 永遠保持 <code>esp8266:esp8266:d1_mini</code>（絕不可改 MMU 設定，才能確保無線 OTA 100% 不變磚！）。
+          </div>
+        </div>
+
+        <!-- AI Debug & Round 2 Upgrade Box -->
+        <div class="sub-box" style="border-color:#fbcfe8; background:#fdf2f8;">
+          <h3>🚑 AI 除錯三步驟 ＆ 第二輪超神進化咒語</h3>
+          <ol>
+            <li><strong>編譯報紅字</strong>：整段錯誤訊息複製貼給 AI，說「<em>請幫我修好這段錯誤，不要改動我的硬體腳位</em>」。</li>
+            <li><strong>手機連不上</strong>：確認手機 Wi-Fi 沒自動跳回 4G/5G，網址完整打 <code>http://192.168.4.1</code>（不是 https）。</li>
+            <li><strong>跑通 MVP 後，點下方一句話讓作品瞬間升級！</strong>（點擊即複製）</li>
+          </ol>
+          <div class="upgrade-chips">
+            <button class="u-prompt-btn" type="button" onclick="copyRaw('請幫我把網頁分數數字再放大兩倍，並加入過關時的彩色煙火粒子特效與蜂鳴器勝利旋律，不要改動硬體腳位與編譯環境。')">✨ 「把字放大兩倍＋加彩色煙火特效與勝利旋律！」</button>
+            <button class="u-prompt-btn" type="button" onclick="copyRaw('請在網頁右上角新增一個「⚙️ 老師自訂題庫」按鈕，讓我可以直接貼上自己的跨科題目並自動存進瀏覽器 localStorage，不要改硬體腳位。')">📚 「幫我加一個『老師自訂題庫』貼上視窗！」</button>
+            <button class="u-prompt-btn" type="button" onclick="copyRaw('請在網頁加上「本機前三名英雄榜」，破紀錄時顯示「👑 新紀錄誕生！」並讓實體按鈕 LED 快閃 5 下慶祝，不要改硬體腳位。')">👑 「幫我加上前三名英雄榜＋破紀錄狂閃慶祝！」</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Save to GitHub + Expo Booth Card Generator -->
+    <section class="section-card">
+      <div class="sec-head">
+        <h2>🏆 第四關：把作品存回我的 GitHub ＆ 製作「按鈕無限城」關主展牌！</h2>
+        <span class="sec-pill">互拍體驗交流＋帶走你的專屬數位作品集</span>
+      </div>
+
+      <div class="booth-grid">
+        <div>
+          <p style="margin:0 0 8px; font-size:0.9rem; font-weight:800; color:var(--primary-dark);">🐙 1. 把今天從無到有的所有作品推上個人 GitHub 備份：</p>
+          <div class="code-mini" style="margin-bottom:14px;">
+            <code>git init -b main; git add .; git commit -m "我的按鈕無限城原創作品"; git remote add origin https://github.com/你的帳號/my-ai-button.git; git push -u origin main</code>
+            <button class="copy-sm" type="button" onclick="copyMini(this)">複製</button>
+          </div>
+
+          <p style="margin:0 0 8px; font-size:0.9rem; font-weight:800; color:var(--primary-dark);">🎪 2. 填寫你的「按鈕無限城博覽會」關主展牌（放在筆電螢幕旁給大家拍！）：</p>
+          <input id="boothGame" class="input-field" type="text" value="十秒神準停秒王" placeholder="你的創意作品名稱" oninput="updateBooth()" style="margin-bottom:8px;" />
+          <input id="boothTeacher" class="input-field" type="text" value="王董 老師 ‧ 科技領域" placeholder="你的姓名與任教領域" oninput="updateBooth()" style="margin-bottom:8px;" />
+          <input id="boothHint" class="input-field" type="text" value="拍第 1 下起跑、盲測默數 10 秒再拍第 2 下定格！誤差最小者獲勝！" placeholder="一句話玩法說明" oninput="updateBooth()" />
+        </div>
+
+        <!-- Live Booth Display Card -->
+        <div class="booth-preview">
+          <span class="booth-tag">🏆 按鈕無限城博覽會 ‧ 特約關主</span>
+          <h3 id="pvGame" class="booth-title">十秒神準停秒王</h3>
+          <div id="pvTeacher" class="booth-author">👨‍🏫 創作者：王董 老師 ‧ 科技領域</div>
+          <div id="pvHint" class="booth-rule">🎮 玩法：拍第 1 下起跑、盲測默數 10 秒再拍第 2 下定格！誤差最小者獲勝！</div>
+          <div style="margin-top:12px; font-size:0.78rem; color:#cbd5e1; font-weight:700;">📡 手機連上我的按鈕熱點 ➔ 瀏覽器打開 192.168.4.1 立刻挑戰！</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      🎉 恭喜完成《AI 創意程式設計：按鈕無限城》五大單元全攻略！ ‧
+      <a href="./index.html" style="color: var(--primary); font-weight: 800;">回到課程總入口首頁</a>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">✅ 已複製到剪貼簿！</div>
+
+  <script>
+    const GAME_SPECS = {
+      timelord: {
+        folder: "TimeLord10s",
+        defaultTitle: "十秒盲測停秒王",
+        rule: "第 1 下拍擊開始計時（使用 ESP8266 硬體 millis() 真實 1ms 精度，過 3 秒後隱藏畫面數字進入盲測），第 2 下拍擊定格揭曉成績與距離 10.000 秒的誤差毫秒數，鎖定 1.5 秒慶祝後，第 3 下歸零重來。開局 200ms 防連點。"
+      },
+      quiz: {
+        folder: "WordBlitz",
+        defaultTitle: "跨科是非閃電戰",
+        rule: "內建 10 題精選跨科是非題（並附網頁「老師自訂題庫」功能，可直接貼上 Excel/純文字換題目）。單鍵雙手勢操作：拍 1 下＝對✅、420ms 內連拍 2 下＝錯❌！答對 +1 分播高音、答錯 -1 分（0 分保底）播低音，倒數結束顯示總分與錯題複習清單。"
+      },
+      dino: {
+        folder: "OneButtonDino",
+        defaultTitle: "單鍵離線小恐龍",
+        rule: "經典單鍵小恐龍跑酷遊戲（Canvas 採 60Hz 固定物理步長）。拍下按鈕送 PRESS 立刻起跳，短按提早放開送 RELEASE 截斷垂直速度實現小跳、長按則大跳！閃避越來越快的仙人掌與翼龍，死亡後 500ms 防誤觸再拍重來，並記錄本機最高分。"
+      },
+      wheel: {
+        folder: "LuckyWheel",
+        defaultTitle: "班級幸運抽籤大轉盤",
+        rule: "網頁繪製彩色大轉盤（預設 1～30 號，網頁上方可自由編輯選項清單並可切換「抽過不重複」模式）。拍一下實體按鈕啟動高速旋轉並同步讓蜂鳴器發出答答減速音效，停下時揭曉中獎號碼、按鈕 LED 慶祝狂閃 5 下並播放勝利音效！"
+      },
+      stacker: {
+        folder: "SkyStacker",
+        defaultTitle: "極限摩天疊疊樂",
+        rule: "方塊在頂部左右來回滑動（Canvas 採 60Hz 固定物理步長），拍下按鈕瞬間送出 DROP 事件把方塊切齊堆疊！沒對齊的部分會被裁切掉落，完美對齊觸發 PERFECT 連擊加分並稍微回寬，堆愈高速度愈快，挑戰堆出最高樓層！"
+      },
+      bomb: {
+        folder: "PassTheBomb",
+        defaultTitle: "課堂炸彈傳球計時器",
+        rule: "拍一下啟動不定時炸彈（隨機 8～20 秒，不顯示剩餘秒數保持刺激！）。倒數期間按鈕 LED 閃爍與蜂鳴器滴答聲隨剩餘時間越來越急促；時間到瞬間爆炸播低音警報、手機螢幕震動顯示「💥 BOOM！」並隨機抽一個課堂問答或趣味任務，再拍一下開始下一局。"
+      }
+    };
+
+    let currentGame = "timelord";
+    let currentStyle = "賽博霓虹夜光電競風（深藍黑底＋發光青紫字）";
+
+    function selectGame(key, btnEl) {
+      currentGame = key;
+      document.querySelectorAll("#gameChoices .choice-btn").forEach(function (b) { b.classList.remove("selected"); });
+      if (btnEl) btnEl.classList.add("selected");
+      buildPrompt();
+    }
+
+    function selectStyle(styleText, btnEl) {
+      currentStyle = styleText;
+      document.querySelectorAll("#styleRow .style-pill").forEach(function (b) { b.classList.remove("selected"); });
+      if (btnEl) btnEl.classList.add("selected");
+      buildPrompt();
+    }
+
+    function applyPreset(gameKey, title, extra) {
+      const btn = document.querySelector('#gameChoices .choice-btn[data-game="' + gameKey + '"]');
+      selectGame(gameKey, btn);
+      document.getElementById("customTitle").value = title;
+      document.getElementById("customExtra").value = extra;
+      buildPrompt();
+      document.getElementById("forgeSection").scrollIntoView({ behavior: "smooth" });
+      showToast("✨ 已套用「" + title + "」到咒語煉金爐！");
+    }
+
+    function buildPrompt() {
+      const spec = GAME_SPECS[currentGame];
+      const title = document.getElementById("customTitle").value.trim() || spec.defaultTitle;
+      const extra = document.getElementById("customExtra").value.trim();
+      const useOta = document.getElementById("optOta").checked;
+      const useBat = document.getElementById("optBat").checked;
+      const useCompat = document.getElementById("optCompat").checked;
+      const saveToken = document.getElementById("optSaveToken").checked;
+
+      const lines = [
+        "請幫我在目前資料夾建立一個 " + spec.folder + "/" + spec.folder + ".ino 的 ESP8266 (Wemos D1 mini V4) 單鍵無線互動遊戲《" + title + "》。",
+        "",
+        "【🔒 硬體腳位與安全紅線（嚴格不可更動）】",
+        "- 按鈕微動開關：GPIO0 (INPUT_PULLUP，按下為 LOW)",
+        "- 按鈕與 LED 共用虛擬 GND：GPIO2 (OUTPUT LOW)",
+        "- 按鈕 LED 正極：GPIO14",
+        "- 無源蜂鳴器：正極 GPIO12、負極虛擬 GND GPIO13（靜音時切為 INPUT 消底噪）",
+        "- loop() 全程使用 millis() 非阻塞設計（絕不可用 delay），按鍵做 25ms 防彈跳。",
+        "- 開發板維持標準預設 esp8266:esp8266:d1_mini（絕不更動 MMU 設定）。",
+        "",
+        "【📡 無線連線架構】",
+        "- 開啟 Wi-Fi SoftAP 離線熱點（名稱 ButtonCity_ 加上晶片後 4 碼、免密碼、IP 192.168.4.1）。",
+        "- 內建防跳走 Captive Portal（回應 /hotspot-detect.html 與 /generate_204）。",
+        "- 使用 SSE (Server-Sent Events) 端點 /events，實體按鈕觸發 0ms 即時推播給網頁（網頁存於 PROGMEM）。",
+        "",
+        "【🎮 遊戲玩法與視覺風格】",
+        "- 視覺風格：" + currentStyle + "（手機直式與電腦投影皆自適應，字體大而清楚）。",
+        "- 核心規則：" + spec.rule
+      ];
+
+      if (extra) {
+        lines.push("- 額外創意客製：" + extra);
+      }
+
+      const extras = [];
+      if (useOta) extras.push("- 內建 ESP8266HTTPUpdateServer，打開 http://192.168.4.1/update 可免拆線無線 Web OTA 更新韌體。");
+      if (useBat) extras.push("- 支援 A0 串接 100kΩ 電阻至 VBUS 偵測 14500 電量（總分壓比 4.2；若讀值低於 2.2V 代表未接電阻，網頁自動隱藏電量圖示）。");
+      if (useCompat) extras.push("- 確保舊平板／大螢幕瀏覽器相容：Canvas 繪圖不可用 CSS var(--xxx) 色碼，roundRect 必須加降級保護。");
+      if (extras.length > 0) {
+        lines.push("");
+        lines.push("【✨ 加值功能與相容性】");
+        extras.forEach(function (x) { lines.push(x); });
+      }
+
+      if (saveToken) {
+        lines.push("");
+        lines.push("請只寫好完整程式碼，不要幫我安裝環境或執行編譯。");
+      }
+
+      document.getElementById("promptOutput").textContent = lines.join("\n");
+    }
+
+    function copyBuiltPrompt(evt) {
+      copyRaw(document.getElementById("promptOutput").textContent);
+      if (evt) burstConfetti(evt.clientX, evt.clientY);
+    }
+
+    // Crazy Clickable Wizard Cat
+    let wizCount = 0;
+    const wizLines = [
+      "✨ 阿瓦達寫碼咒！",
+      "😎 老師出嘴，AI 爆肝！",
+      "🔒 腳位已鎖死，絕不變磚！",
+      "💎 0 Token 燒錄術啟動！",
+      "🦖 變出一隻噴火小恐龍！",
+      "🎉 今天的課也太好玩了吧！"
+    ];
+
+    function castWizardSpell(evt) {
+      wizCount++;
+      document.getElementById("wizardBubble").textContent = wizLines[wizCount % wizLines.length];
+      burstConfetti(evt.clientX, evt.clientY);
+    }
+
+    // Crazy Slot Machine Idea Generator
+    const CRAZY_IDEAS = [
+      { r1: "🧋 珍奶手搖大賽", r2: "⚡ 10秒狂拍搖珍珠", r3: "👑 解鎖黃金珍珠王", game: "timelord", title: "十秒狂搖珍奶大賽", extra: "把玩法改成 10 秒內狂拍大按鈕狂搖手搖杯，畫面上畫出會劇烈晃動、珍珠亂飛的可愛珍奶杯，拍越快泡泡越多，滿 50 下變身黃金珍奶王！" },
+      { r1: "🙏 賽博電子木魚", r2: "🔥 拍1下功德+1", r3: "✨ 滿50下功德飛升", game: "stacker", title: "賽博電子木魚舒壓機", extra: "把遊戲改成超爆笑「賽博電子木魚」！每拍一下大按鈕，畫面木魚被敲扁彈回並飄出「功德 +1 ✨」，蜂鳴器發出木魚叩叩低音，拍滿 50 下觸發金光閃閃「功德圓滿飛升」特效！" },
+      { r1: "🐱 偷吃魚乾小貓咪", r2: "🤫 老闆背對時狂拍", r3: "🚨 被抓到超鬧貓叫", game: "bomb", title: "123木頭人：偷吃魚乾貓", extra: "玩法改成「123木頭人」！畫面有一隻貪吃小貓跟會隨機轉頭的魚店老闆，老闆背對時狂拍按鈕偷吃魚乾加分，紅燈轉頭時若還偷拍就警報大響扣分！" },
+      { r1: "🎈 瘋狂吹氣球大爆炸", r2: "💨 長按充氣放開換人", r3: "💥 吹爆全螢幕震動", game: "bomb", title: "心跳加速吹氣球大爆炸", extra: "每局隨機設定一個氣球爆破容量，大家輪流按住實體按鈕幫氣球打氣（氣球越吹越大越紅、音效音調越來越高），放開就換下一位，吹爆氣球的人就接受趣味懲罰題！" },
+      { r1: "🛸 外星人抓乳牛", r2: "⚡ 雙擊發射冷凍光", r3: "🐄 拯救 10 隻乳牛過關", game: "quiz", title: "外星人學科搶答救援", extra: "把答題場景做成可愛外星飛碟想吸走農場乳牛！答對（拍1下或連拍2下）就發射防護罩救回乳牛，答錯牛牛會搞笑飄起來，題庫保留給老師自訂！" },
+      { r1: "🦖 暴走恐龍吃便當", r2: "🎈 短按小跳長按大跳", r3: "🍱 吃到雞腿變無敵", game: "dino", title: "暴走恐龍搶營養午餐", extra: "小恐龍跑酷改版！把仙人掌換成「討厭的青椒」，路上會出現「香噴噴大雞腿」加分道具，吃到雞腿 3 秒發光無敵，死亡顯示爆笑語錄！" }
+    ];
+
+    function spinCrazySlot(evt) {
+      const r1 = document.getElementById("reel1");
+      const r2 = document.getElementById("reel2");
+      const r3 = document.getElementById("reel3");
+      [r1, r2, r3].forEach(function (el) { el.classList.add("spin"); });
+
+      let ticks = 0;
+      const timer = setInterval(function () {
+        const tmp = CRAZY_IDEAS[Math.floor(Math.random() * CRAZY_IDEAS.length)];
+        r1.textContent = tmp.r1;
+        r2.textContent = tmp.r2;
+        r3.textContent = tmp.r3;
+        ticks++;
+        if (ticks >= 10) {
+          clearInterval(timer);
+          const pick = CRAZY_IDEAS[Math.floor(Math.random() * CRAZY_IDEAS.length)];
+          r1.textContent = pick.r1;
+          r2.textContent = pick.r2;
+          r3.textContent = pick.r3;
+          [r1, r2, r3].forEach(function (el) { el.classList.remove("spin"); });
+
+          const btn = document.querySelector('#gameChoices .choice-btn[data-game="' + pick.game + '"]');
+          selectGame(pick.game, btn);
+          document.getElementById("customTitle").value = pick.title;
+          document.getElementById("customExtra").value = pick.extra;
+          buildPrompt();
+          if (evt) burstConfetti(evt.clientX, evt.clientY);
+          showToast("🎰 抽出超狂靈感「" + pick.title + "」！已自動填入咒語！");
+        }
+      }, 65);
+    }
+
+    function burstConfetti(x, y) {
+      const icons = ["✨", "🎉", "⚡", "💖", "🌟", "🦖", "🪄", "🔥"];
+      for (let i = 0; i < 10; i++) {
+        const bit = document.createElement("span");
+        bit.className = "confetti-bit";
+        bit.textContent = icons[Math.floor(Math.random() * icons.length)];
+        bit.style.left = x + "px";
+        bit.style.top = y + "px";
+        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.5;
+        const dist = 60 + Math.random() * 70;
+        bit.style.setProperty("--cx", Math.round(Math.cos(angle) * dist) + "px");
+        bit.style.setProperty("--cy", Math.round(Math.sin(angle) * dist - 20) + "px");
+        bit.style.setProperty("--cr", Math.round((Math.random() - 0.5) * 160) + "deg");
+        document.body.appendChild(bit);
+        setTimeout(function () { bit.remove(); }, 820);
+      }
+    }
+
+    function copyMini(btn) {
+      const code = btn.parentElement.querySelector("code");
+      if (code) copyRaw(code.textContent);
+    }
+
+    let toastTimer = null;
+    function copyRaw(str) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(function () { showToast("✅ 已複製！快貼到 Antigravity 開始施法！"); })
+          .catch(function () { fallbackCopy(str); });
+      } else {
+        fallbackCopy(str);
+      }
+    }
+
+    function fallbackCopy(str) {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("✅ 已複製！"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg || "✅ 已複製到剪貼簿！";
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2300);
+    }
+
+    function updateBooth() {
+      const g = document.getElementById("boothGame").value.trim() || "我的按鈕無限城作品";
+      const t = document.getElementById("boothTeacher").value.trim() || "熱血老師";
+      const h = document.getElementById("boothHint").value.trim() || "快來拍拍看我的創意實體大按鈕！";
+      document.getElementById("pvGame").textContent = g;
+      document.getElementById("pvTeacher").textContent = "👨‍🏫 創作者：" + t;
+      document.getElementById("pvHint").textContent = "🎮 玩法：" + h;
+    }
+
+    buildPrompt();
+  </script>
+</body>
+</html>
