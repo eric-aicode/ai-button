@@ -14,7 +14,7 @@
     - 按鈕模組：GPIO14 (D5 藍線 LED+)、GPIO0 (D3 綠線微動)、GPIO2 (D4 咖啡線虛擬GND)
     - 蜂鳴器  ：GPIO12 (D6 橘線 +)、GPIO13 (D7 黑線虛擬GND)
     - 進階選配：A0 串 100kΩ 電阻接 VBUS（即時測 14500 電池電量）；
-               VBUS 與 GND 並聯 470~1000µF 電解電容（長腳+接 VBUS，防 Wi-Fi 掉壓重開機）
+               VBUS 與 GND 並聯 220~470µF 電解電容（長腳+接 VBUS，防掉壓重啟且不誤觸發 TP4056 保護）
 
   ⚠️ 編譯與安全鐵律：
     - 開發板一律維持預設 LOLIN(WEMOS) D1 R2 & mini（不可改 MMU 設定！）

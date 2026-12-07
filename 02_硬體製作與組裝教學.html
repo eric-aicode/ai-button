@@ -864,7 +864,7 @@
           <!-- OPTIONAL RIGHT NOTE: Electrolytic Capacitor across GND & VBUS -->
           <g class="wire-group">
             <rect x="698" y="368" width="246" height="36" rx="10" fill="#4c1d95" stroke="#c4b5fd" stroke-width="2" stroke-dasharray="5 3" />
-            <text x="714" y="384" font-size="12" font-weight="900" fill="#fef08a">✨ 選配：並聯 470–1000µF 電容</text>
+            <text x="714" y="384" font-size="12" font-weight="900" fill="#fef08a">✨ 選配：並聯 220–470µF 電容</text>
             <text x="714" y="398" font-size="10.5" font-weight="700" fill="#ede9fe">長腳(＋)接 VBUS、條紋短腳(－)接 GND</text>
           </g>
 
@@ -911,8 +911,8 @@
           D1 mini 的 <code>A0</code> 內建 220k＋100k 分壓器（上限 3.2V）。只要在 <code>VBUS</code>（電池正極）與 <code>A0</code> 之間再串聯 <strong>1 顆 100kΩ 電阻</strong>，滿電 4.2V 剛好縮小為安全上限 1.0V（<code>電壓 ≈ analogRead(A0) / 1023.0 × 4.2V</code>），就能在網頁即時顯示電量％！
         </div>
         <div class="safety-item" style="background:#f0fdf4; border-color:#86efac; color:#065f46;">
-          <strong style="color:#047857;">🛡️ 進階強化 2：並聯 470–1000µF 電容防重開機</strong>
-          ESP8266 發射 Wi-Fi 瞬間會產生 300～450mA 突波電流，電池電壓若瞬間掉壓就會重開機。在 <code>VBUS</code> 與 <code>GND</code> 間並聯一顆 <strong>470µF～1000µF 電解電容</strong>當作「電力小水塔」，就能穩穩扛住瞬時大電流！（⚠️ 長腳 <code>+</code> 接 VBUS、條紋短腳 <code>-</code> 接 GND，不可接反）
+          <strong style="color:#047857;">🛡️ 進階強化 2：並聯 220–470µF 電容防重開機</strong>
+          TP4056 本身無大電容緩衝；ESP8266 發射 Wi-Fi 瞬間突波容易讓半電時的電池掉壓重啟。在 D1 mini 端 <code>VBUS</code> 與 <code>GND</code> 並聯一顆 <strong>220µF～470µF 電解電容</strong>當「電力小水塔」最剛好（避免大於 1000µF 誤觸發 TP4056 開機保護；⚠️ 長腳 <code>+</code> 接 VBUS、條紋短腳 <code>-</code> 接 GND）。
         </div>
       </div>
 
