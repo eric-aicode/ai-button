@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>單元四：無線傳輸的類型與應用｜按鈕無限城</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --pink: #ec4899;
+      --purple: #7c3aed;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --radius: 20px;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(236, 72, 153, 0.12), transparent 30%),
+        radial-gradient(circle at 90% 12%, rgba(14, 165, 233, 0.14), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    @keyframes surfWave {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-9px) rotate(4deg); }
+    }
+
+    @keyframes monsterBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    @keyframes flyRight {
+      0% { left: 8%; opacity: 0; transform: translateY(-50%) scale(0.7); }
+      15% { opacity: 1; transform: translateY(-50%) scale(1.1); }
+      85% { opacity: 1; transform: translateY(-50%) scale(1.05); }
+      100% { left: 88%; opacity: 0; transform: translateY(-50%) scale(0.8); }
+    }
+
+    @keyframes flyLeft {
+      0% { left: 88%; opacity: 0; transform: translateY(-50%) scale(0.8); }
+      20% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { left: 10%; opacity: 0; transform: translateY(-50%) scale(0.8); }
+    }
+
+    @keyframes popBoom {
+      0% { transform: scale(0.85); }
+      45% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* Top Nav */
+    .topnav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 20px;
+    }
+
+    .topnav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 20px auto 56px;
+      padding: 0 20px;
+    }
+
+    /* Crazy-Cute Rainbow Surf Hero */
+    .hero {
+      background: linear-gradient(130deg, #1e1b4b 0%, #3730a3 36%, #0284c7 72%, #db2777 100%);
+      color: #ffffff;
+      border-radius: 24px;
+      padding: 26px 30px;
+      box-shadow: 0 18px 40px rgba(30, 27, 75, 0.22);
+      display: grid;
+      grid-template-columns: 1fr 190px;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #fef08a;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 3vw, 2.05rem);
+      font-weight: 900;
+      line-height: 1.25;
+      text-shadow: 0 3px 12px rgba(15, 23, 42, 0.25);
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: rgba(240, 249, 255, 0.95);
+      max-width: 660px;
+    }
+
+    .surf-mascot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      animation: surfWave 2.8s ease-in-out infinite;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .sec-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .sec-pill {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* 1. Four Wireless Monster Cards */
+    .monster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .monster-card {
+      border-radius: 18px;
+      border: 2px solid var(--line);
+      padding: 16px 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .monster-card:hover {
+      transform: translateY(-6px) rotate(-1deg);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.12);
+    }
+
+    .monster-card.star {
+      border-color: #f43f5e;
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%);
+    }
+
+    .monster-card.sta {
+      border-color: #38bdf8;
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 55%);
+    }
+
+    .monster-card.espnow {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%);
+    }
+
+    .monster-card.ble {
+      border-color: #c084fc;
+      background: linear-gradient(180deg, #faf5ff 0%, #ffffff 55%);
+    }
+
+    .m-badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .star .m-badge { background: #ffe4e6; color: #be123c; }
+    .sta .m-badge { background: #e0f2fe; color: #0369a1; }
+    .espnow .m-badge { background: #fef3c7; color: #92400e; }
+    .ble .m-badge { background: #f3e8ff; color: #6b21a8; }
+
+    .m-art {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: monsterBob 3s ease-in-out infinite;
+    }
+
+    .monster-card:nth-child(2) .m-art { animation-delay: 0.35s; }
+    .monster-card:nth-child(3) .m-art { animation-delay: 0.7s; }
+    .monster-card:nth-child(4) .m-art { animation-delay: 1.05s; }
+
+    .monster-card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .m-nickname {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    .sta .m-nickname { color: var(--primary); }
+    .espnow .m-nickname { color: #d97706; }
+    .ble .m-nickname { color: var(--purple); }
+
+    .monster-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #334155;
+      flex: 1;
+    }
+
+    .m-stats {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    /* Scenario Quick Picker */
+    .picker-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .picker-pill {
+      background: #f8fafc;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 11px 13px;
+      font-size: 0.85rem;
+    }
+
+    .picker-pill strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+      color: var(--ink);
+    }
+
+    /* 2. Interactive HTTP vs SSE PK Simulator */
+    .pk-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .mode-switch {
+      appearance: none;
+      border: 2px solid var(--line);
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 900;
+      padding: 10px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-switch.active-http {
+      background: #fef2f2;
+      border-color: #ef4444;
+      color: #b91c1c;
+      box-shadow: 0 6px 18px rgba(239, 68, 68, 0.18);
+    }
+
+    .mode-switch.active-sse {
+      background: linear-gradient(135deg, #0284c7, #7c3aed);
+      border-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.26);
+    }
+
+    .arena-stage {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-radius: 18px;
+      padding: 20px;
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arena-grid {
+      display: grid;
+      grid-template-columns: 185px 1fr 195px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .node-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sim-smash-btn {
+      appearance: none;
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      border: 5px solid #ffffff;
+      background: radial-gradient(circle at 35% 30%, #fb7185, #e11d48 70%, #9f1239);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 10px 0 #881337, 0 14px 26px rgba(244, 63, 94, 0.45);
+      transition: transform 0.07s ease, box-shadow 0.07s ease;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      margin: 6px 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .sim-smash-btn:active,
+    .sim-smash-btn.pressed {
+      transform: translateY(7px);
+      box-shadow: 0 3px 0 #881337, 0 5px 14px rgba(244, 63, 94, 0.4);
+    }
+
+    .pipe-lane {
+      position: relative;
+      height: 132px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .pipe-tube {
+      width: 100%;
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      border: 2px dashed rgba(148, 163, 184, 0.45);
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .pipe-tube.sse-glow {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.25), rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.25));
+      border: 2px solid #38bdf8;
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.38);
+    }
+
+    .packet-dot {
+      position: absolute;
+      top: 50%;
+      font-size: 1.25rem;
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: 900;
+    }
+
+    .packet-dot.to-phone {
+      animation: flyRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .packet-dot.to-esp {
+      animation: flyLeft 0.72s linear forwards;
+    }
+
+    .pipe-caption {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #fef08a;
+      text-align: center;
+      min-height: 24px;
+    }
+
+    .phone-screen {
+      background: #020617;
+      border: 3px solid #475569;
+      border-radius: 20px;
+      padding: 12px 10px;
+      margin: 4px auto;
+    }
+
+    .phone-score {
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: #38bdf8;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phone-score.pop {
+      animation: popBoom 0.24s ease;
+      color: #fde047;
+    }
+
+    .sim-stats {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .stat-box small {
+      display: block;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 2px;
+    }
+
+    .stat-box strong {
+      font-size: 1.12rem;
+      color: #fef08a;
+    }
+
+    /* 3. Four Gestures Interactive Lab */
+    .gesture-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .gesture-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .g-card {
+      background: #f8fafc;
+      border: 2px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 15px;
+      transition: all 0.2s ease;
+    }
+
+    .g-card.lit {
+      border-color: #ec4899;
+      background: #fdf2f8;
+      transform: scale(1.03);
+      box-shadow: 0 10px 24px rgba(236, 72, 153, 0.22);
+    }
+
+    .g-card h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .g-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: #475569;
+    }
+
+    .gesture-tester {
+      background: linear-gradient(135deg, #fdf2f8 0%, #eff6ff 100%);
+      border: 2px dashed #c084fc;
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .g-test-btn {
+      appearance: none;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 5px solid #ffffff;
+      background: radial-gradient(circle at 30% 30%, #facc15, #f59e0b 70%, #b45309);
+      color: #0f172a;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 9px 0 #92400e, 0 12px 24px rgba(245, 158, 11, 0.35);
+      transition: transform 0.06s ease, box-shadow 0.06s ease;
+      margin: 10px 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .g-test-btn:active,
+    .g-test-btn.down {
+      transform: translateY(6px);
+      box-shadow: 0 3px 0 #92400e;
+    }
+
+    .g-output {
+      min-height: 44px;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      font-weight: 900;
+      color: #7c3aed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 4. From-Scratch Mission Box */
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 10px 0 14px;
+      overflow-x: auto;
+    }
+
+    .code-box code {
+      color: #7dd3fc;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+    }
+
+    .copy-mini {
+      background: #ec4899;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .copy-mini:hover {
+      background: #db2777;
+      transform: scale(1.05);
+    }
+
+    .connect-steps {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .c-step {
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 13px;
+      text-align: center;
+    }
+
+    .c-step .c-num {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .c-step strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    .c-step span {
+      font-size: 0.82rem;
+      color: #334155;
+    }
+
+    .ota-teaser {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #fdf4ff 0%, #eff6ff 100%);
+      border: 1.5px solid #d8b4fe;
+      border-left: 5px solid #9333ea;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #4c1d95;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: #64748b;
+      margin-top: 24px;
+    }
+
+    @media (max-width: 920px) {
+      .monster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arena-grid { grid-template-columns: 1fr; }
+      .pipe-lane { height: 86px; }
+      .gesture-layout { grid-template-columns: 1fr; }
+      .picker-strip, .connect-steps, .sim-stats { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; padding: 20px; }
+      .monster-grid, .gesture-grid { grid-template-columns: 1fr; }
+      .section-card { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topnav">
+    <div class="topnav-inner">
+      <a class="brand" href="./index.html">⚡ AI 創意程式設計：按鈕無限城</a>
+      <div class="nav-links">
+        <a class="nav-btn" href="./index.html">🏠 首頁</a>
+        <a class="nav-btn" href="./01_材料清點清單.html">📦 材料清點</a>
+        <a class="nav-btn" href="./02_硬體製作與組裝教學.html">🎬 單元二硬體</a>
+        <a class="nav-btn" href="./03_AIoT開發環境建置.html">🛠️ 單元三環境</a>
+        <a class="nav-btn" href="./00_主辦單位課程計畫表.html">📋 課程計畫表</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">📡 下午場 ‧ 單元四（14:00–15:00）‧ 電波衝浪大作戰！</span>
+        <h1>無線傳輸的類型與應用</h1>
+        <p>沒有線、沒有學校 Wi-Fi、不用裝 App——實體按鈕到底怎麼把你狂拍的每一毫秒，用光速隔空傳進手機螢幕？一起來認識無線四大怪獸，親手玩爆 SSE 即時推播實驗室！</p>
+      </div>
+
+      <!-- Crazy Cute Rainbow Wi-Fi Surfer SVG -->
+      <div class="surf-mascot" aria-hidden="true">
+        <svg viewBox="0 0 180 154" width="174" height="148">
+          <!-- Rainbow Wi-Fi waves underneath -->
+          <path d="M18 118 Q90 80 162 118" fill="none" stroke="#ec4899" stroke-width="7" stroke-linecap="round" />
+          <path d="M32 130 Q90 100 148 130" fill="none" stroke="#facc15" stroke-width="7" stroke-linecap="round" />
+          <path d="M48 142 Q90 120 132 142" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
+          <!-- Surfboard -->
+          <ellipse cx="90" cy="98" rx="46" ry="11" fill="#fde047" stroke="#0f172a" stroke-width="2.8" transform="rotate(-8 90 98)" />
+          <line x1="56" y1="102" x2="124" y2="92" stroke="#f43f5e" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Surfing Cute Signal Spirit -->
+          <circle cx="90" cy="60" r="28" fill="#38bdf8" stroke="#ffffff" stroke-width="3.5" />
+          <!-- Antenna with lightning -->
+          <line x1="90" y1="32" x2="90" y2="16" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+          <polygon points="88,4 97,4 91,14 98,14 84,26 88,16 82,16" fill="#fde047" stroke="#0f172a" stroke-width="1.4" stroke-linejoin="round" />
+          <!-- Cool shades -->
+          <rect x="69" y="50" width="18" height="10" rx="4" fill="#0f172a" />
+          <rect x="93" y="50" width="18" height="10" rx="4" fill="#0f172a" />
+          <line x1="87" y1="54" x2="93" y2="54" stroke="#0f172a" stroke-width="3" />
+          <line x1="72" y1="53" x2="77" y2="57" stroke="#38bdf8" stroke-width="2" />
+          <line x1="96" y1="53" x2="101" y2="57" stroke="#38bdf8" stroke-width="2" />
+          <!-- Big happy grin & arms -->
+          <path d="M80 68 Q90 80 100 68 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />
+          <path d="M62 66 Q42 54 36 42" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+          <path d="M118 66 Q138 54 146 42" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+          <!-- Sparkles -->
+          <path d="M22 34 L25 25 L28 34 L37 37 L28 40 L25 49 L22 40 L13 37 Z" fill="#fde047" />
+          <circle cx="156" cy="28" r="5" fill="#f472b6" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- SECTION 1: 4 Wireless Monsters -->
+    <section class="section-card">
+      <div class="sec-head">
+        <h2>🐾 第一關：物聯網「無線四大怪獸」圖鑑</h2>
+        <span class="sec-pill">秒懂課堂該選哪一種無線！</span>
+      </div>
+
+      <div class="monster-grid">
+        <!-- Monster 1: Wi-Fi SoftAP -->
+        <article class="monster-card star">
+          <span class="m-badge">⭐ 本課主角！免校網</span>
+          <div class="m-art" aria-hidden="true">
+            <svg viewBox="0 0 96 88" width="90" height="82">
+              <path d="M24 26 Q48 6 72 26" fill="none" stroke="#f43f5e" stroke-width="4.5" stroke-linecap="round" />
+              <path d="M33 35 Q48 22 63 35" fill="none" stroke="#fb7185" stroke-width="4.5" stroke-linecap="round" />
+              <rect x="24" y="40" width="48" height="36" rx="14" fill="#f43f5e" stroke="#881337" stroke-width="2.5" />
+              <!-- Crown -->
+              <polygon points="36,40 41,28 48,36 55,28 60,40" fill="#facc15" stroke="#92400e" stroke-width="1.8" stroke-linejoin="round" />
+              <circle cx="39" cy="56" r="4" fill="#0f172a" /><circle cx="57" cy="56" r="4" fill="#0f172a" />
+              <circle cx="38" cy="54.5" r="1.4" fill="#fff" /><circle cx="56" cy="54.5" r="1.4" fill="#fff" />
+              <path d="M42 65 Q48 72 54 65" fill="none" stroke="#fef08a" stroke-width="2.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Wi-Fi SoftAP</h3>
+          <div class="m-nickname">👑 霸道熱點大魔王</div>
+          <p><strong>按鈕自己開 Wi-Fi 熱點！</strong>教室完全沒網路也沒關係，手機直連它輸入 <code>192.168.4.1</code>，免裝 App 瞬間開啟遊戲大看板！</p>
+          <div class="m-stats">⚡ 連線：免校網 ‧ 零設定<br />📱 載具：任何手機／平板瀏覽器</div>
+        </article>
+
+        <!-- Monster 2: Wi-Fi STA -->
+        <article class="monster-card sta">
+          <span class="m-badge">🌐 跨螢幕 ＋ 雲端升級</span>
+          <div class="m-art" aria-hidden="true">
+            <svg viewBox="0 0 96 88" width="90" height="82">
+              <!-- Cute cloud buddy -->
+              <path d="M26 68 H70 A14 14 0 0 0 70 40 A18 18 0 0 0 36 34 A14 14 0 0 0 26 68 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" />
+              <circle cx="40" cy="50" r="3.8" fill="#0f172a" /><circle cx="58" cy="50" r="3.8" fill="#0f172a" />
+              <circle cx="39" cy="48.5" r="1.3" fill="#fff" /><circle cx="57" cy="48.5" r="1.3" fill="#fff" />
+              <path d="M44 58 Q49 63 54 58" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M48 10 L51 16 L58 17 L53 21 L54 27 L48 24 L42 27 L43 21 L38 17 L45 16 Z" fill="#facc15" />
+            </svg>
+          </div>
+          <h3>Wi-Fi STA ＋ mDNS</h3>
+          <div class="m-nickname">🏫 連校網的乖寶寶</div>
+          <p>按鈕連上教室 Wi-Fi！老師大螢幕輸入短網址（如 <code>a0c8.local</code>）就能全班觀戰，還能從 GitHub 雲端一鍵 OTA 升級！</p>
+          <div class="m-stats">📺 絕招：大電視投影觀戰<br />☁️ 升級：支援雲端無線 OTA</div>
+        </article>
+
+        <!-- Monster 3: ESP-NOW -->
+        <article class="monster-card espnow">
+          <span class="m-badge">🥷 多按鈕極速互傳</span>
+          <div class="m-art" aria-hidden="true">
+            <svg viewBox="0 0 96 88" width="90" height="82">
+              <!-- Ninja star shuriken buddy -->
+              <polygon points="48,10 58,34 84,44 58,54 48,78 38,54 12,44 38,34" fill="#f59e0b" stroke="#92400e" stroke-width="2.5" stroke-linejoin="round" />
+              <circle cx="48" cy="44" r="15" fill="#1e293b" />
+              <!-- Ninja headband eyes -->
+              <rect x="35" y="39" width="26" height="9" rx="4" fill="#fef3c7" />
+              <circle cx="42" cy="43.5" r="2.6" fill="#0f172a" /><circle cx="54" cy="43.5" r="2.6" fill="#0f172a" />
+              <path d="M62 39 Q74 34 82 38" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>ESP-NOW</h3>
+          <div class="m-nickname">⚡ 隔空飛鏢小忍者</div>
+          <p>ESP 家族專屬隱藏神技！<strong>免路由器、板子對板子直接隔空傳訊</strong>，延遲不到 5 毫秒，操場做「雙按鈕無線折返跑」超神！</p>
+          <div class="m-stats">🏃 延遲：&lt; 5ms 超高速<br />🏟️ 場景：多顆按鈕隔空 PK</div>
+        </article>
+
+        <!-- Monster 4: BLE -->
+        <article class="monster-card ble">
+          <span class="m-badge">🐹 對照認識（ESP32用）</span>
+          <div class="m-art" aria-hidden="true">
+            <svg viewBox="0 0 96 88" width="90" height="82">
+              <circle cx="30" cy="30" r="11" fill="#d8b4fe" stroke="#6b21a8" stroke-width="2.5" />
+              <circle cx="66" cy="30" r="11" fill="#d8b4fe" stroke="#6b21a8" stroke-width="2.5" />
+              <circle cx="48" cy="50" r="26" fill="#c084fc" stroke="#6b21a8" stroke-width="2.5" />
+              <circle cx="39" cy="47" r="3.6" fill="#0f172a" /><circle cx="57" cy="47" r="3.6" fill="#0f172a" />
+              <ellipse cx="32" cy="54" rx="5" ry="3" fill="#f9a8d4" /><ellipse cx="64" cy="54" rx="5" ry="3" fill="#f9a8d4" />
+              <path d="M44 55 Q48 59 52 55" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>藍牙 (BLE)</h3>
+          <div class="m-nickname">🔋 省電貼身小倉鼠</div>
+          <p>手環與耳機最愛用、極省電！但通常需要配對或裝專屬 App（且 <strong>ESP8266 沒藍牙</strong>，ESP32 才有），教室即開即玩還是 SoftAP 完勝！</p>
+          <div class="m-stats">🔋 特色：低功耗短距離<br />📌 注意：D1 mini 主攻 Wi-Fi！</div>
+        </article>
+      </div>
+
+      <div class="picker-strip">
+        <div class="picker-pill">
+          <strong>🏫 教室沒 Wi-Fi，要學生馬上玩？</strong>
+          直接派 <strong>Wi-Fi SoftAP</strong>！按鈕自己發訊號，手機一連就開打。
+        </div>
+        <div class="picker-pill">
+          <strong>📺 全班一起看大電視直播分數？</strong>
+          用 <strong>Wi-Fi STA ＋ mDNS</strong>，按鈕跟大螢幕連同一個 Wi-Fi！
+        </div>
+        <div class="picker-pill">
+          <strong>🏃 操場 10 公尺折返跑雙按鈕？</strong>
+          派出 <strong>ESP-NOW 忍者</strong>，兩顆按鈕不用基地台直接隔空計時！
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive HTTP vs SSE PK Simulator -->
+    <section class="section-card">
+      <div class="sec-head">
+        <h2>💥 第二關：互動實驗室——HTTP 輪詢 vs. SSE 閃電推播 PK！</h2>
+        <span class="sec-pill">👇 切換模式並狂拍紅色按鈕，一秒看懂黑科技！</span>
+      </div>
+
+      <div class="pk-controls">
+        <button id="btnModeHttp" class="mode-switch" type="button" onclick="setSimMode('http')">
+          🐢 傳統 HTTP 輪詢（一直狂問「按了沒？」）
+        </button>
+        <button id="btnModeSse" class="mode-switch active-sse" type="button" onclick="setSimMode('sse')">
+          ⚡ SSE 單向推播（本課黑科技：0ms 光速滑水道！）
+        </button>
+      </div>
+
+      <div class="arena-stage">
+        <div class="arena-grid">
+          <!-- Left: Virtual Giant Button -->
+          <div class="node-box">
+            <div style="font-size:0.8rem; font-weight:800; color:#bae6fd; margin-bottom:4px;">ESP8266 實體按鈕端</div>
+            <button id="simSmashBtn" class="sim-smash-btn" type="button" onclick="simPress()">
+              <span style="font-size:1.7rem;">💥</span>
+              <span>狂拍我！</span>
+            </button>
+            <div id="espMood" style="font-size:0.8rem; font-weight:800; color:#86efac; margin-top:4px;">😎 輕鬆待機中</div>
+          </div>
+
+          <!-- Middle: Packet Pipeline -->
+          <div class="pipe-lane">
+            <div id="pipeTube" class="pipe-tube sse-glow"></div>
+            <div id="pipeCaption" class="pipe-caption">⚡ SSE 專屬光速滑水道已開通！平常 0 封包，一拍立刻「咻」飛過去！</div>
+          </div>
+
+          <!-- Right: Phone Screen -->
+          <div class="node-box">
+            <div style="font-size:0.8rem; font-weight:800; color:#fde047; margin-bottom:4px;">📱 手機網頁大看板</div>
+            <div class="phone-screen">
+              <div style="font-size:0.72rem; color:#94a3b8; font-weight:700;">目前顯示拍擊次數</div>
+              <div id="phoneScore" class="phone-score">0</div>
+              <div id="phoneStatus" style="font-size:0.74rem; color:#38bdf8; font-weight:800;">⚡ 0ms 即時同步</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-stats">
+          <div class="stat-box">
+            <small>🔴 你實際拍了幾下</small>
+            <strong id="statReal">0 下</strong>
+          </div>
+          <div class="stat-box">
+            <small>🗑️ 白白浪費的廢話封包</small>
+            <strong id="statWaste">0 筆（超省電！）</strong>
+          </div>
+          <div class="stat-box">
+            <small>⏱️ 手機畫面更新體感</small>
+            <strong id="statFeel">⚡ 0ms 瞬發同步！</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4 Single-Button Magic Gestures -->
+    <section class="section-card">
+      <div class="sec-head">
+        <h2>🎮 第三關：一顆按鈕怎麼變出無限遊戲？「四大必殺手勢」實測！</h2>
+        <span class="sec-pill">試著短按、按住放開、連拍 2 下、長按黃色測試鈕！</span>
+      </div>
+
+      <div class="gesture-layout">
+        <div class="gesture-grid">
+          <div id="g-press" class="g-card">
+            <h3>👆 1. 短按（PRESS）</h3>
+            <p>按下瞬間立刻觸發！適合<strong>十秒手速狂拍王、摩天疊疊樂切齊、搶答按鈕</strong>。</p>
+          </div>
+          <div id="g-release" class="g-card">
+            <h3>🎈 2. 放開時機（RELEASE）</h3>
+            <p>計算「按住多久才放開」！像<strong>小恐龍短按小跳、長按大跳</strong>，或蓄力射擊遊戲！</p>
+          </div>
+          <div id="g-double" class="g-card">
+            <h3>⚡ 3. 連拍雙擊（DOUBLE）</h3>
+            <p>400ms 內拍兩下！立刻把單鍵變成二選一：<strong>學科是非戰（拍 1 下＝對✅、連拍 2 下＝錯❌）</strong>！</p>
+          </div>
+          <div id="g-hold" class="g-card">
+            <h3>🔥 4. 長按蓄力（HOLD）</h3>
+            <p>按住 1.2 秒以上發動大招！用來<strong>切換遊戲模式、歸零重置、或長按啟動雲端 OTA 升級</strong>。</p>
+          </div>
+        </div>
+
+        <!-- Interactive Gesture Detector Button -->
+        <div class="gesture-tester">
+          <div style="font-size:0.84rem; font-weight:900; color:#6b21a8;">🧪 單鍵手勢感應測試機</div>
+          <button
+            id="gestureBtn"
+            class="g-test-btn"
+            type="button"
+            onpointerdown="gDown(event)"
+            onpointerup="gUp(event)"
+            onpointercancel="gUp(event)">
+            👆 拍我試試<br />四種手勢！
+          </button>
+          <div id="gestureOutput" class="g-output">等待你的神手操作...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: From-Scratch Hands-On Mission -->
+    <section class="section-card" style="border-color:#38bdf8; background:linear-gradient(180deg,#ffffff 0%,#f0f9ff 100%);">
+      <div class="sec-head">
+        <h2>🚀 第四關：從無到有實戰！召喚 AI 寫出《SoftAP＋SSE 10 秒手速王》</h2>
+        <span class="sec-pill">🔥 複製貼給 Antigravity ➔ 0 Token 燒錄 ➔ 手機開拍！</span>
+      </div>
+
+      <p style="margin:0 0 10px; font-size:0.93rem; color:#334155;">
+        延續單元三「<strong>從無到有</strong>」的精神！打開剛剛自己的 Antigravity 專案資料夾，貼入下方規格提示詞，親眼看 AI 幫你把實體按鈕升級成一台「<strong>自帶 Wi-Fi 熱點 ＋ 0ms SSE 即時大看板 ＋ A0 電量顯示</strong>」的無線競技機台！
+      </p>
+
+      <div class="code-box">
+        <code>請幫我在目前資料夾新建一個 SpeedTapper/SpeedTapper.ino 的 ESP8266 (Wemos D1 mini V4) 無線單鍵遊戲程式《10 秒手速狂拍王》。
+硬體接線（嚴格不可更動）：
+- 按鈕微動：GPIO0 (INPUT_PULLUP)、按鈕＆LED 共用虛擬 GND：GPIO2 (OUTPUT LOW)、按鈕 LED 正極：GPIO14
+- 無源蜂鳴器：正極 GPIO12、虛擬 GND GPIO13（靜音時切 INPUT 消底噪）
+- 選配電量偵測：A0 串 100kΩ 接 VBUS（總分壓比 4.2；若讀值低於 2.2V 代表未接電阻，網頁隱藏電量）
+無線與核心架構要求：
+1. 開啟 Wi-Fi SoftAP 離線熱點，名稱為 "ButtonCity_" 加上晶片後 4 碼（免密碼），IP 為 192.168.4.1。
+2. 內建「防跳走」Captive Portal（回應 /hotspot-detect.html 與 /generate_204），讓手機 iOS/Android 連上不會自動跳斷。
+3. 使用 Server-Sent Events (SSE) 端點 /events，拍下按鈕的 0ms 瞬間立刻推播目前次數、剩餘時間、CPS 手速與電池電量給手機網頁。
+4. loop() 全程使用 millis() 非阻塞設計（絕不用 delay），按鍵做 25ms 防彈跳與完整放開防按住作弊。
+5. 網頁畫面（存在 PROGMEM）：做成賽博霓虹可愛街機風格、手機直式自適應！第 1 下拍擊自動開局倒數 10.0 秒，倒數結束鎖定 1.5 秒慶祝成績並顯示最高紀錄，再拍一下重新開局。
+請只寫好程式碼，不要幫我安裝環境或編譯。</code>
+        <button class="copy-mini" type="button" onclick="copyCode(this)">📋 複製詠唱詞</button>
+      </div>
+
+      <p style="margin:12px 0 6px; font-size:0.9rem; font-weight:800; color:#0f172a;">🔨 AI 寫好後，貼入終端機「0 Token 編譯並燒錄」（記得把 COM3 換成你的編號）：</p>
+      <div class="code-box">
+        <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini SpeedTapper; &amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" upload -p COM3 --fqbn esp8266:esp8266:d1_mini SpeedTapper</code>
+        <button class="copy-mini" type="button" onclick="copyCode(this)">📋 複製燒錄指令</button>
+      </div>
+
+      <div class="connect-steps">
+        <div class="c-step">
+          <span class="c-num">步驟 1</span>
+          <strong>📡 手機連熱點</strong>
+          <span>打開手機 Wi-Fi，連上 <code>ButtonCity_XXXX</code>（免密碼，若提示無網際網路選「保持連線」）。</span>
+        </div>
+        <div class="c-step">
+          <span class="c-num">步驟 2</span>
+          <strong>🌐 瀏覽器輸入網址</strong>
+          <span>免裝任何 App！打開 Chrome / Safari 輸入 <strong><code>http://192.168.4.1</code></strong>。</span>
+        </div>
+        <div class="c-step">
+          <span class="c-num">步驟 3</span>
+          <strong>🔥 狂拍 10 秒挑戰！</strong>
+          <span>用力狂拍實體大按鈕，體驗 0ms 瞬發零延遲！看看 10 秒能破幾下（高手可破 80 下！）</span>
+        </div>
+      </div>
+
+      <div class="ota-teaser">
+        ✨ <strong>加碼彩蛋預告（Web OTA 免拆線更新）：</strong>既然按鈕已經封盒又有 Wi-Fi，下一節課「<strong>單元五：Vibe Coding 無限創意</strong>」只要請 AI 加上 <code>ESP8266HTTPUpdateServer</code>（約 5 行程式），連 Type-C 線都不用插，直接在手機瀏覽器打開 <code>192.168.4.1/update</code> 就能無線換新遊戲！
+      </div>
+    </section>
+
+    <footer>
+      AI 創意程式設計：按鈕無限城 ‧ 單元四《無線傳輸的類型與應用》互動講義 ‧
+      <a href="./index.html" style="color: var(--primary); font-weight: 700;">回課程首頁</a>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast">✅ 已複製到剪貼簿！</div>
+
+  <script>
+    // ==================== 1. HTTP vs SSE Interactive PK Simulator ====================
+    let simMode = "sse";
+    let realHits = 0;
+    let shownHits = 0;
+    let wasteCount = 0;
+    let httpPollTimer = null;
+
+    function spawnPacket(text, dirClass, color) {
+      const tube = document.getElementById("pipeTube");
+      const dot = document.createElement("span");
+      dot.className = "packet-dot " + dirClass;
+      dot.textContent = text;
+      dot.style.color = color || "#fde047";
+      tube.appendChild(dot);
+      setTimeout(function () { dot.remove(); }, 760);
+    }
+
+    function updateSimUI(popPhone) {
+      document.getElementById("statReal").textContent = realHits + " 下";
+      const phoneEl = document.getElementById("phoneScore");
+      phoneEl.textContent = shownHits;
+      if (popPhone) {
+        phoneEl.classList.remove("pop");
+        void phoneEl.offsetWidth;
+        phoneEl.classList.add("pop");
+      }
+      if (simMode === "sse") {
+        document.getElementById("statWaste").textContent = "0 筆（超省電！）";
+        document.getElementById("statFeel").textContent = "⚡ 0ms 瞬發同步！";
+      } else {
+        document.getElementById("statWaste").textContent = wasteCount + " 筆廢話查詢 💦";
+        document.getElementById("statFeel").textContent = "🐢 卡頓延遲 0～1500ms";
+      }
+    }
+
+    function setSimMode(mode) {
+      simMode = mode;
+      realHits = 0;
+      shownHits = 0;
+      wasteCount = 0;
+      clearInterval(httpPollTimer);
+
+      const bHttp = document.getElementById("btnModeHttp");
+      const bSse = document.getElementById("btnModeSse");
+      const tube = document.getElementById("pipeTube");
+      const cap = document.getElementById("pipeCaption");
+      const mood = document.getElementById("espMood");
+      const pSt = document.getElementById("phoneStatus");
+
+      if (mode === "sse") {
+        bSse.className = "mode-switch active-sse";
+        bHttp.className = "mode-switch";
+        tube.classList.add("sse-glow");
+        cap.textContent = "⚡ SSE 光速滑水道已開通！沒按時 0 封包，一拍立刻「咻」飛過去！";
+        mood.textContent = "😎 輕鬆待機中";
+        mood.style.color = "#86efac";
+        pSt.textContent = "⚡ 0ms 即時同步";
+        pSt.style.color = "#38bdf8";
+      } else {
+        bHttp.className = "mode-switch active-http";
+        bSse.className = "mode-switch";
+        tube.classList.remove("sse-glow");
+        cap.textContent = "🐢 手機每 1.5 秒一直寄紙飛機問「按了沒？」（就算沒人按也在狂問！）";
+        mood.textContent = "🥵 被問到一直冒汗...";
+        mood.style.color = "#fca5a5";
+        pSt.textContent = "⏳ 每 1.5 秒才問一次";
+        pSt.style.color = "#fca5a5";
+
+        httpPollTimer = setInterval(function () {
+          spawnPacket("❓按了沒", "to-esp", "#fca5a5");
+          setTimeout(function () {
+            if (simMode !== "http") return;
+            if (shownHits < realHits) {
+              shownHits = realHits;
+              spawnPacket("📦補傳:" + shownHits, "to-phone", "#fde047");
+              setTimeout(function () { updateSimUI(true); }, 360);
+            } else {
+              wasteCount++;
+              spawnPacket("💨沒有喔", "to-phone", "#94a3b8");
+              updateSimUI(false);
+            }
+          }, 520);
+        }, 1500);
+      }
+      updateSimUI(false);
+    }
+
+    function simPress() {
+      realHits++;
+      const btn = document.getElementById("simSmashBtn");
+      btn.classList.add("pressed");
+      setTimeout(function () { btn.classList.remove("pressed"); }, 90);
+
+      if (simMode === "sse") {
+        spawnPacket("⚡+1", "to-phone", "#fde047");
+        shownHits = realHits;
+        document.getElementById("espMood").textContent = "⚡ 0ms 瞬發送出！";
+        updateSimUI(true);
+      } else {
+        document.getElementById("pipeCaption").textContent = "😅 你拍下去了！但手機還沒輪到下一次發問，只好先乾等...";
+        updateSimUI(false);
+      }
+    }
+
+    // ==================== 2. Four Gestures Interactive Tester ====================
+    let gDownTime = 0;
+    let gHoldTimer = null;
+    let gHoldFired = false;
+    let gTapTimer = null;
+    let gTapCount = 0;
+
+    function highlightGesture(id, msg) {
+      ["g-press", "g-release", "g-double", "g-hold"].forEach(function (k) {
+        document.getElementById(k).classList.remove("lit");
+      });
+      if (id) document.getElementById(id).classList.add("lit");
+      document.getElementById("gestureOutput").textContent = msg;
+    }
+
+    function gDown(e) {
+      e.preventDefault();
+      const btn = document.getElementById("gestureBtn");
+      btn.classList.add("down");
+      gDownTime = Date.now();
+      gHoldFired = false;
+      clearTimeout(gHoldTimer);
+      gHoldTimer = setTimeout(function () {
+        gHoldFired = true;
+        gTapCount = 0;
+        clearTimeout(gTapTimer);
+        highlightGesture("g-hold", "🔥 觸發【長按 HOLD】！換模式／發大招！");
+      }, 950);
+    }
+
+    function gUp(e) {
+      if (!gDownTime) return;
+      const btn = document.getElementById("gestureBtn");
+      btn.classList.remove("down");
+      clearTimeout(gHoldTimer);
+      const dur = Date.now() - gDownTime;
+      gDownTime = 0;
+
+      if (gHoldFired) return;
+
+      if (dur >= 320) {
+        gTapCount = 0;
+        clearTimeout(gTapTimer);
+        highlightGesture("g-release", "🎈 觸發【蓄力放開 RELEASE】(" + dur + "ms ➔ 大跳躍！)");
+        return;
+      }
+
+      gTapCount++;
+      clearTimeout(gTapTimer);
+      if (gTapCount >= 2) {
+        gTapCount = 0;
+        highlightGesture("g-double", "⚡ 觸發【連拍雙擊 DOUBLE】！是非題選 ❌！");
+      } else {
+        gTapTimer = setTimeout(function () {
+          gTapCount = 0;
+          highlightGesture("g-press", "👆 觸發【短按 PRESS】(" + dur + "ms ➔ 小跳／+1！)");
+        }, 320);
+      }
+    }
+
+    // ==================== 3. Copy Helper ====================
+    let toastTimer = null;
+    function copyCode(btn) {
+      const codeEl = btn.parentElement.querySelector("code");
+      if (!codeEl) return;
+      const text = codeEl.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showToast).catch(function () { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(str) {
+      const ta = document.createElement("textarea");
+      ta.value = str;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function showToast() {
+      const t = document.getElementById("toast");
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+
+    setSimMode("sse");
+  </script>
+</body>
+</html>
