@@ -17,13 +17,13 @@
       --primary: #1d4ed8;
       --primary-dark: #1e3a8a;
       --primary-soft: #eff6ff;
-      --morning: #d97706;
-      --morning-soft: #fffbeb;
-      --afternoon: #0284c7;
-      --afternoon-soft: #f0f9ff;
+      --morning: #f59e0b;
+      --afternoon: #0ea5e9;
+      --pink: #ec4899;
+      --purple: #8b5cf6;
       --teal: #0f766e;
       --teal-soft: #f0fdfa;
-      --radius: 16px;
+      --radius: 18px;
       --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
 
@@ -34,10 +34,15 @@
     body {
       margin: 0;
       font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(56, 189, 248, 0.12), transparent 32%),
+        radial-gradient(circle at 88% 12%, rgba(236, 72, 153, 0.1), transparent 30%),
+        radial-gradient(circle at 80% 85%, rgba(245, 158, 11, 0.1), transparent 32%),
+        var(--bg);
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
     a {
@@ -45,15 +50,49 @@
       text-decoration: none;
     }
 
+    /* Keyframe playful animations */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.45)); }
+      50% { filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.8)); }
+    }
+
+    @keyframes rainbowBg {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes popSpark {
+      0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.25) rotate(var(--rot)); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
     /* Top Nav */
     .topnav {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
-      padding: 12px 20px;
+      padding: 10px 20px;
     }
 
     .topnav-inner {
@@ -75,17 +114,13 @@
       color: var(--ink);
     }
 
-    .brand-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #1d4ed8, #0284c7);
-      color: #fff;
+    .brand-mascot {
+      width: 34px;
+      height: 34px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.95rem;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+      animation: wiggle 2.6s ease-in-out infinite;
     }
 
     .nav-links {
@@ -112,7 +147,7 @@
     .nav-btn:hover {
       border-color: var(--primary);
       color: var(--primary);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
     .nav-btn-primary {
@@ -130,57 +165,76 @@
     /* Main Container */
     .container {
       max-width: 1060px;
-      margin: 22px auto 56px;
+      margin: 20px auto 56px;
       padding: 0 20px;
     }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #0369a1 100%);
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #0284c7 100%);
       color: #fff;
-      border-radius: 20px;
-      padding: 28px 32px;
-      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.15);
+      border-radius: 24px;
+      padding: 26px 30px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
       position: relative;
       overflow: hidden;
       margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 20px;
+      align-items: center;
+      transition: background 0.4s ease;
     }
 
-    .hero::after {
+    .hero.fever {
+      background: linear-gradient(125deg, #db2777, #7c3aed, #2563eb, #0891b2, #f59e0b);
+      background-size: 300% 300%;
+      animation: rainbowBg 3.5s ease infinite;
+    }
+
+    .hero::before {
       content: "";
       position: absolute;
-      width: 300px;
-      height: 300px;
-      right: -70px;
-      top: -90px;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 70%);
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      opacity: 0.45;
       pointer-events: none;
     }
 
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
     .hero-badge {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #e0f2fe;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fef08a;
       font-size: 0.8rem;
-      font-weight: 700;
-      padding: 3px 11px;
+      font-weight: 800;
+      padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
     .hero h1 {
       margin: 0 0 8px;
-      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
       font-weight: 900;
       line-height: 1.25;
+      text-shadow: 0 3px 12px rgba(15, 23, 42, 0.25);
     }
 
     .hero p {
       margin: 0 0 18px;
-      color: rgba(241, 245, 249, 0.92);
-      font-size: 0.96rem;
-      max-width: 740px;
+      color: rgba(241, 245, 249, 0.94);
+      font-size: 0.95rem;
+      max-width: 620px;
     }
 
     .hero-actions {
@@ -194,7 +248,7 @@
       align-items: center;
       gap: 7px;
       padding: 10px 18px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-weight: 800;
       font-size: 0.92rem;
       transition: all 0.18s ease;
@@ -203,23 +257,106 @@
     .cta-white {
       background: #ffffff;
       color: var(--primary-dark);
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.2);
     }
 
     .cta-white:hover {
-      background: #eff6ff;
-      transform: translateY(-1px);
+      background: #fef9c3;
+      transform: translateY(-2px) scale(1.02);
     }
 
     .cta-ghost {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
     .cta-ghost:hover {
-      background: rgba(255, 255, 255, 0.22);
-      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-2px);
+    }
+
+    /* Interactive Crazy-Cute Button Mascot */
+    .mascot-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .speech-bubble {
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+      margin-bottom: 8px;
+      position: relative;
+      text-align: center;
+      min-height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: transform 0.15s ease;
+    }
+
+    .speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px 6px 0 6px;
+      border-style: solid;
+      border-color: #ffffff transparent transparent transparent;
+    }
+
+    .mascot-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      position: relative;
+      animation: floatY 3.2s ease-in-out infinite, pulseGlow 2.8s ease-in-out infinite;
+      transition: transform 0.08s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mascot-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .mascot-btn.smashed {
+      animation: none;
+      transform: scale(0.92, 0.8) translateY(8px);
+    }
+
+    .tap-counter {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fef08a;
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 3px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      font-size: 1.15rem;
+      pointer-events: none;
+      animation: popSpark 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      z-index: 10;
     }
 
     /* Section */
@@ -238,7 +375,7 @@
 
     .section-head h2 {
       margin: 0;
-      font-size: 1.2rem;
+      font-size: 1.22rem;
       font-weight: 900;
       color: var(--ink);
       display: flex;
@@ -260,25 +397,26 @@
 
     .res-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       gap: 8px;
-      transition: all 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
+      overflow: hidden;
     }
 
     .res-card.active-card:hover {
       border-color: var(--primary);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 30px rgba(29, 78, 216, 0.12);
+      transform: translateY(-5px) rotate(-0.6deg);
+      box-shadow: 0 16px 32px rgba(29, 78, 216, 0.14);
     }
 
     .res-card.coming {
-      opacity: 0.78;
+      opacity: 0.82;
       background: #fafcff;
     }
 
@@ -289,21 +427,21 @@
       gap: 8px;
     }
 
-    .res-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+    .res-svg {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
       background: var(--primary-soft);
+      flex-shrink: 0;
     }
 
     .status-pill {
       font-size: 0.74rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -334,13 +472,13 @@
     }
 
     .res-link-text {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 800;
       color: var(--primary);
       margin-top: 4px;
     }
 
-    /* 5-Unit Roadmap */
+    /* 5-Unit Roadmap with crazy-cute SVG buddies */
     .unit-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -349,11 +487,24 @@
 
     .unit-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       border-radius: var(--radius);
-      padding: 18px 20px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
-      border-left: 5px solid var(--primary);
+      border-left: 6px solid var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
+    }
+
+    .unit-card:hover .unit-buddy {
+      transform: scale(1.12) rotate(-6deg);
     }
 
     .unit-card.am {
@@ -364,8 +515,46 @@
       border-left-color: var(--afternoon);
     }
 
+    .unit-card.magic {
+      border-left-color: var(--pink);
+      background: linear-gradient(135deg, #ffffff 0%, #fdf2f8 65%, #f5f3ff 100%);
+    }
+
     .unit-card.full {
       grid-column: 1 / -1;
+    }
+
+    .unit-buddy {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .unit-card.am .unit-buddy {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .unit-card.pm .unit-buddy {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+    }
+
+    .unit-card.magic .unit-buddy {
+      background: #fdf2f8;
+      border-color: #fbcfe8;
+    }
+
+    .unit-body {
+      flex: 1;
+      min-width: 0;
     }
 
     .unit-meta {
@@ -373,7 +562,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .u-pill {
@@ -393,6 +582,11 @@
       color: #075985;
     }
 
+    .u-pill-magic {
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
     .u-time {
       font-size: 0.82rem;
       font-weight: 700;
@@ -400,22 +594,22 @@
     }
 
     .unit-card h3 {
-      margin: 0 0 6px;
-      font-size: 1.06rem;
+      margin: 0 0 4px;
+      font-size: 1.05rem;
       font-weight: 900;
       color: var(--ink);
     }
 
     .unit-card p {
       margin: 0;
-      font-size: 0.89rem;
+      font-size: 0.88rem;
       color: #334155;
     }
 
     /* Hardware Pinout Card */
     .pin-card {
       background: var(--surface);
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--line);
       border-radius: var(--radius);
       padding: 20px 24px;
       box-shadow: var(--shadow);
@@ -430,63 +624,101 @@
 
     .pin-box {
       background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 10px;
       text-align: center;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .pin-box:hover {
+      transform: translateY(-4px) rotate(1.5deg);
     }
 
     .pin-box.warn {
       background: #fffbeb;
-      border-color: #fde68a;
+      border-color: #fcd34d;
+    }
+
+    .pin-face {
+      font-size: 1.45rem;
+      line-height: 1;
+      margin-bottom: 6px;
     }
 
     .pin-code {
       display: inline-block;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 900;
       color: #fff;
       background: #0f172a;
       padding: 2px 10px;
       border-radius: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .pin-box.warn .pin-code {
+      background: #d97706;
     }
 
     .pin-gpio {
       display: block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       font-weight: 700;
       margin-bottom: 4px;
     }
 
     .pin-role {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 800;
       color: var(--ink);
       line-height: 1.35;
     }
 
     .pin-note {
-      margin-top: 12px;
-      font-size: 0.85rem;
+      margin-top: 14px;
+      font-size: 0.86rem;
       color: #92400e;
       background: #fffbeb;
-      border-left: 4px solid #d97706;
-      padding: 9px 12px;
-      border-radius: 8px;
+      border: 1px solid #fde68a;
+      border-left: 5px solid #d97706;
+      padding: 10px 14px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
+    /* Footer with cute pixel dino buddy */
     footer {
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: #64748b;
       margin-top: 24px;
-      padding-top: 16px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-doodles {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
     }
 
     @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .mascot-stage {
+        margin-top: 4px;
+      }
       .resource-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -497,7 +729,7 @@
 
     @media (max-width: 640px) {
       .hero {
-        padding: 22px 20px;
+        padding: 20px 18px;
       }
       .resource-grid,
       .unit-list,
@@ -507,6 +739,9 @@
       .unit-card.full {
         grid-column: auto;
       }
+      .unit-card {
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
@@ -515,7 +750,18 @@
   <nav class="topnav">
     <div class="topnav-inner">
       <a class="brand" href="./">
-        <span class="brand-icon">⚡</span>
+        <span class="brand-mascot" aria-hidden="true">
+          <!-- Mini Cute Button Icon -->
+          <svg viewBox="0 0 48 48" width="34" height="34">
+            <rect x="4" y="24" width="40" height="16" rx="7" fill="#1e3a8a" />
+            <rect x="7" y="10" width="34" height="22" rx="11" fill="#f43f5e" stroke="#fff" stroke-width="2" />
+            <ellipse cx="18" cy="16" rx="6" ry="2.5" fill="rgba(255,255,255,0.45)" />
+            <circle cx="19" cy="22" r="2.3" fill="#0f172a" />
+            <circle cx="29" cy="22" r="2.3" fill="#0f172a" />
+            <path d="M21.5 25.5 Q24 28.5 26.5 25.5" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M36 4 L38 9 L43 10 L38.5 13 L39.5 18 L35 14.5 L31 16.5 L33 11.5 L29.5 8 L34.5 8 Z" fill="#facc15" />
+          </svg>
+        </span>
         <span>AI 創意程式設計：按鈕無限城</span>
       </a>
       <div class="nav-links">
@@ -526,16 +772,70 @@
   </nav>
 
   <main class="container">
-    <!-- Hero -->
-    <header class="hero">
-      <div class="hero-badge">6 小時全日教師增能工作坊 ‧ 教材與程式總入口</div>
-      <h1>AI 創意程式設計：按鈕無限城</h1>
-      <p>
-        結合「機電焊接組裝 ✕ AIoT 環境建置 ✕ 無線傳輸應用 ✕ Vibe Coding 創意開發」，帶領各領域零基礎教師親手打造一顆發光街機大按鈕，並用 AI 創造無限種跨科課堂互動遊戲。
-      </p>
-      <div class="hero-actions">
-        <a class="cta cta-white" href="./00_主辦單位課程計畫表.html">📋 開啟主辦單位課程計畫表（可列印 A4）</a>
-        <a class="cta cta-ghost" href="https://github.com/eric-aicode/ai-button/blob/main/00_%E8%AA%B2%E7%A8%8B%E8%A6%8F%E5%8A%83%E8%88%87%E6%95%99%E5%AD%B8%E5%A4%A7%E7%B6%B1.md" target="_blank" rel="noopener">📘 檢視完整教學大綱</a>
+    <!-- Hero with interactive crazy-cute mascot -->
+    <header id="heroBox" class="hero">
+      <div class="hero-content">
+        <div class="hero-badge">✨ 6 小時全日教師增能工作坊 ‧ 教材與程式總入口</div>
+        <h1>AI 創意程式設計：按鈕無限城</h1>
+        <p>
+          結合「機電焊接組裝 ✕ AIoT 環境建置 ✕ 無線傳輸應用 ✕ Vibe Coding 創意開發」，帶領各領域零基礎教師親手打造一顆發光街機大按鈕，並用 AI 創造無限種跨科課堂互動遊戲！
+        </p>
+        <div class="hero-actions">
+          <a class="cta cta-white" href="./00_主辦單位課程計畫表.html">📋 開啟主辦單位課程計畫表（可列印 A4）</a>
+          <a class="cta cta-ghost" href="https://github.com/eric-aicode/ai-button/blob/main/00_%E8%AA%B2%E7%A8%8B%E8%A6%8F%E5%8A%83%E8%88%87%E6%95%99%E5%AD%B8%E5%A4%A7%E7%B6%B1.md" target="_blank" rel="noopener">📘 檢視完整教學大綱</a>
+        </div>
+      </div>
+
+      <!-- Crazy-cute smashable arcade button character! -->
+      <div class="mascot-stage">
+        <div id="bubble" class="speech-bubble">👆 拍我拍我！我是按鈕君！</div>
+        <button id="mascotBtn" class="mascot-btn" type="button" aria-label="拍擊超可愛發光按鈕君" onclick="smashButton(event)">
+          <svg viewBox="0 0 180 156" width="176" height="152">
+            <!-- Floating crazy doodles around mascot -->
+            <path d="M22 24 L26 14 L30 24 L40 28 L30 32 L26 42 L22 32 L12 28 Z" fill="#fde047" />
+            <path d="M150 18 L156 8 L154 19 L164 21 L153 26 L151 36 L147 25 L138 23 Z" fill="#f472b6" />
+            <circle cx="158" cy="64" r="5" fill="#38bdf8" />
+            <circle cx="20" cy="76" r="4.5" fill="#a78bfa" />
+            <!-- Wi-Fi crown waves -->
+            <path d="M74 22 Q90 8 106 22" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+            <path d="M80 30 Q90 21 100 30" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round" />
+            <!-- Little floating lightning crown -->
+            <polygon points="88,18 96,18 91,27 98,27 85,40 89,30 83,30" fill="#facc15" stroke="#fff" stroke-width="1.5" stroke-linejoin="round" />
+            <!-- Shadow -->
+            <ellipse cx="90" cy="144" rx="58" ry="8" fill="rgba(15,23,42,0.35)" />
+            <!-- Cute little arms & legs -->
+            <path d="M35 92 Q18 82 22 66" fill="none" stroke="#fde047" stroke-width="7" stroke-linecap="round" />
+            <circle cx="22" cy="64" r="6" fill="#fff" />
+            <path d="M145 92 Q162 82 158 66" fill="none" stroke="#fde047" stroke-width="7" stroke-linecap="round" />
+            <circle cx="158" cy="64" r="6" fill="#fff" />
+            <path d="M68 128 L64 140 M112 128 L116 140" stroke="#fde047" stroke-width="7" stroke-linecap="round" />
+            <!-- Arcade button bezel base -->
+            <rect x="26" y="88" width="128" height="44" rx="20" fill="#1e293b" stroke="#64748b" stroke-width="3" />
+            <rect x="34" y="96" width="112" height="28" rx="14" fill="#334155" />
+            <!-- Glowing dome cap -->
+            <defs>
+              <linearGradient id="btnCapGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="55%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#be123c" />
+              </linearGradient>
+            </defs>
+            <rect x="38" y="42" width="104" height="68" rx="34" fill="url(#btnCapGrad)" stroke="#fff" stroke-width="3.5" />
+            <!-- Glossy highlight -->
+            <ellipse cx="70" cy="56" rx="20" ry="7" fill="rgba(255,255,255,0.42)" transform="rotate(-8 70 56)" />
+            <!-- Crazy cute kawaii face -->
+            <circle cx="71" cy="76" r="7.5" fill="#0f172a" />
+            <circle cx="109" cy="76" r="7.5" fill="#0f172a" />
+            <circle cx="68.5" cy="73.5" r="2.7" fill="#ffffff" />
+            <circle cx="106.5" cy="73.5" r="2.7" fill="#ffffff" />
+            <!-- Rosy cheeks -->
+            <ellipse cx="56" cy="84" rx="7" ry="4" fill="#fda4af" opacity="0.85" />
+            <ellipse cx="124" cy="84" rx="7" ry="4" fill="#fda4af" opacity="0.85" />
+            <!-- Excited open smile -->
+            <path id="mascotMouth" d="M80 82 Q90 96 100 82 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.6" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div id="tapCounter" class="tap-counter">⚡ 拍擊次數：0（連拍 10 下有彩蛋！）</div>
       </div>
     </header>
 
@@ -548,7 +848,16 @@
       <div class="resource-grid">
         <a class="res-card active-card" href="./00_主辦單位課程計畫表.html">
           <div class="res-top">
-            <span class="res-icon">📋</span>
+            <span class="res-svg" style="background:#eff6ff;">
+              <svg viewBox="0 0 48 48" width="36" height="36">
+                <rect x="9" y="8" width="30" height="34" rx="6" fill="#3b82f6" />
+                <rect x="13" y="13" width="22" height="24" rx="3" fill="#fff" />
+                <rect x="17" y="4" width="14" height="8" rx="4" fill="#f59e0b" />
+                <circle cx="20" cy="23" r="2" fill="#0f172a" />
+                <circle cx="28" cy="23" r="2" fill="#0f172a" />
+                <path d="M21 28 Q24 31 27 28" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </span>
             <span class="status-pill status-ready">已就緒</span>
           </div>
           <h3>主辦單位課程計畫表</h3>
@@ -558,7 +867,16 @@
 
         <a class="res-card active-card" href="https://github.com/eric-aicode/ai-button/blob/main/00_%E8%AA%B2%E7%A8%8B%E8%A6%8F%E5%8A%83%E8%88%87%E6%95%99%E5%AD%B8%E5%A4%A7%E7%B6%B1.md" target="_blank" rel="noopener">
           <div class="res-top">
-            <span class="res-icon">📘</span>
+            <span class="res-svg" style="background:#ecfeff;">
+              <svg viewBox="0 0 48 48" width="36" height="36">
+                <path d="M8 12 Q24 6 24 14 L24 38 Q16 34 8 38 Z" fill="#06b6d4" />
+                <path d="M40 12 Q24 6 24 14 L24 38 Q32 34 40 38 Z" fill="#0284c7" />
+                <circle cx="16" cy="23" r="1.8" fill="#fff" />
+                <circle cx="32" cy="23" r="1.8" fill="#fff" />
+                <path d="M21 29 Q24 32 27 29" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" />
+                <polygon points="35,4 37,9 42,10 38,13 39,18 35,15 31,18 32,13 28,10 33,9" fill="#facc15" />
+              </svg>
+            </span>
             <span class="status-pill status-ready">已就緒</span>
           </div>
           <h3>完整教學大綱與流程</h3>
@@ -568,7 +886,16 @@
 
         <div class="res-card coming">
           <div class="res-top">
-            <span class="res-icon">🔧</span>
+            <span class="res-svg" style="background:#fffbeb;">
+              <svg viewBox="0 0 48 48" width="36" height="36">
+                <rect x="8" y="22" width="22" height="12" rx="6" fill="#f59e0b" transform="rotate(-35 19 28)" />
+                <polygon points="27,19 40,8 34,24" fill="#94a3b8" />
+                <circle cx="40" cy="8" r="3" fill="#ef4444" />
+                <path d="M36 4 L38 1 M44 10 L47 9 M42 15 L44 18" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="17" cy="29" r="1.8" fill="#0f172a" />
+                <circle cx="22" cy="26" r="1.8" fill="#0f172a" />
+              </svg>
+            </span>
             <span class="status-pill status-soon">建置中</span>
           </div>
           <h3>焊接組裝 ＆ 環境建置手冊</h3>
@@ -577,7 +904,18 @@
 
         <div class="res-card coming">
           <div class="res-top">
-            <span class="res-icon">🚀</span>
+            <span class="res-svg" style="background:#fdf2f8;">
+              <svg viewBox="0 0 48 48" width="36" height="36">
+                <rect x="10" y="14" width="28" height="24" rx="9" fill="#a855f7" />
+                <line x1="24" y1="14" x2="24" y2="7" stroke="#7c3aed" stroke-width="3" />
+                <circle cx="24" cy="6" r="3.5" fill="#f43f5e" />
+                <circle cx="18" cy="25" r="3" fill="#fff" />
+                <circle cx="30" cy="25" r="3" fill="#fff" />
+                <circle cx="18.5" cy="25" r="1.4" fill="#0f172a" />
+                <circle cx="30.5" cy="25" r="1.4" fill="#0f172a" />
+                <path d="M19 32 Q24 36 29 32" fill="none" stroke="#fde047" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </span>
             <span class="status-pill status-soon">建置中</span>
           </div>
           <h3>階段式教學程式 ＆ AI 提示詞卡</h3>
@@ -586,56 +924,166 @@
       </div>
     </section>
 
-    <!-- 五大單元學習地圖 -->
+    <!-- 五大單元學習地圖（附五隻原創瘋狂可愛角色！） -->
     <section class="section">
       <div class="section-head">
         <h2>🗺️ 五大核心單元學習地圖（全日 6 小時）</h2>
         <span>上午 3 小時專心造機 ➔ 下午 3 小時建環境、懂無線、玩 AI 創意</span>
       </div>
       <div class="unit-list">
+        <!-- 單元一：戴墨鏡派對大按鈕 -->
         <div class="unit-card am">
-          <div class="unit-meta">
-            <span class="u-pill u-pill-am">單元一 ‧ 上午</span>
-            <span class="u-time">09:00–09:30（0.5 小時）</span>
+          <div class="unit-buddy" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <rect x="10" y="38" width="44" height="14" rx="6" fill="#334155" />
+              <rect x="14" y="18" width="36" height="26" rx="13" fill="#fb7185" stroke="#be123c" stroke-width="2" />
+              <!-- Cool party sunglasses -->
+              <rect x="18" y="24" width="12" height="7" rx="2.5" fill="#0f172a" />
+              <rect x="34" y="24" width="12" height="7" rx="2.5" fill="#0f172a" />
+              <line x1="30" y1="27" x2="34" y2="27" stroke="#0f172a" stroke-width="2.5" />
+              <line x1="20" y1="26" x2="23" y2="29" stroke="#38bdf8" stroke-width="1.5" />
+              <line x1="36" y1="26" x2="39" y2="29" stroke="#38bdf8" stroke-width="1.5" />
+              <path d="M27 36 Q32 41 37 36" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" />
+              <!-- Party stars -->
+              <path d="M12 10 L14 14 L18 15 L14 17 L13 21 L11 17 L7 16 L11 14 Z" fill="#f59e0b" />
+              <circle cx="52" cy="14" r="3.5" fill="#38bdf8" />
+            </svg>
           </div>
-          <h3>按鈕無限城互動體驗與專案說明</h3>
-          <p>成品試玩 PK 破冰、課程藍圖導覽、發放材料包並清點電子與雷切外殼元件。</p>
+          <div class="unit-body">
+            <div class="unit-meta">
+              <span class="u-pill u-pill-am">單元一 ‧ 上午</span>
+              <span class="u-time">09:00–09:30（0.5 小時）</span>
+            </div>
+            <h3>按鈕無限城互動體驗與專案說明</h3>
+            <p>成品試玩 PK 破冰、課程藍圖導覽、發放材料包並清點電子與雷切外殼元件。</p>
+          </div>
         </div>
 
+        <!-- 單元二：熱血護目鏡小電烙鐵 -->
         <div class="unit-card am">
-          <div class="unit-meta">
-            <span class="u-pill u-pill-am">單元二 ‧ 上午</span>
-            <span class="u-time">09:30–12:00（2.5 小時）</span>
+          <div class="unit-buddy" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <!-- Soldering Iron Buddy -->
+              <g transform="rotate(-32 32 34)">
+                <rect x="10" y="26" width="28" height="16" rx="8" fill="#f59e0b" stroke="#b45309" stroke-width="2" />
+                <rect x="38" y="29" width="12" height="10" rx="2" fill="#94a3b8" />
+                <polygon points="50,30 61,34 50,38" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5" />
+                <!-- Cute face on handle -->
+                <circle cx="21" cy="33" r="2.2" fill="#0f172a" />
+                <circle cx="29" cy="33" r="2.2" fill="#0f172a" />
+                <path d="M23 38 Q25 40 27 38" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <!-- Cute heart spark at hot tip -->
+              <path d="M49 16 C49 13 53 13 53 16 C53 13 57 13 57 16 C57 19 53 22 53 22 C53 22 49 19 49 16 Z" fill="#f43f5e" />
+              <circle cx="57" cy="27" r="2.5" fill="#facc15" />
+              <circle cx="43" cy="11" r="2.2" fill="#38bdf8" />
+            </svg>
           </div>
-          <h3>物聯網基礎硬體製作與組裝</h3>
-          <p>元件極性認識、電烙鐵安全焊接、熱縮套管絕緣、D3–D7 免麵包板接線、雷切外殼組裝與電路健檢。</p>
+          <div class="unit-body">
+            <div class="unit-meta">
+              <span class="u-pill u-pill-am">單元二 ‧ 上午</span>
+              <span class="u-time">09:30–12:00（2.5 小時）</span>
+            </div>
+            <h3>物聯網基礎硬體製作與組裝</h3>
+            <p>元件極性認識、電烙鐵安全焊接、熱縮套管絕緣、D3–D7 免麵包板接線、雷切外殼組裝與電路健檢。</p>
+          </div>
         </div>
 
+        <!-- 單元三：呆萌 ESP8266 晶片機器人 -->
         <div class="unit-card pm">
-          <div class="unit-meta">
-            <span class="u-pill u-pill-pm">單元三 ‧ 下午</span>
-            <span class="u-time">13:00–14:00（1.0 小時）</span>
+          <div class="unit-buddy" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <!-- Chip legs -->
+              <g stroke="#64748b" stroke-width="3" stroke-linecap="round">
+                <line x1="10" y1="24" x2="16" y2="24" />
+                <line x1="10" y1="34" x2="16" y2="34" />
+                <line x1="10" y1="44" x2="16" y2="44" />
+                <line x1="48" y1="24" x2="54" y2="24" />
+                <line x1="48" y1="34" x2="54" y2="34" />
+                <line x1="48" y1="44" x2="54" y2="44" />
+              </g>
+              <!-- Glowing antenna -->
+              <line x1="32" y1="16" x2="32" y2="8" stroke="#0284c7" stroke-width="3" />
+              <circle cx="32" cy="7" r="4" fill="#facc15" stroke="#0284c7" stroke-width="1.5" />
+              <!-- Board body -->
+              <rect x="16" y="16" width="32" height="36" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="2" />
+              <rect x="21" y="22" width="22" height="16" rx="5" fill="#0f172a" />
+              <!-- Glowing happy eyes -->
+              <circle cx="27" cy="30" r="3" fill="#38bdf8" />
+              <circle cx="37" cy="30" r="3" fill="#38bdf8" />
+              <circle cx="26" cy="29" r="1.1" fill="#fff" />
+              <circle cx="36" cy="29" r="1.1" fill="#fff" />
+              <path d="M27 44 Q32 48 37 44" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
           </div>
-          <h3>AIoT 開發環境建置</h3>
-          <p>安裝 CH340 驅動與 ESP8266 核心、申請 GitHub 與設定 AI 協作工具、燒錄聲光自檢程式並正式封盒。</p>
+          <div class="unit-body">
+            <div class="unit-meta">
+              <span class="u-pill u-pill-pm">單元三 ‧ 下午</span>
+              <span class="u-time">13:00–14:00（1.0 小時）</span>
+            </div>
+            <h3>AIoT 開發環境建置</h3>
+            <p>安裝 CH340 驅動與 ESP8266 核心、申請 GitHub 與設定 AI 協作工具、燒錄聲光自檢程式並正式封盒。</p>
+          </div>
         </div>
 
+        <!-- 單元四：Wi-Fi 彩虹衝浪小精靈 -->
         <div class="unit-card pm">
-          <div class="unit-meta">
-            <span class="u-pill u-pill-pm">單元四 ‧ 下午</span>
-            <span class="u-time">14:00–15:00（1.0 小時）</span>
+          <div class="unit-buddy" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="56" height="56">
+              <!-- Rainbow Wi-Fi waves -->
+              <path d="M12 24 Q32 4 52 24" fill="none" stroke="#ec4899" stroke-width="4" stroke-linecap="round" />
+              <path d="M18 32 Q32 16 46 32" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" />
+              <path d="M24 39 Q32 29 40 39" fill="none" stroke="#06b6d4" stroke-width="4" stroke-linecap="round" />
+              <!-- Cute glowing signal orb buddy -->
+              <circle cx="32" cy="48" r="10" fill="#2563eb" stroke="#fff" stroke-width="2" />
+              <circle cx="28.5" cy="46.5" r="2" fill="#fff" />
+              <circle cx="35.5" cy="46.5" r="2" fill="#fff" />
+              <path d="M29 51 Q32 54 35 51" fill="none" stroke="#fde047" stroke-width="2" stroke-linecap="round" />
+              <!-- Mini lightning bolts -->
+              <polygon points="10,42 15,42 12,48 16,48 9,56 11,49 8,49" fill="#facc15" />
+              <polygon points="52,40 57,40 54,46 58,46 51,54 53,47 50,47" fill="#38bdf8" />
+            </svg>
           </div>
-          <h3>無線傳輸的類型與應用</h3>
-          <p>認識物聯網無線傳輸型態與教學情境，拆解「防彈跳 ➔ SoftAP 離線熱點 ➔ SSE 即時網頁」與單鍵四手勢。</p>
+          <div class="unit-body">
+            <div class="unit-meta">
+              <span class="u-pill u-pill-pm">單元四 ‧ 下午</span>
+              <span class="u-time">14:00–15:00（1.0 小時）</span>
+            </div>
+            <h3>無線傳輸的類型與應用</h3>
+            <p>認識物聯網無線傳輸型態與教學情境，拆解「防彈跳 ➔ SoftAP 離線熱點 ➔ SSE 即時網頁」與單鍵四手勢。</p>
+          </div>
         </div>
 
-        <div class="unit-card pm full">
-          <div class="unit-meta">
-            <span class="u-pill u-pill-pm">單元五 ‧ 下午</span>
-            <span class="u-time">15:00–16:00（1.0 小時）</span>
+        <!-- 單元五：戴魔法帽的 AI 貓咪魔法師 -->
+        <div class="unit-card magic full">
+          <div class="unit-buddy" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="58" height="58">
+              <!-- Wizard Hat -->
+              <polygon points="32,4 16,24 48,24" fill="#7c3aed" stroke="#4c1d95" stroke-width="2" stroke-linejoin="round" />
+              <ellipse cx="32" cy="24" rx="20" ry="4.5" fill="#8b5cf6" stroke="#4c1d95" stroke-width="2" />
+              <path d="M31 11 L33 15 L37 16 L33.5 18 L34 22 L31 19.5 L28 22 L28.5 18 L25 16 L29 15 Z" fill="#fde047" />
+              <!-- Cute AI Cat Face -->
+              <circle cx="32" cy="40" r="15" fill="#fff" stroke="#db2777" stroke-width="2.5" />
+              <circle cx="26" cy="39" r="2.7" fill="#0f172a" />
+              <circle cx="38" cy="39" r="2.7" fill="#0f172a" />
+              <circle cx="25" cy="38" r="1" fill="#fff" />
+              <circle cx="37" cy="38" r="1" fill="#fff" />
+              <ellipse cx="21" cy="43" rx="3" ry="1.8" fill="#fbcfe8" />
+              <ellipse cx="43" cy="43" rx="3" ry="1.8" fill="#fbcfe8" />
+              <path d="M28 45 Q30 48 32 45 Q34 48 36 45" fill="none" stroke="#db2777" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Magic wand sparkle -->
+              <path d="M51 30 L53 35 L58 36 L53.5 38 L54.5 43 L51 39.5 L47.5 43 L48.5 38 L44 36 L49 35 Z" fill="#facc15" />
+              <circle cx="11" cy="36" r="3" fill="#38bdf8" />
+            </svg>
           </div>
-          <h3>Vibe Coding 無限創意</h3>
-          <p>透過「硬體鎖定＋遊戲開放」AI 萬用底座與四段式提示詞心法，創作專屬跨科單鍵互動遊戲並實機體驗與分享。</p>
+          <div class="unit-body">
+            <div class="unit-meta">
+              <span class="u-pill u-pill-magic">單元五 ‧ 下午重頭戲 ✨</span>
+              <span class="u-time">15:00–16:00（1.0 小時）</span>
+            </div>
+            <h3>Vibe Coding 無限創意</h3>
+            <p>透過「硬體鎖定＋遊戲開放」AI 萬用底座與四段式提示詞心法，指揮 AI 變出專屬跨科單鍵遊戲（小恐龍、疊疊樂、學科是非戰、抽籤大轉盤），現場實機互拍 PK 與分享！</p>
+          </div>
         </div>
       </div>
     </section>
@@ -644,47 +1092,122 @@
     <section class="section">
       <div class="pin-card">
         <div class="section-head" style="margin-bottom: 4px;">
-          <h2>🔌 硬體統一接線速查（Wemos D1 mini 右側五腳集中接法）</h2>
+          <h2>🔌 硬體統一接線速查（Wemos D1 mini 右側五腳特攻隊）</h2>
           <span>免麵包板 ‧ 軟體虛擬接地</span>
         </div>
         <div class="pin-grid">
           <div class="pin-box warn">
+            <div class="pin-face">⚡</div>
             <span class="pin-code">D3</span>
             <span class="pin-gpio">GPIO0</span>
             <div class="pin-role">微動開關訊號<br />(INPUT_PULLUP)</div>
           </div>
           <div class="pin-box">
+            <div class="pin-face">🧲</div>
             <span class="pin-code">D4</span>
             <span class="pin-gpio">GPIO2</span>
             <div class="pin-role">按鈕 ＆ LED<br />共負極虛擬接地</div>
           </div>
           <div class="pin-box">
+            <div class="pin-face">💡</div>
             <span class="pin-code">D5</span>
             <span class="pin-gpio">GPIO14</span>
             <div class="pin-role">街機按鈕 LED<br />正極 (＋)</div>
           </div>
           <div class="pin-box">
+            <div class="pin-face">🎵</div>
             <span class="pin-code">D6</span>
             <span class="pin-gpio">GPIO12</span>
             <div class="pin-role">無源蜂鳴器<br />正極 (＋)</div>
           </div>
           <div class="pin-box">
+            <div class="pin-face">🤫</div>
             <span class="pin-code">D7</span>
             <span class="pin-gpio">GPIO13</span>
             <div class="pin-role">無源蜂鳴器<br />負極虛擬接地</div>
           </div>
         </div>
         <div class="pin-note">
-          ⚠️ <strong>安全提醒：</strong><code>D3 (GPIO0)</code> 為 ESP8266 硬體燒錄啟動腳位，插電開機時請勿按住按鈕；編譯開發板一律使用標準預設 <code>LOLIN(WEMOS) D1 R2 &amp; mini</code>（不可修改 MMU 設定）。
+          <svg viewBox="0 0 40 40" width="34" height="34" style="flex-shrink:0;">
+            <circle cx="20" cy="20" r="18" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5" />
+            <circle cx="14" cy="17" r="2.5" fill="#92400e" />
+            <circle cx="26" cy="17" r="2.5" fill="#92400e" />
+            <ellipse cx="20" cy="26" rx="4" ry="5" fill="#ef4444" />
+          </svg>
+          <div>
+            <strong>GPIO0 小怪獸提醒：</strong><code>D3 (GPIO0)</code> 是 ESP8266 開機燒錄腳位，<strong>插電瞬間千萬不要按住我喔！</strong>另外編譯開發板一律維持預設 <code>LOLIN(WEMOS) D1 R2 &amp; mini</code>（不可修改 MMU 設定）。
+          </div>
         </div>
       </div>
     </section>
 
     <footer>
-      AI 創意程式設計：按鈕無限城 ‧ GitHub Pages 課程入口網站 ‧
-      <a href="https://github.com/eric-aicode/ai-button" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700;">eric-aicode/ai-button</a>
+      <div class="footer-doodles" aria-hidden="true">
+        <span>🦖</span><span>⚡</span><span>🎮</span><span>🤖</span><span>✨</span>
+      </div>
+      <div>
+        AI 創意程式設計：按鈕無限城 ‧ GitHub Pages 課程入口網站 ‧
+        <a href="https://github.com/eric-aicode/ai-button" target="_blank" rel="noopener" style="color: var(--primary); font-weight: 700;">eric-aicode/ai-button</a>
+      </div>
     </footer>
   </main>
 
+  <script>
+    let taps = 0;
+    const lines = [
+      "⚡ 0ms 瞬發響應！",
+      "🔥 電烙鐵 350°C 小心燙手！",
+      "📡 SoftAP 免校網連線成功！",
+      "🦖 按一下跳起來躲仙人掌！",
+      "✨ Vibe Coding 魔法發動！",
+      "🎵 Do-Mi-Sol-Do 開機音效！",
+      "🚨 插電時別壓住 GPIO0 喔！",
+      "🏆 老師你的手速也太狂了吧！",
+      "🤖 AI 工程師隨時待命改遊戲！"
+    ];
+    const emojis = ["✨", "⚡", "⭐", "💥", "💖", "🎵", "🦖", "🚀"];
+
+    function smashButton() {
+      taps++;
+      const btn = document.getElementById("mascotBtn");
+      const bubble = document.getElementById("bubble");
+      const counter = document.getElementById("tapCounter");
+      const hero = document.getElementById("heroBox");
+
+      btn.classList.add("smashed");
+      setTimeout(function () {
+        btn.classList.remove("smashed");
+      }, 110);
+
+      if (taps === 10) {
+        hero.classList.add("fever");
+        bubble.textContent = "🌈 彩虹狂熱模式啟動！太狂啦！！";
+      } else if (taps > 10) {
+        bubble.textContent = "🎉 無限城超載中！" + lines[taps % lines.length];
+      } else {
+        bubble.textContent = lines[(taps - 1) % lines.length];
+      }
+
+      counter.textContent = taps >= 10
+        ? "🌈 FEVER 狂拍次數：" + taps + "（已解鎖彩虹彩蛋！）"
+        : "⚡ 拍擊次數：" + taps + "（再拍 " + (10 - taps) + " 下解鎖彩蛋！）";
+
+      // Spawn crazy cute sparkle particles
+      for (let i = 0; i < 6; i++) {
+        const sp = document.createElement("span");
+        sp.className = "spark";
+        sp.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.6;
+        const dist = 55 + Math.random() * 45;
+        sp.style.setProperty("--tx", Math.round(Math.cos(angle) * dist) + "px");
+        sp.style.setProperty("--ty", Math.round(Math.sin(angle) * dist) + "px");
+        sp.style.setProperty("--rot", Math.round((Math.random() - 0.5) * 90) + "deg");
+        btn.appendChild(sp);
+        setTimeout(function () {
+          sp.remove();
+        }, 680);
+      }
+    }
+  </script>
 </body>
 </html>
