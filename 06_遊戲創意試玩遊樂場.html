@@ -501,6 +501,161 @@
       color: var(--accent);
     }
 
+    /* Simulated Wi-Fi / External Network Settings Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px dashed var(--line);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+
+    .net-status-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .net-tile {
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+    }
+
+    .net-tile small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .net-tile strong {
+      font-size: 0.9rem;
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .wifi-scan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 8px 0 12px;
+    }
+
+    .wifi-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .wifi-row:hover { border-color: var(--accent); }
+
+    .modal-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .modal-input:focus { border-color: var(--accent); }
+
+    .modal-form-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+
+    .wifi-save-btn {
+      width: 100%;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 900;
+      background: var(--accent);
+      color: #0f172a;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    body.theme-classroom .wifi-save-btn,
+    body.theme-candy .wifi-save-btn { color: #ffffff; }
+
+    .eeprom-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .eeprom-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .eeprom-chip:hover { border-color: var(--accent); }
+
     @media (max-width: 920px) {
       .arcade-layout { grid-template-columns: 1fr; }
       .game-list {
@@ -524,6 +679,7 @@
         <a class="nav-btn" href="./index.html">🏠 首頁</a>
         <a class="nav-btn" href="./04_無線傳輸的類型與應用.html">📡 單元四無線</a>
         <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 回單元五煉金爐</a>
+        <button id="wifiNetBtn" class="nav-btn" type="button" onclick="openWifiModal()" style="border-color:var(--accent);">⚙️ 外網 Wi-Fi 設定</button>
         <button id="muteBtn" class="nav-btn" type="button" onclick="toggleMute()">🔊 音效：開</button>
       </div>
     </div>
@@ -554,7 +710,10 @@
       <section class="console-panel">
         <div class="console-head">
           <h1 id="gameTitle">⏱️ 十秒盲測停秒王</h1>
-          <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 去單元五生成同款 ESP8266 咒語 ➔</a>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span id="netHeaderPill" class="sub-pill" style="cursor:pointer;" onclick="openWifiModal()">📡 SoftAP: 192.168.4.1 ‧ 🔋 86%</span>
+            <a class="nav-btn" href="./05_VibeCoding無限創意.html">🪄 生成 ESP8266 咒語 ➔</a>
+          </div>
         </div>
 
         <div class="rule-bar">
@@ -593,6 +752,64 @@
       </section>
     </div>
   </main>
+
+  <!-- Simulated External Wi-Fi (AP+STA / EEPROM / mDNS / OTA) Demo Modal -->
+  <div id="wifiModal" class="modal-backdrop" onclick="if(event.target===this) closeWifiModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="模擬 ESP8266 外網 Wi-Fi 與系統設定">
+      <div class="modal-head">
+        <h2>⚙️ ESP8266 雙模 Wi-Fi 外網設定（教學模擬示範）</h2>
+        <button class="nav-btn" type="button" onclick="closeWifiModal()">✖ 關閉</button>
+      </div>
+
+      <div class="net-status-grid">
+        <div class="net-tile">
+          <small>📡 保底離線熱點 (SoftAP)</small>
+          <strong>ButtonCity_a0c8 (192.168.4.1)</strong>
+        </div>
+        <div class="net-tile">
+          <small>🌐 外部 Wi-Fi 狀態 (STA)</small>
+          <strong id="simStaStatus">尚未連線（僅 SoftAP）</strong>
+        </div>
+        <div class="net-tile">
+          <small>🔗 4 碼 mDNS 短網址</small>
+          <strong id="simMdns">連外網後啟用 http://a0c8.local/</strong>
+        </div>
+        <div class="net-tile">
+          <small>🔋 A0 100kΩ 模擬電池電量</small>
+          <strong>4.07 V（約 86%）</strong>
+        </div>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px;">
+        <span style="font-size:0.84rem; font-weight:900;">📶 掃描教室周邊 Wi-Fi 熱點</span>
+        <button class="nav-btn" type="button" onclick="simScanWifi()">🔍 重新掃描</button>
+      </div>
+      <div id="wifiScanList" class="wifi-scan-list"></div>
+
+      <div style="font-size:0.84rem; font-weight:900; margin-bottom:6px;">🔑 輸入外部 Wi-Fi 名稱與密碼（存入 EEPROM 永久記憶）</div>
+      <div class="modal-form-row">
+        <input id="simSsid" class="modal-input" type="text" placeholder="輸入教室 Wi-Fi 名稱 (SSID)" />
+      </div>
+      <div class="modal-form-row">
+        <input id="simPass" class="modal-input" type="password" placeholder="輸入 Wi-Fi 密碼（無密碼可留空）" />
+        <button id="togglePassBtn" class="nav-btn" type="button" onclick="toggleSimPass()" style="white-space:nowrap;">👁️ 顯示</button>
+      </div>
+      <button class="wifi-save-btn" type="button" onclick="simConnectWifi()">💾 寫入 EEPROM 並連線外部 Wi-Fi</button>
+
+      <div style="background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:0.8rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>🧠 EEPROM 已記憶的 Wi-Fi（最多 3 組，重燒也不遺失）</strong>
+          <button class="nav-btn" type="button" onclick="clearSimEeprom()" style="font-size:0.74rem; padding:3px 8px;">🗑️ 清除</button>
+        </div>
+        <div id="eepromSlots" class="eeprom-list"></div>
+      </div>
+
+      <div style="margin-top:10px; font-size:0.79rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+        <span>📡 本機無線更新：<code>/update</code> (Web OTA)</span>
+        <span>☁️ 雲端更新：長按實體按鈕 8 秒下載 GitHub <code>.bin</code></span>
+      </div>
+    </div>
+  </div>
 
   <script>
     // ==================== 1. Web Audio Retro Buzzer Synth ====================
@@ -1596,7 +1813,113 @@
       requestAnimationFrame(loop);
     }
 
-    // ==================== 9. Build Left Menu & Start ====================
+    // ==================== 9. Simulated Dual-Mode Wi-Fi (AP+STA / EEPROM / mDNS) Modal ====================
+    const SIM_WIFI_KEY = "ai_button_sim_eeprom_wifi_v1";
+    let simSavedWifis = [];
+    let simConnectedSsid = "";
+
+    try {
+      simSavedWifis = JSON.parse(localStorage.getItem(SIM_WIFI_KEY) || "[]");
+    } catch (e) { simSavedWifis = []; }
+
+    const MOCK_APS = [
+      { ssid: "School_Classroom_WiFi", rssi: -48, lock: true },
+      { ssid: "MakerLab_2.4G", rssi: -55, lock: true },
+      { ssid: "Teacher_Hotspot", rssi: -63, lock: true },
+      { ssid: "Workshop_Open", rssi: -71, lock: false }
+    ];
+
+    function openWifiModal() {
+      document.getElementById("wifiModal").classList.add("open");
+      simScanWifi();
+      renderSimWifiState();
+    }
+
+    function closeWifiModal() {
+      document.getElementById("wifiModal").classList.remove("open");
+    }
+
+    function simScanWifi() {
+      const list = document.getElementById("wifiScanList");
+      list.innerHTML = '<div style="font-size:0.82rem;color:var(--muted);padding:6px;">📡 正在掃描 2.4GHz Wi-Fi...</div>';
+      beep(820, 45, "triangle", 0.05);
+      setTimeout(function () {
+        list.innerHTML = "";
+        MOCK_APS.forEach(function (ap) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "wifi-row";
+          btn.innerHTML = '<span>📶 ' + ap.ssid + '</span><span style="font-size:0.78rem;opacity:0.85;">' + (ap.lock ? "🔒 " : "🔓 ") + ap.rssi + ' dBm</span>';
+          btn.onclick = function () {
+            document.getElementById("simSsid").value = ap.ssid;
+            document.getElementById("simPass").focus();
+            beep(660, 45, "triangle", 0.05);
+          };
+          list.appendChild(btn);
+        });
+      }, 360);
+    }
+
+    function toggleSimPass() {
+      const inp = document.getElementById("simPass");
+      const btn = document.getElementById("togglePassBtn");
+      if (inp.type === "password") { inp.type = "text"; btn.textContent = "🙈 隱藏"; }
+      else { inp.type = "password"; btn.textContent = "👁️ 顯示"; }
+    }
+
+    function simConnectWifi() {
+      const ssid = document.getElementById("simSsid").value.trim();
+      if (!ssid) { beep(240, 120, "sawtooth", 0.08); return; }
+      simConnectedSsid = ssid;
+      simSavedWifis = [ssid].concat(simSavedWifis.filter(function (s) { return s !== ssid; })).slice(0, 3);
+      try { localStorage.setItem(SIM_WIFI_KEY, JSON.stringify(simSavedWifis)); } catch (e) {}
+      playVictory();
+      renderSimWifiState();
+    }
+
+    function clearSimEeprom() {
+      simSavedWifis = [];
+      simConnectedSsid = "";
+      try { localStorage.removeItem(SIM_WIFI_KEY); } catch (e) {}
+      beep(380, 70);
+      renderSimWifiState();
+    }
+
+    function renderSimWifiState() {
+      const staEl = document.getElementById("simStaStatus");
+      const mdnsEl = document.getElementById("simMdns");
+      const pill = document.getElementById("netHeaderPill");
+      const slots = document.getElementById("eepromSlots");
+
+      if (simConnectedSsid) {
+        staEl.textContent = "✅ 已連上 " + simConnectedSsid + " (192.168.1.108)";
+        mdnsEl.textContent = "🌐 http://a0c8.local/（已廣播）";
+        pill.textContent = "🌐 雙模: a0c8.local ‧ 🔋 86%";
+      } else {
+        staEl.textContent = "尚未連線（僅 SoftAP 保底）";
+        mdnsEl.textContent = "連外網後啟用 http://a0c8.local/";
+        pill.textContent = "📡 SoftAP: 192.168.4.1 ‧ 🔋 86%";
+      }
+
+      slots.innerHTML = "";
+      if (simSavedWifis.length === 0) {
+        slots.innerHTML = '<span style="color:var(--muted);">（目前無記憶紀錄，上方連線後自動寫入）</span>';
+      } else {
+        simSavedWifis.forEach(function (s, idx) {
+          const c = document.createElement("button");
+          c.type = "button";
+          c.className = "eeprom-chip";
+          c.textContent = "#" + (idx + 1) + " " + s;
+          c.onclick = function () {
+            document.getElementById("simSsid").value = s;
+            simConnectWifi();
+          };
+          slots.appendChild(c);
+        });
+      }
+    }
+
+    // ==================== 10. Build Left Menu & Start ====================
     function buildMenu() {
       const cList = document.getElementById("classicList");
       const zList = document.getElementById("crazyList");
@@ -1613,6 +1936,7 @@
     }
 
     buildMenu();
+    renderSimWifiState();
     initGame("timelord");
     requestAnimationFrame(loop);
   </script>
