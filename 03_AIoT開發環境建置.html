@@ -703,10 +703,16 @@
         <div class="step-body">
           <ol>
             <li>在 Windows 開始搜尋打開 <strong>PowerShell</strong>（藍色終端機視窗）。</li>
-            <li>複製下方<strong>這一段指令</strong>貼上按 Enter（若跳出權限視窗按「是」），就會 <strong>0 Token</strong> 一次自動裝好 <code>arduino-cli</code> 與 ESP8266 開發板核心（首次安裝約 1～3 分鐘）：</li>
+            <li>複製下方<strong>這一段指令</strong>貼上按 Enter（若跳出權限視窗按「是」），就會 <strong>0 Token</strong> 一次裝好三樣必備底層工具（首次安裝約 2～3 分鐘）：
+              <ul>
+                <li><strong>Git</strong>（版本控制，下午直接從電腦推送作品到 GitHub 必備）</li>
+                <li><strong>Arduino CLI</strong>（官方極速編譯與燒錄引擎）</li>
+                <li><strong>ESP8266 開發板核心</strong>（內建 Wi-Fi / WebServer / mDNS / OTA 全套函式庫，無須再裝第三方元件）</li>
+              </ul>
+            </li>
           </ol>
           <div class="code-box">
-            <code>winget install --id ArduinoSA.CLI -e --accept-source-agreements --accept-package-agreements; $cli = @("C:\Program Files\Arduino CLI\arduino-cli.exe", "$env:LOCALAPPDATA\Programs\Arduino CLI\arduino-cli.exe", "arduino-cli") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1; &amp; $cli config init --overwrite; &amp; $cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json; &amp; $cli core update-index; &amp; $cli core install esp8266:esp8266</code>
+            <code>winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements; winget install --id ArduinoSA.CLI -e --accept-source-agreements --accept-package-agreements; $cli = @("C:\Program Files\Arduino CLI\arduino-cli.exe", "$env:LOCALAPPDATA\Programs\Arduino CLI\arduino-cli.exe", "arduino-cli") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1; &amp; $cli config init --overwrite; &amp; $cli config add board_manager.additional_urls https://arduino.esp8266.com/stable/package_esp8266com_index.json; &amp; $cli core update-index; &amp; $cli core install esp8266:esp8266</code>
             <button class="copy-mini" type="button" onclick="copyCode(this)">複製一鍵指令</button>
           </div>
           <div class="callout warn">

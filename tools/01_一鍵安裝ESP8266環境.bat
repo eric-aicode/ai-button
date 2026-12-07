@@ -9,6 +9,21 @@ echo   🛠️ 01 一鍵安裝 ESP8266 編譯環境（完全不消耗 AI Token�
 echo ====================================================================
 echo.
 
+:: 0. 檢查並安裝 Git（若尚未安裝）
+where git >nul 2>&1
+if %errorlevel% neq 0 (
+    echo [步驟 0/3] 未偵測到 Git，嘗試透過 winget 自動安裝...
+    where winget >nul 2>&1
+    if %errorlevel%==0 (
+        winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements
+    ) else (
+        echo ⚠️ 無法自動安裝 Git，稍後可手動安裝。
+    )
+) else (
+    echo ✅ [步驟 0/3] 已偵測到 Git！
+)
+echo.
+
 :: 1. 尋找 arduino-cli
 set "ACLI="
 where arduino-cli >nul 2>&1
