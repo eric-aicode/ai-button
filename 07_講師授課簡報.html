@@ -132,6 +132,55 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    @keyframes mascotBob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    @keyframes mascotPop {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .slide-split {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .slide-hero-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: mascotBob 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.25));
+    }
+
+    .mini-doodle-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .slide-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .corner-mascot {
+      flex-shrink: 0;
+      animation: mascotBob 3s ease-in-out infinite;
+    }
+
+    @media (max-width: 900px) {
+      .slide-split { grid-template-columns: 1fr; }
+      .slide-hero-art svg { max-width: 140px; height: auto; }
+    }
+
     .eyebrow {
       display: inline-block;
       align-self: flex-start;
@@ -404,11 +453,43 @@
   <main class="deck">
     <!-- Slide 1: Cover -->
     <section class="slide active">
-      <span class="eyebrow">跨領域教師增能工作坊 ‧ 全日 6 小時實作課程</span>
-      <h1>AI 創意程式設計：按鈕無限城</h1>
-      <p class="lead">
-        上午親手焊接組裝一顆發光街機大按鈕（ESP8266），下午建置 AIoT 開發環境、解鎖無線即時互動黑科技，最後用 <strong>Vibe Coding</strong> 把一顆實體按鈕變成無限種跨科課堂神器！
-      </p>
+      <div class="slide-split">
+        <div>
+          <span class="eyebrow">跨領域教師增能工作坊 ‧ 全日 6 小時實作課程</span>
+          <h1>AI 創意程式設計：按鈕無限城</h1>
+          <p class="lead">
+            上午親手焊接組裝一顆發光街機大按鈕（ESP8266），下午建置 AIoT 開發環境、解鎖無線即時互動黑科技，最後用 <strong>Vibe Coding</strong> 把一顆實體按鈕變成無限種跨科課堂神器！
+          </p>
+        </div>
+        <!-- Crazy Cute Cover Mascot: Party Button-Kun + Mini Wizard Hat -->
+        <div class="slide-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 210 190" width="208" height="188">
+            <path d="M22 36 L26 24 L30 36 L42 40 L30 44 L26 56 L22 44 L10 40 Z" fill="#fde047" />
+            <path d="M178 26 L183 14 L187 26 L199 30 L187 34 L183 46 L178 34 L167 30 Z" fill="#f472b6" />
+            <circle cx="182" cy="112" r="7" fill="#38bdf8" />
+            <circle cx="24" cy="120" r="6" fill="#a78bfa" />
+            <!-- Wizard hat on Button-Kun! -->
+            <polygon points="105,6 68,52 142,52" fill="#7c3aed" stroke="#fde047" stroke-width="3" stroke-linejoin="round" />
+            <ellipse cx="105" cy="52" rx="46" ry="10" fill="#8b5cf6" stroke="#fde047" stroke-width="3" />
+            <path d="M103 20 L107 28 L115 30 L108 35 L109 43 L103 38 L97 43 L98 35 L91 30 L99 28 Z" fill="#fde047" />
+            <!-- Arms cheering -->
+            <path d="M40 112 Q16 96 24 76" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round" />
+            <circle cx="24" cy="74" r="7" fill="#fff" />
+            <path d="M170 112 Q194 96 186 76" fill="none" stroke="#fde047" stroke-width="8" stroke-linecap="round" />
+            <circle cx="186" cy="74" r="7" fill="#fff" />
+            <!-- Base & Dome -->
+            <rect x="34" y="114" width="142" height="46" rx="22" fill="#1e293b" stroke="#64748b" stroke-width="3.5" />
+            <rect x="46" y="58" width="118" height="74" rx="37" fill="#f43f5e" stroke="#ffffff" stroke-width="4" />
+            <ellipse cx="82" cy="74" rx="22" ry="7" fill="rgba(255,255,255,0.42)" transform="rotate(-8 82 74)" />
+            <circle cx="82" cy="96" r="8.5" fill="#0f172a" /><circle cx="128" cy="96" r="8.5" fill="#0f172a" />
+            <circle cx="79" cy="93" r="3" fill="#fff" /><circle cx="125" cy="93" r="3" fill="#fff" />
+            <ellipse cx="66" cy="106" rx="8" ry="4.5" fill="#fda4af" /><ellipse cx="144" cy="106" rx="8" ry="4.5" fill="#fda4af" />
+            <path d="M93 104 Q105 120 117 104 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.8" stroke-linejoin="round" />
+            <!-- Little feet -->
+            <path d="M80 160 L74 176 M130 160 L136 176" stroke="#fde047" stroke-width="8" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
       <div class="grid-3">
         <div class="tile hl"><h3>🛠️ 上午造機</h3><p>零焊接經驗也 OK！4 支影音步驟＋實品對色接線圖從容完成。</p></div>
         <div class="tile warn"><h3>💎 0 Token 建置</h3><p>從空白資料夾起步，一鍵安裝 ESP8266，把 AI 額度全留給創意。</p></div>
@@ -422,41 +503,79 @@
 
     <!-- Slide 2: 6-Hour Map -->
     <section class="slide">
-      <span class="eyebrow">全日課程地圖 ‧ 09:00 – 16:00</span>
-      <h2>五大核心單元作戰節奏</h2>
+      <div class="slide-top-row">
+        <div>
+          <span class="eyebrow">全日課程地圖 ‧ 09:00 – 16:00</span>
+          <h2>五大核心單元作戰節奏</h2>
+        </div>
+        <div class="corner-mascot" aria-hidden="true">
+          <svg viewBox="0 0 110 72" width="106" height="68">
+            <!-- Cute Rocket Map Buddy -->
+            <ellipse cx="55" cy="36" rx="34" ry="18" fill="#38bdf8" stroke="#fff" stroke-width="2.5" />
+            <polygon points="88,36 106,36 86,24" fill="#fde047" />
+            <polygon points="24,26 10,16 18,36 10,56 24,46" fill="#f43f5e" />
+            <circle cx="52" cy="34" r="4" fill="#0f172a" /><circle cx="68" cy="34" r="4" fill="#0f172a" />
+            <path d="M56 42 Q60 46 64 42" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M6 36 L0 32 L4 36 L0 40 Z" fill="#facc15" />
+          </svg>
+        </div>
+      </div>
       <div class="sched-grid">
         <div class="sched-card am">
+          <div style="font-size:2rem;line-height:1;">🕶️🔴</div>
           <strong style="color:#fde047;">單元一 ‧ 09:00–09:30</strong>
           <div style="font-size:1.1rem;font-weight:900;">互動體驗與專案說明</div>
           <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">成品破冰 PK、全貌導覽、清點 10 項材料包。</p>
         </div>
         <div class="sched-card am">
+          <div style="font-size:2rem;line-height:1;">🔥🛠️</div>
           <strong style="color:#fde047;">單元二 ‧ 09:30–12:00</strong>
           <div style="font-size:1.1rem;font-weight:900;">物聯網基礎硬體製作與組裝</div>
           <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">電池／開關／蜂鳴器／6cm 按鈕焊接與組裝（2.5 hr 充裕時間）。</p>
         </div>
         <div class="sched-card pm">
+          <div style="font-size:2rem;line-height:1;">🤖🐙</div>
           <strong style="color:#7dd3fc;">單元三 ‧ 13:00–14:00</strong>
           <div style="font-size:1.1rem;font-weight:900;">AIoT 開發環境建置</div>
           <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">CH340 ➔ 自建 GitHub ➔ 0 Token 裝環境 ➔ 從零首燒封盒。</p>
         </div>
         <div class="sched-card pm">
+          <div style="font-size:2rem;line-height:1;">🏄📡</div>
           <strong style="color:#7dd3fc;">單元四 ‧ 14:00–15:00</strong>
           <div style="font-size:1.1rem;font-weight:900;">無線傳輸的類型與應用</div>
           <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">無線四大怪獸、HTTP vs SSE 實測、單鍵四手勢、手速王。</p>
         </div>
         <div class="sched-card magic">
+          <div style="font-size:2rem;line-height:1;">🧙‍♂️🎰</div>
           <strong style="color:#f9a8d4;">單元五 ‧ 15:00–16:00</strong>
           <div style="font-size:1.1rem;font-weight:900;">Vibe Coding 無限創意</div>
-          <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">咒語煉金爐、靈感老虎機、Web OTA 無線更新與博覽會 PK！</p>
+          <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">咒語煉金爐、靈感老虎機、8 秒雲端 OTA 與博覽會 PK！</p>
         </div>
       </div>
     </section>
 
     <!-- Slide 3: Unit 1 -->
     <section class="slide">
-      <span class="eyebrow">☀️ 上午場 ‧ 單元一（09:00–09:30）</span>
-      <h2>按鈕無限城互動體驗 ＆ 材料包清點</h2>
+      <div class="slide-top-row">
+        <div>
+          <span class="eyebrow">☀️ 上午場 ‧ 單元一（09:00–09:30）</span>
+          <h2>按鈕無限城互動體驗 ＆ 材料包清點</h2>
+        </div>
+        <!-- Cute Popping Box Mascot -->
+        <div class="corner-mascot" aria-hidden="true">
+          <svg viewBox="0 0 110 96" width="104" height="90">
+            <polygon points="18,44 55,28 92,44 55,60" fill="#fef08a" stroke="#fff" stroke-width="2.2" />
+            <polygon points="18,44 55,60 55,88 18,72" fill="#f59e0b" stroke="#fff" stroke-width="2.2" />
+            <polygon points="92,44 55,60 55,88 92,72" fill="#d97706" stroke="#fff" stroke-width="2.2" />
+            <rect x="35" y="14" width="40" height="28" rx="14" fill="#fb7185" stroke="#fff" stroke-width="2.8" />
+            <rect x="40" y="21" width="12" height="7" rx="2.5" fill="#0f172a" />
+            <rect x="58" y="21" width="12" height="7" rx="2.5" fill="#0f172a" />
+            <line x1="52" y1="24" x2="58" y2="24" stroke="#0f172a" stroke-width="2.5" />
+            <path d="M49 33 Q55 38 61 33" fill="none" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M90 12 L93 18 L99 19 L94 23 L95 29 L90 25 L85 29 L86 23 L81 19 L87 18 Z" fill="#fde047" />
+          </svg>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="tile hl">
           <h3>🎮 破冰思考：一顆按鈕能玩什麼？</h3>
@@ -485,8 +604,27 @@
 
     <!-- Slide 4: Unit 2 Videos & Safety -->
     <section class="slide">
-      <span class="eyebrow">☀️ 上午場 ‧ 單元二（09:30–12:00，2.5 小時）</span>
-      <h2>物聯網基礎硬體製作與組裝（4 支實作影音）</h2>
+      <div class="slide-top-row">
+        <div>
+          <span class="eyebrow">☀️ 上午場 ‧ 單元二（09:30–12:00，2.5 小時）</span>
+          <h2>物聯網基礎硬體製作與組裝（4 支實作影音）</h2>
+        </div>
+        <!-- Cute Soldering Iron Hero -->
+        <div class="corner-mascot" aria-hidden="true">
+          <svg viewBox="0 0 116 92" width="110" height="86">
+            <g transform="rotate(-26 56 50)">
+              <rect x="12" y="34" width="46" height="26" rx="13" fill="#facc15" stroke="#fff" stroke-width="2.5" />
+              <rect x="58" y="39" width="20" height="16" rx="3" fill="#cbd5e1" />
+              <polygon points="78,40 98,47 78,54" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" />
+              <circle cx="30" cy="45" r="3.4" fill="#0f172a" /><circle cx="44" cy="45" r="3.4" fill="#0f172a" />
+              <path d="M34 52 Q37 56 40 52" fill="none" stroke="#b45309" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            <path d="M84 18 C84 12 91 12 91 18 C91 12 98 12 98 18 C98 23 91 28 91 28 C91 28 84 23 84 18 Z" fill="#fb7185" />
+            <circle cx="104" cy="34" r="4" fill="#fde047" />
+            <circle cx="72" cy="12" r="3.5" fill="#38bdf8" />
+          </svg>
+        </div>
+      </div>
       <div class="grid-4">
         <div class="tile hl"><h3>STEP 01</h3><p><strong>🔋 電池模組</strong><br/>14500 電池座 ＋ TP4056 充電版（B+/B- 與 OUT+/OUT-）</p></div>
         <div class="tile hl"><h3>STEP 02</h3><p><strong>🔌 開關模組</strong><br/>12mm 金屬自鎖開關焊接 ＋ 熱縮套管絕緣！</p></div>
@@ -531,8 +669,30 @@
 
     <!-- Slide 6: Unit 3 From Scratch -->
     <section class="slide">
-      <span class="eyebrow">🚀 下午場 ‧ 單元三（13:00–14:00）</span>
-      <h2>AIoT 開發環境建置：從無到有 ＋ 0 Token</h2>
+      <div class="slide-top-row">
+        <div>
+          <span class="eyebrow">🚀 下午場 ‧ 單元三（13:00–14:00）</span>
+          <h2>AIoT 開發環境建置：從無到有 ＋ 0 Token</h2>
+        </div>
+        <!-- Cute Chip Robot holding 0-Token Diamond -->
+        <div class="corner-mascot" aria-hidden="true">
+          <svg viewBox="0 0 112 94" width="104" height="88">
+            <g stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round">
+              <line x1="12" y1="36" x2="22" y2="36" /><line x1="12" y1="50" x2="22" y2="50" /><line x1="12" y1="64" x2="22" y2="64" />
+              <line x1="68" y1="36" x2="78" y2="36" /><line x1="68" y1="50" x2="78" y2="50" /><line x1="68" y1="64" x2="78" y2="64" />
+            </g>
+            <line x1="45" y1="24" x2="45" y2="12" stroke="#fde047" stroke-width="3.5" />
+            <circle cx="45" cy="10" r="5" fill="#fde047" />
+            <rect x="22" y="24" width="46" height="52" rx="12" fill="#0ea5e9" stroke="#fff" stroke-width="2.5" />
+            <rect x="29" y="32" width="32" height="22" rx="6" fill="#0f172a" />
+            <circle cx="38" cy="43" r="3.6" fill="#38bdf8" /><circle cx="52" cy="43" r="3.6" fill="#38bdf8" />
+            <path d="M38 64 Q45 70 52 64" fill="none" stroke="#fef08a" stroke-width="2.8" stroke-linecap="round" />
+            <!-- 0-Token Diamond Badge -->
+            <polygon points="92,16 106,30 92,48 78,30" fill="#38bdf8" stroke="#fff" stroke-width="2" />
+            <text x="92" y="35" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">0$</text>
+          </svg>
+        </div>
+      </div>
       <div class="grid-3">
         <div class="tile hl"><h3>1️⃣ 驅動 ＋ 0 Token 環境</h3><p>Type-C 資料線確認 CH340 COM 埠 ➔ PowerShell 貼上「一段指令」0 Token 一次裝好 <strong>Git ＋ Arduino CLI ＋ ESP8266 核心</strong>！</p></div>
         <div class="tile magic"><h3>2️⃣ 先 GitHub 後 Antigravity</h3><p>不複製現成專案包！老師親手開自己的 GitHub 倉庫與本機空白資料夾 ➔ Antigravity 從零生出第一支 <code>ButtonCheck.ino</code>！</p></div>
@@ -547,8 +707,25 @@
 
     <!-- Slide 7: Unit 4 Wireless & SSE -->
     <section class="slide">
-      <span class="eyebrow">🚀 下午場 ‧ 單元四（14:00–15:00）</span>
-      <h2>無線傳輸的類型與應用：SoftAP ＋ SSE 黑科技</h2>
+      <div class="slide-top-row">
+        <div>
+          <span class="eyebrow">🚀 下午場 ‧ 單元四（14:00–15:00）</span>
+          <h2>無線傳輸的類型與應用：SoftAP ＋ SSE 黑科技</h2>
+        </div>
+        <!-- Rainbow Wi-Fi Surfer Buddy -->
+        <div class="corner-mascot" aria-hidden="true">
+          <svg viewBox="0 0 120 98" width="112" height="90">
+            <path d="M12 76 Q60 48 108 76" fill="none" stroke="#ec4899" stroke-width="5" stroke-linecap="round" />
+            <path d="M22 86 Q60 64 98 86" fill="none" stroke="#facc15" stroke-width="5" stroke-linecap="round" />
+            <ellipse cx="60" cy="64" rx="32" ry="8" fill="#fde047" stroke="#0f172a" stroke-width="2" transform="rotate(-8 60 64)" />
+            <circle cx="60" cy="38" r="19" fill="#38bdf8" stroke="#fff" stroke-width="2.6" />
+            <rect x="46" y="32" width="12" height="7" rx="3" fill="#0f172a" />
+            <rect x="62" y="32" width="12" height="7" rx="3" fill="#0f172a" />
+            <path d="M53 45 Q60 52 67 45 Z" fill="#fef08a" stroke="#0f172a" stroke-width="1.8" />
+            <polygon points="58,4 65,4 61,11 66,11 56,20 59,13 54,13" fill="#fde047" />
+          </svg>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="tile hl">
           <h3>🐾 教室無線四大怪獸怎麼選？</h3>
@@ -579,20 +756,63 @@
       <span class="eyebrow">🚀 下午場 ‧ 單元四（單鍵設計心法）</span>
       <h2>一顆按鈕怎麼玩出無限城？四大必殺手勢！</h2>
       <div class="grid-4">
-        <div class="tile hl"><h3>👆 短按 PRESS</h3><p>按下瞬間 0ms 觸發！<br/>手速狂拍王、摩天疊疊樂、搶答器。</p></div>
-        <div class="tile hl"><h3>🎈 放開 RELEASE</h3><p>看按住多久才放開！<br/>小恐龍短按小跳、長按大跳、吹氣球！</p></div>
-        <div class="tile magic"><h3>⚡ 雙擊 DOUBLE</h3><p>400ms 內拍兩下！<br/>單鍵變二選一：拍 1 下＝對✅、連拍 2 下＝錯❌！</p></div>
-        <div class="tile warn"><h3>🔥 長按 HOLD</h3><p>按住 1.8 秒換模式、長按 8 秒啟動雲端 OTA 升級！</p></div>
+        <div class="tile hl">
+          <div style="font-size:2.4rem;margin-bottom:6px;">👆💥</div>
+          <h3>短按 PRESS</h3>
+          <p>按下瞬間 0ms 觸發！<br/>手速狂拍王、摩天疊疊樂、搶答器。</p>
+        </div>
+        <div class="tile hl">
+          <div style="font-size:2.4rem;margin-bottom:6px;">🎈🦖</div>
+          <h3>放開 RELEASE</h3>
+          <p>看按住多久才放開！<br/>小恐龍短按小跳、長按大跳、吹氣球！</p>
+        </div>
+        <div class="tile magic">
+          <div style="font-size:2.4rem;margin-bottom:6px;">⚡✅❌</div>
+          <h3>雙擊 DOUBLE</h3>
+          <p>400ms 內拍兩下！<br/>單鍵變二選一：拍 1 下＝對✅、連拍 2 下＝錯❌！</p>
+        </div>
+        <div class="tile warn">
+          <div style="font-size:2.4rem;margin-bottom:6px;">🔥☁️</div>
+          <h3>長按 HOLD</h3>
+          <p>按住 1.8 秒換模式、長按 8 秒啟動雲端 OTA 升級！</p>
+        </div>
       </div>
       <div class="cta-row">
         <a class="launch-btn" href="./06_遊戲創意試玩遊樂場.html" target="_blank">🔌 接上實體按鈕，現場大螢幕實玩 12 款 Demo！</a>
       </div>
     </section>
 
-    <!-- Slide 9: Unit 5 Vibe Coding -->
+    <!-- Slide 9: Unit 5 Vibe Coding + 8s Fleet Cloud OTA Art -->
     <section class="slide">
-      <span class="eyebrow">✨ 下午場壓軸 ‧ 單元五（15:00–16:00）</span>
-      <h2>Vibe Coding 無限創意：老師當導演，AI 當工程師！</h2>
+      <div class="slide-top-row">
+        <div>
+          <span class="eyebrow">✨ 下午場壓軸 ‧ 單元五（15:00–16:00）</span>
+          <h2>Vibe Coding 無限創意：老師當導演，AI 當工程師！</h2>
+        </div>
+        <!-- Crazy Cute Parachute .bin Cloud OTA Drop Illustration! -->
+        <div class="corner-mascot" aria-hidden="true">
+          <svg viewBox="0 0 156 106" width="148" height="100">
+            <!-- GitHub Cloud -->
+            <path d="M40 34 H114 A14 14 0 0 0 114 8 A18 18 0 0 0 60 6 A13 13 0 0 0 40 34 Z" fill="#38bdf8" stroke="#fff" stroke-width="2.2" />
+            <text x="77" y="25" text-anchor="middle" font-size="10.5" font-weight="900" fill="#0f172a">firmware_latest.bin</text>
+            <!-- Parachute arrows dropping to 3 cute cheering buttons! -->
+            <path d="M56 36 L34 62 M77 36 L77 62 M98 36 L120 62" stroke="#fde047" stroke-width="2.8" stroke-dasharray="4 3" />
+            <g>
+              <rect x="16" y="68" width="34" height="22" rx="11" fill="#f43f5e" stroke="#fff" stroke-width="2" />
+              <circle cx="28" cy="78" r="2.2" fill="#0f172a" /><circle cx="38" cy="78" r="2.2" fill="#0f172a" />
+            </g>
+            <g>
+              <rect x="60" y="68" width="34" height="22" rx="11" fill="#ec4899" stroke="#fff" stroke-width="2" />
+              <circle cx="72" cy="78" r="2.2" fill="#0f172a" /><circle cx="82" cy="78" r="2.2" fill="#0f172a" />
+            </g>
+            <g>
+              <rect x="104" y="68" width="34" height="22" rx="11" fill="#8b5cf6" stroke="#fff" stroke-width="2" />
+              <circle cx="116" cy="78" r="2.2" fill="#0f172a" /><circle cx="126" cy="78" r="2.2" fill="#0f172a" />
+            </g>
+            <text x="77" y="103" text-anchor="middle" font-size="10" font-weight="900" fill="#fde047">全班長按 8 秒同步升級！</text>
+          </svg>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="tile magic">
           <h3>🪄 魔法咒語煉金爐 ＋ ☁️ 8 秒雲端全班升級神技</h3>
@@ -619,13 +839,38 @@
 
     <!-- Slide 10: Expo & Finale -->
     <section class="slide">
-      <span class="eyebrow">🏆 結業壓軸 ‧ 按鈕無限城博覽會</span>
-      <h1>拍出你的跨科無限創意！</h1>
-      <p class="lead">
-        1. 用單元五「關主展牌產生器」把作品名稱與玩法秀在筆電螢幕旁！<br/>
-        2. 分組輪流走動，去拍拍別的老師親手焊出來的瘋狂按鈕！<br/>
-        3. 記得把今天從無到有的專案 <code>git push</code> 存回自己的 GitHub 帶回學校發光發熱！
-      </p>
+      <div class="slide-split">
+        <div>
+          <span class="eyebrow">🏆 結業壓軸 ‧ 按鈕無限城博覽會</span>
+          <h1>拍出你的跨科無限創意！</h1>
+          <p class="lead">
+            1. 用單元五「關主展牌產生器」把作品名稱與玩法秀在筆電螢幕旁！<br/>
+            2. 分組輪流走動，去拍拍別的老師親手焊出來的瘋狂按鈕！<br/>
+            3. 記得把今天從無到有的專案 <code>git push</code> 存回自己的 GitHub 帶回學校發光發熱！
+          </p>
+        </div>
+        <!-- Finale All-Star Trophy Party SVG -->
+        <div class="slide-hero-art" aria-hidden="true">
+          <svg viewBox="0 0 190 175" width="186" height="170">
+            <path d="M22 24 L26 14 L30 24 L40 28 L30 32 L26 42 L22 32 L12 28 Z" fill="#fde047" />
+            <path d="M162 20 L166 10 L170 20 L180 24 L170 28 L166 38 L162 28 L152 24 Z" fill="#f472b6" />
+            <!-- Golden Crown -->
+            <polygon points="62,48 72,18 95,38 118,18 128,48" fill="#facc15" stroke="#fff" stroke-width="3" stroke-linejoin="round" />
+            <!-- Cheering Giant Button Champion -->
+            <rect x="38" y="98" width="114" height="40" rx="18" fill="#1e293b" stroke="#fde047" stroke-width="3" />
+            <rect x="48" y="50" width="94" height="62" rx="31" fill="#ec4899" stroke="#fff" stroke-width="3.5" />
+            <circle cx="77" cy="78" r="6.5" fill="#0f172a" /><circle cx="113" cy="78" r="6.5" fill="#0f172a" />
+            <circle cx="75" cy="76" r="2.2" fill="#fff" /><circle cx="111" cy="76" r="2.2" fill="#fff" />
+            <path d="M84 88 Q95 101 106 88 Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.4" />
+            <!-- All-star emojis orbiting -->
+            <text x="16" y="102" font-size="26">🦖</text>
+            <text x="150" y="102" font-size="26">🧋</text>
+            <text x="26" y="160" font-size="24">🪵</text>
+            <text x="82" y="166" font-size="26">🏆</text>
+            <text x="138" y="160" font-size="24">🛸</text>
+          </svg>
+        </div>
+      </div>
       <div class="cta-row">
         <button class="launch-btn gold" type="button" onclick="showPortalQr()">📱 投出全系列教材永久網址 QR Code</button>
         <a class="launch-btn" href="./index.html" target="_blank">🏅 查看我的「冒險護照」總進度 ➔</a>
