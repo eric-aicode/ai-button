@@ -413,6 +413,7 @@
       .grid-2, .grid-3, .grid-4, .sched-grid { grid-template-columns: 1fr; }
     }
   </style>
+  <script src="./assets/board-switcher.js"></script>
 </head>
 <body>
 
@@ -525,7 +526,7 @@
           <div style="font-size:2rem;line-height:1;">🕶️🔴</div>
           <strong style="color:#fde047;">單元一 ‧ 09:00–09:30</strong>
           <div style="font-size:1.1rem;font-weight:900;">互動體驗與專案說明</div>
-          <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">成品破冰 PK、全貌導覽、清點 10 項材料包。</p>
+          <p style="font-size:0.86rem;color:#cbd5e1;margin:0;">成品破冰 PK、全貌導覽、清點 12 項材料包。</p>
         </div>
         <div class="sched-card am">
           <div style="font-size:2rem;line-height:1;">🔥🛠️</div>
@@ -587,12 +588,14 @@
           </ul>
         </div>
         <div class="tile warn">
-          <h3>📦 開工前必做：核對 10 項材料</h3>
+          <h3>📦 開工前必做：核對 12 項材料</h3>
           <ul>
-            <li>ESP8266 D1 MINI (V4 Type-C)、無源蜂鳴器</li>
-            <li>14500 鋰電池與電池座、TP4056 充電版</li>
+            <li data-board-only="d1mini">ESP8266 D1 MINI (V4 Type-C)、無源蜂鳴器</li>
+            <li data-board-only="esp32c3">ESP32-C3 Super Mini (Type-C 免驅動)、無源蜂鳴器</li>
+            <li data-board-only="d1mini">14500 鋰電池與電池座、TP4056 充電版、100kΩ 電阻、濾波電容</li>
+            <li data-board-only="esp32c3">14500 鋰電池與電池座、TP4056 充電版、100kΩ 電阻×2、濾波電容</li>
             <li>6cm 發光按鈕模組、按鈕盒、12mm 自鎖開關</li>
-            <li>5mm LED、杜邦線材、Type-C 傳輸線、快速接線</li>
+            <li>5mm LED、杜邦線材、Type-C 傳輸線、PH2.0 快速接頭（電源快拆）</li>
           </ul>
         </div>
       </div>
@@ -642,11 +645,12 @@
       </div>
     </section>
 
-    <!-- Slide 5: D1 mini V4 Pinout & Virtual GND -->
+    <!-- Slide 5: Dual-Board Pinout & Virtual GND -->
     <section class="slide">
       <span class="eyebrow">☀️ 上午場 ‧ 單元二核心電路</span>
-      <h2>ESP8266 D1 mini V4 對色接線 ＆ 進階強化</h2>
-      <div class="grid-2" style="align-items:center;">
+      <h2 data-board-only="d1mini">ESP8266 D1 mini V4 對色接線 ＆ 標配強化</h2>
+      <h2 data-board-only="esp32c3">ESP32-C3 Super Mini 對色接線 ＆ 標配強化</h2>
+      <div class="grid-2" style="align-items:center;" data-board-only="d1mini">
         <div style="text-align:center;">
           <img src="./images/d1_mini_pinout_slide.jpg" alt="認識 ESP8266 D1 mini 腳位圖" style="max-width:100%; max-height:360px; border-radius:16px; border:2px solid var(--cyan);" />
         </div>
@@ -660,8 +664,27 @@
             <p>🟢 <code>GPIO0 (D3)</code> 綠線：微動開關（⚠️ 插電別按住！）<br/>🟤 <code>GPIO2 (D4)</code> 咖啡線：按鈕＆LED 虛擬 GND<br/>⬛ <code>GND</code> 電源負極　｜　🔴 <code>VBUS (5V)</code> 電源正極</p>
           </div>
           <div class="tile magic">
-            <h3>✨ 進階選配強化</h3>
-            <p>🔋 <strong>A0 串 100kΩ 電阻接開關後 VBUS</strong> ➔ 測電量！<br/>🛡️ <strong>並聯 470µF (6.3V/10V 綠皮低阻) 電容</strong> ➔ 防掉壓重開機！</p>
+            <h3>⚡ 標配穩壓與電量強化</h3>
+            <p>🔋 <strong>A0 串 100kΩ 電阻接開關後 VBUS</strong> ➔ 測電量！<br/>🛡️ <strong>並聯 220–470µF 電解電容</strong> ➔ 跨焊 VBUS/GND 防重啟！</p>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" style="align-items:center;" data-board-only="esp32c3">
+        <div style="text-align:center;">
+          <img src="./images/esp32c3_pinout.png" alt="認識 ESP32-C3 Super Mini 腳位圖" style="max-width:100%; max-height:360px; border-radius:16px; border:2px solid #c084fc; background:#fff; padding:6px;" />
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <div class="tile hl">
+            <h3>◀ 左側（電源＋蜂鳴器＋電量）</h3>
+            <p>🔴 <code>5V</code> 電源正極　｜　⬛ <code>G</code> 電源負極（⚠️ 勿接 3.3V）<br/>🟠 <code>GPIO4</code> 橘線：蜂鳴器 (＋)　｜　⚫ <code>GPIO3</code> 虛擬 GND<br/>🟣 <code>GPIO0 (A0)</code>：兩顆 100kΩ 做 1:1 分壓測電量</p>
+          </div>
+          <div class="tile warn">
+            <h3>▶ 右側最上 3 孔（按鈕模組連續 3 腳！）</h3>
+            <p>🔵 <code>GPIO5</code> 藍線：按鈕 LED (＋)<br/>🟢 <code>GPIO6</code> 綠線：微動開關（✨ 非開機腳，壓住也不怕！）<br/>🟤 <code>GPIO7</code> 咖啡線：按鈕＆LED 虛擬 GND（避開 2/8/9）</p>
+          </div>
+          <div class="tile magic">
+            <h3>⚡ 標配穩壓與電量強化</h3>
+            <p>🔋 <strong>兩顆 100kΩ（5V—A0—G 1:1分壓）</strong> ➔ 精準測電量！<br/>🛡️ <strong>並聯 220–470µF 電解電容</strong> ➔ 跨焊 5V/G 防掉壓重啟！</p>
           </div>
         </div>
       </div>
@@ -694,9 +717,11 @@
         </div>
       </div>
       <div class="grid-3">
-        <div class="tile hl"><h3>1️⃣ 驅動 ＋ 0 Token 環境</h3><p>Type-C 資料線確認 CH340 COM 埠 ➔ PowerShell 貼上「一段指令」0 Token 一次裝好 <strong>Git ＋ Arduino CLI ＋ ESP8266 核心</strong>！</p></div>
+        <div class="tile hl" data-board-only="d1mini"><h3>1️⃣ 驅動 ＋ 0 Token 環境</h3><p>Type-C 資料線確認 CH340 COM 埠 ➔ PowerShell 貼上「一段指令」0 Token 一次裝好 <strong>Git ＋ Arduino CLI ＋ ESP8266 核心</strong>！</p></div>
+        <div class="tile hl" data-board-only="esp32c3"><h3>1️⃣ 免驅動 ＋ 0 Token 環境</h3><p>ESP32-C3 原生 Type-C 免裝驅動 ➔ PowerShell 貼上「一段指令」0 Token 裝好 <strong>Git ＋ Arduino CLI ＋ ESP32 核心</strong>！</p></div>
         <div class="tile magic"><h3>2️⃣ 先 GitHub 後 Antigravity</h3><p>不複製現成專案包！老師親手開自己的 GitHub 倉庫與本機空白資料夾 ➔ Antigravity 從零生出第一支 <code>ButtonCheck.ino</code>！</p></div>
-        <div class="tile warn"><h3>3️⃣ 三合一驗收封盒！</h3><p>0 Token 指令燒錄（鎖定預設 <code>d1_mini</code>）➔ 驗收「開機音＋拍擊音階＋長按慶祝」➔ 正式鎖上 4 顆螺絲封盒！</p></div>
+        <div class="tile warn" data-board-only="d1mini"><h3>3️⃣ 三合一驗收封盒！</h3><p>0 Token 指令燒錄（鎖定預設 <code>d1_mini</code>）➔ 驗收「開機音＋拍擊音階＋長按慶祝」➔ 正式鎖上 4 顆螺絲封盒！</p></div>
+        <div class="tile warn" data-board-only="esp32c3"><h3>3️⃣ 三合一驗收封盒！</h3><p>0 Token 燒錄（<code>esp32c3:CDCOnBoot=cdc</code>）➔ 驗收「開機音＋拍擊音階＋長按慶祝」➔ 正式鎖上 4 顆螺絲封盒！</p></div>
       </div>
       <div class="cta-row">
         <a class="launch-btn" href="./03_AIoT開發環境建置.html" target="_blank">🛠️ 開啟單元三建置手冊（含一鍵複製指令）</a>

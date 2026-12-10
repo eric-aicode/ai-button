@@ -292,16 +292,25 @@
   }
 
   // Build shared fullscreen QR projection modal + floating button
+  function appendBoardParam(u) {
+    try {
+      if (window.getCurrentBoard && window.getCurrentBoard() === "esp32c3" && u.indexOf("board=") === -1) {
+        return u + (u.indexOf("?") === -1 ? "?board=esp32c3" : "&board=esp32c3");
+      }
+    } catch (e) {}
+    return u;
+  }
+
   function getShareUrl() {
     if (window.location.protocol === "file:") {
       const file = decodeURIComponent(window.location.pathname.split("/").pop() || "index.html");
-      return "https://eric-aicode.github.io/ai-button/" + (file === "index.html" ? "" : file);
+      return appendBoardParam("https://eric-aicode.github.io/ai-button/" + (file === "index.html" ? "" : file));
     }
-    return window.location.href;
+    return appendBoardParam(window.location.href);
   }
 
   function openQrModal(customUrl, customTitle) {
-    const url = customUrl || getShareUrl();
+    const url = appendBoardParam(customUrl || getShareUrl());
     const title = customTitle || document.title.split("｜")[0];
     let overlay = document.getElementById("globalQrOverlay");
     if (!overlay) {

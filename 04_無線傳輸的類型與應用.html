@@ -795,6 +795,7 @@
       .section-card { padding: 18px 16px; }
     }
   </style>
+  <script src="./assets/board-switcher.js"></script>
 </head>
 <body>
 
@@ -1078,12 +1079,12 @@
         延續單元三「<strong>從無到有</strong>」的精神！打開剛剛自己的 Antigravity 專案資料夾，貼入下方規格提示詞，親眼看 AI 幫你把實體按鈕升級成一台「<strong>自帶 Wi-Fi 熱點 ＋ 0ms SSE 即時大看板 ＋ A0 電量顯示</strong>」的無線競技機台！
       </p>
 
-      <div class="code-box">
+      <div class="code-box" data-board-only="d1mini">
         <code>請幫我在目前資料夾新建一個 SpeedTapper/SpeedTapper.ino 的 ESP8266 (Wemos D1 mini V4) 無線單鍵遊戲程式《10 秒手速狂拍王》。
 硬體接線（嚴格不可更動）：
 - 按鈕微動：GPIO0 (INPUT_PULLUP)、按鈕＆LED 共用虛擬 GND：GPIO2 (OUTPUT LOW)、按鈕 LED 正極：GPIO14
 - 無源蜂鳴器：正極 GPIO12、虛擬 GND GPIO13（靜音時切 INPUT 消底噪）
-- 選配電量偵測：A0 串 100kΩ 接 VBUS（總分壓比 4.2；若讀值低於 2.2V 代表未接電阻，網頁隱藏電量）
+- 電量偵測：A0 串 100kΩ 接開關後 VBUS（總分壓比 4.2；若讀值低於 2.2V 代表未接電阻，網頁隱藏電量）
 無線與核心架構要求：
 1. 開啟 Wi-Fi SoftAP 離線熱點，名稱為 "ButtonCity_" 加上晶片後 4 碼（免密碼），IP 為 192.168.4.1。
 2. 內建「防跳走」Captive Portal（回應 /hotspot-detect.html 與 /generate_204），讓手機 iOS/Android 連上不會自動跳斷。
@@ -1093,10 +1094,29 @@
 請只寫好程式碼，不要幫我安裝環境或編譯。</code>
         <button class="copy-mini" type="button" onclick="copyCode(this)">📋 複製詠唱詞</button>
       </div>
+      <div class="code-box" data-board-only="esp32c3">
+        <code>請幫我在目前資料夾新建一個 SpeedTapper/SpeedTapper.ino 的 ESP32-C3 Super Mini 無線單鍵遊戲程式《10 秒手速狂拍王》。
+硬體接線（嚴格不可更動，完全避開 GPIO2/8/9）：
+- 按鈕 LED 正極：GPIO5、按鈕微動：GPIO6 (INPUT_PULLUP)、按鈕＆LED 共用虛擬 GND：GPIO7 (OUTPUT LOW)
+- 無源蜂鳴器：正極 GPIO4、虛擬 GND GPIO3（靜音時切 INPUT 消底噪）
+- 電量偵測：GPIO0 (A0 / ADC1) 接兩顆 100kΩ 做 1:1 分壓（analogReadMilliVolts(0) * 2.0 / 1000.0；若低於 2.2V 網頁隱藏電量）
+無線與核心架構要求：
+1. 使用 WiFi.h 與 WebServer.h 開啟 Wi-Fi SoftAP 離線熱點，名稱為 "ButtonCity_" 加上 MAC 後 4 碼（免密碼），IP 為 192.168.4.1；啟動 Wi-Fi 後務必呼叫 WiFi.setTxPower(WIFI_POWER_8_5dBm) 確保 Super Mini 陶瓷天線超穩定連線！
+2. 內建「防跳走」Captive Portal（回應 /hotspot-detect.html 與 /generate_204），讓手機 iOS/Android 連上不會自動跳斷。
+3. 使用 Server-Sent Events (SSE) 端點 /events，拍下按鈕的 0ms 瞬間立刻推播目前次數、剩餘時間、CPS 手速與電池電量給手機網頁。
+4. loop() 全程使用 millis() 非阻塞設計（絕不用 delay），按鍵做 25ms 防彈跳與完整放開防按住作弊。
+5. 網頁畫面（存在 PROGMEM）：做成賽博霓虹可愛街機風格、手機直式自適應！第 1 下拍擊自動開局倒數 10.0 秒，倒數結束鎖定 1.5 秒慶祝成績並顯示最高紀錄，再拍一下重新開局。
+請只寫好程式碼，不要幫我安裝環境或編譯。</code>
+        <button class="copy-mini" type="button" onclick="copyCode(this)">📋 複製詠唱詞</button>
+      </div>
 
       <p style="margin:12px 0 6px; font-size:0.9rem; font-weight:800; color:#0f172a;">🔨 AI 寫好後，貼入終端機「0 Token 編譯並燒錄」（記得把 COM3 換成你的編號）：</p>
-      <div class="code-box">
+      <div class="code-box" data-board-only="d1mini">
         <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini SpeedTapper; &amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" upload -p COM3 --fqbn esp8266:esp8266:d1_mini SpeedTapper</code>
+        <button class="copy-mini" type="button" onclick="copyCode(this)">📋 複製燒錄指令</button>
+      </div>
+      <div class="code-box" data-board-only="esp32c3">
+        <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc SpeedTapper; &amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" upload -p COM3 --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc SpeedTapper</code>
         <button class="copy-mini" type="button" onclick="copyCode(this)">📋 複製燒錄指令</button>
       </div>
 

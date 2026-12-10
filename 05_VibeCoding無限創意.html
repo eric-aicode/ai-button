@@ -751,6 +751,7 @@
       .section-card { padding: 18px 16px; }
     }
   </style>
+  <script src="./assets/board-switcher.js"></script>
 </head>
 <body>
 
@@ -892,7 +893,8 @@
               <label><input type="checkbox" id="optOta" checked onchange="buildPrompt()" /> 📡 內建 <code>/update</code> Web OTA（封盒後可用手機免拆線換新遊戲！）</label>
               <label><input type="checkbox" id="optCloudOta" checked onchange="buildPrompt()" /> ☁️ <strong>神技：GitHub 固定檔名雲端 OTA</strong>（長按 8 秒，全班不管幾顆按鈕同步抓最新 <code>.bin</code>！）</label>
               <input id="customOtaUrl" class="input-field" type="text" placeholder="選填你的 GitHub 固定網址（例：https://raw.githubusercontent.com/你的帳號/my-ai-button/main/firmware_latest.bin）" oninput="buildPrompt()" style="margin:2px 0 4px; font-size:0.8rem;" />
-              <label><input type="checkbox" id="optBat" checked onchange="buildPrompt()" /> 🔋 支援 <code>A0</code> 100kΩ 電池電量顯示（未接電阻自動隱藏）</label>
+              <label><input type="checkbox" id="optBat" checked onchange="buildPrompt()" /> 🔋 支援 <span data-board-only="d1mini"><code>A0</code> 100kΩ</span><span data-board-only="esp32c3"><code>GPIO0(A0)</code> 兩顆 100kΩ (1:1分壓)</span> 電池電量顯示（未接電阻自動隱藏）</label>
+              <label data-board-only="esp32c3"><input type="checkbox" id="optBleHid" onchange="buildPrompt()" /> 🟣 <strong>ESP32-C3 專屬彩蛋：BLE 藍牙鍵盤模式</strong>（免連 Wi-Fi，拍大按鈕直接送出空白鍵／簡報下一頁！）</label>
               <label><input type="checkbox" id="optCompat" checked onchange="buildPrompt()" /> 📺 舊平板／教室大螢幕相容保護（Canvas 不用 CSS 變數、roundRect 降級）</label>
               <label><input type="checkbox" id="optSaveToken" checked onchange="buildPrompt()" /> 💎 省 Token 護盾（請 AI 只寫程式碼，不浪費額度跑終端機編譯）</label>
             </div>
@@ -972,12 +974,19 @@
             <li>瀏覽器打開 <strong><code>http://192.168.4.1/update</code></strong>。</li>
             <li>選擇 <code>build/.../*.ino.bin</code> 按下 Update，等 10 秒自動重啟就換好全新遊戲囉！</li>
           </ol>
-          <div class="code-mini">
+          <div class="code-mini" data-board-only="d1mini">
             <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini --export-binaries MyGame</code>
             <button class="copy-sm" type="button" onclick="copyMini(this)">複製</button>
           </div>
-          <div style="margin-top:8px; font-size:0.8rem; font-weight:800; color:#b91c1c;">
+          <div class="code-mini" data-board-only="esp32c3">
+            <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc --export-binaries MyGame</code>
+            <button class="copy-sm" type="button" onclick="copyMini(this)">複製</button>
+          </div>
+          <div style="margin-top:8px; font-size:0.8rem; font-weight:800; color:#b91c1c;" data-board-only="d1mini">
             ⚠️ 安全鐵律：編譯 FQBN 永遠保持 <code>esp8266:esp8266:d1_mini</code>（絕不可改 MMU 設定，才能確保無線 OTA 100% 不變磚！）。
+          </div>
+          <div style="margin-top:8px; font-size:0.8rem; font-weight:800; color:#6d28d9;" data-board-only="esp32c3">
+            💡 ESP32-C3 提醒：編譯 FQBN 保持 <code>esp32:esp32:esp32c3:CDCOnBoot=cdc</code>，確保序列埠與無線 OTA 分區一致不變磚！
           </div>
         </div>
 
@@ -1028,8 +1037,12 @@
         </div>
 
         <div style="font-size:0.8rem; font-weight:800; color:#bae6fd; margin-bottom:4px;">⚡ 0 Token 一鍵編譯 ➔ 覆蓋固定檔名 <code>firmware_latest.bin</code> ➔ 推送 GitHub 指令（把 MyGame 換成你的資料夾）：</div>
-        <div class="code-mini" style="border:1px solid rgba(253,224,71,0.45);">
+        <div class="code-mini" style="border:1px solid rgba(253,224,71,0.45);" data-board-only="d1mini">
           <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini --export-binaries MyGame; Copy-Item "MyGame\build\esp8266.esp8266.d1_mini\MyGame.ino.bin" "firmware_latest.bin" -Force; git add firmware_latest.bin; git commit -m "更新最新雲端 OTA 韌體"; git push origin main</code>
+          <button class="copy-sm" type="button" onclick="copyMini(this)">複製發布指令</button>
+        </div>
+        <div class="code-mini" style="border:1px solid rgba(192,132,252,0.6);" data-board-only="esp32c3">
+          <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc --export-binaries MyGame; Copy-Item "MyGame\build\esp32.esp32.esp32c3\MyGame.ino.bin" "firmware_latest_c3.bin" -Force; git add firmware_latest_c3.bin; git commit -m "更新最新 ESP32-C3 雲端 OTA 韌體"; git push origin main</code>
           <button class="copy-sm" type="button" onclick="copyMini(this)">複製發布指令</button>
         </div>
       </div>
@@ -1137,6 +1150,7 @@
     }
 
     function buildPrompt() {
+      const isC3 = (window.getCurrentBoard && window.getCurrentBoard() === "esp32c3");
       const spec = GAME_SPECS[currentGame];
       const title = document.getElementById("customTitle").value.trim() || spec.defaultTitle;
       const extra = document.getElementById("customExtra").value.trim();
@@ -1144,35 +1158,53 @@
       const useOta = document.getElementById("optOta").checked;
       const useCloudOta = document.getElementById("optCloudOta").checked;
       const useBat = document.getElementById("optBat").checked;
+      const useBleHid = isC3 && document.getElementById("optBleHid") && document.getElementById("optBleHid").checked;
       const useCompat = document.getElementById("optCompat").checked;
       const saveToken = document.getElementById("optSaveToken").checked;
 
+      const boardTitle = isC3 ? "ESP32-C3 Super Mini" : "ESP8266 (Wemos D1 mini V4)";
+      const storeName = isC3 ? "Preferences (NVS)" : "EEPROM";
+
+      const hwLines = isC3
+        ? [
+            "【🔒 ESP32-C3 Super Mini 硬體腳位與安全紅線（嚴格不可更動，完全避開 GPIO2/8/9）】",
+            "- 按鈕 LED 正極：GPIO5",
+            "- 按鈕微動開關：GPIO6 (INPUT_PULLUP，按下為 LOW)",
+            "- 按鈕與 LED 共用虛擬 GND：GPIO7 (OUTPUT LOW)",
+            "- 無源蜂鳴器：正極 GPIO4、負極虛擬 GND GPIO3（靜音時切為 INPUT 消底噪）",
+            "- loop() 全程使用 millis() 非阻塞設計（絕不可用 delay），按鍵做 25ms 防彈跳。",
+            "- 開發板為 esp32:esp32:esp32c3:CDCOnBoot=cdc；啟動 Wi-Fi 後務必呼叫 WiFi.setTxPower(WIFI_POWER_8_5dBm) 確保陶瓷天線連線穩定！"
+          ]
+        : [
+            "【🔒 ESP8266 D1 mini V4 硬體腳位與安全紅線（嚴格不可更動）】",
+            "- 按鈕微動開關：GPIO0 (INPUT_PULLUP，按下為 LOW)",
+            "- 按鈕與 LED 共用虛擬 GND：GPIO2 (OUTPUT LOW)",
+            "- 按鈕 LED 正極：GPIO14",
+            "- 無源蜂鳴器：正極 GPIO12、負極虛擬 GND GPIO13（靜音時切為 INPUT 消底噪）",
+            "- loop() 全程使用 millis() 非阻塞設計（絕不可用 delay），按鍵做 25ms 防彈跳。",
+            "- 開發板維持標準預設 esp8266:esp8266:d1_mini（絕不更動 MMU 設定）。"
+          ];
+
       const wifiLines = useDualWifi
         ? [
-            "- 採用雙模 Wi-Fi（WIFI_AP_STA）：永遠開啟保底 SoftAP 熱點（ButtonCity_ 加上晶片後 4 碼、免密碼、IP 192.168.4.1），同時支援連線教室外部 Wi-Fi。",
-            "- 網頁右上角提供「⚙️ Wi-Fi 外網設定」彈窗：可掃描周邊 Wi-Fi 或手動輸入外部 SSID 與密碼，永久存入 EEPROM（記憶最後 3 組，重開機或重燒皆自動秒連），並顯示目前 STA IP。",
-            "- 連上外網後自動啟用晶片後 4 碼小寫 mDNS 短網址（如 http://a0c8.local/），多顆按鈕同時連校網絕不撞名，方便教室大電視投影觀戰。",
+            "- 採用雙模 Wi-Fi（WIFI_AP_STA）：永遠開啟保底 SoftAP 熱點（ButtonCity_ 加上晶片/MAC 後 4 碼、免密碼、IP 192.168.4.1），同時支援連線教室外部 Wi-Fi。",
+            "- 網頁右上角提供「⚙️ Wi-Fi 外網設定」彈窗：可掃描周邊 Wi-Fi 或手動輸入外部 SSID 與密碼，永久存入 " + storeName + "（記憶最後 3 組，重開機自動秒連），並顯示目前 STA IP。",
+            "- 連上外網後自動啟用後 4 碼小寫 mDNS 短網址（如 http://a0c8.local/），多顆按鈕同時連校網絕不撞名，方便教室大電視投影觀戰。",
             "- 內建防跳走 Captive Portal（回應 /hotspot-detect.html 與 /generate_204），並使用 SSE (Server-Sent Events) 端點 /events 實現 0ms 推播（網頁存於 PROGMEM）。"
           ]
         : [
-            "- 開啟 Wi-Fi SoftAP 離線熱點（名稱 ButtonCity_ 加上晶片後 4 碼、免密碼、IP 192.168.4.1）。",
+            "- 開啟 Wi-Fi SoftAP 離線熱點（名稱 ButtonCity_ 加上晶片/MAC 後 4 碼、免密碼、IP 192.168.4.1）。",
             "- 內建防跳走 Captive Portal（回應 /hotspot-detect.html 與 /generate_204）。",
             "- 使用 SSE (Server-Sent Events) 端點 /events，實體按鈕觸發 0ms 即時推播給網頁（網頁存於 PROGMEM）。"
           ];
 
       const lines = [
-        "請幫我在目前資料夾建立一個 " + spec.folder + "/" + spec.folder + ".ino 的 ESP8266 (Wemos D1 mini V4) 單鍵無線互動遊戲《" + title + "》。",
-        "",
-        "【🔒 硬體腳位與安全紅線（嚴格不可更動）】",
-        "- 按鈕微動開關：GPIO0 (INPUT_PULLUP，按下為 LOW)",
-        "- 按鈕與 LED 共用虛擬 GND：GPIO2 (OUTPUT LOW)",
-        "- 按鈕 LED 正極：GPIO14",
-        "- 無源蜂鳴器：正極 GPIO12、負極虛擬 GND GPIO13（靜音時切為 INPUT 消底噪）",
-        "- loop() 全程使用 millis() 非阻塞設計（絕不可用 delay），按鍵做 25ms 防彈跳。",
-        "- 開發板維持標準預設 esp8266:esp8266:d1_mini（絕不更動 MMU 設定）。",
+        "請幫我在目前資料夾建立一個 " + spec.folder + "/" + spec.folder + ".ino 的 " + boardTitle + " 單鍵無線互動遊戲《" + title + "》。",
+        ""
+      ].concat(hwLines).concat([
         "",
         "【📡 無線連線架構】"
-      ].concat(wifiLines).concat([
+      ]).concat(wifiLines).concat([
         "",
         "【🎮 遊戲玩法與視覺風格】",
         "- 視覺風格：" + currentStyle + "（手機直式與電腦投影皆自適應，字體大而清楚）。",
@@ -1184,10 +1216,28 @@
       }
 
       const extras = [];
-      const otaUrl = (document.getElementById("customOtaUrl") ? document.getElementById("customOtaUrl").value.trim() : "") || "https://raw.githubusercontent.com/你的帳號/my-ai-button/main/firmware_latest.bin";
-      if (useOta) extras.push("- 內建 ESP8266HTTPUpdateServer，打開 http://192.168.4.1/update（或 http://<後4碼>.local/update）可免拆線無線 Web OTA 更新韌體。");
-      if (useCloudOta) extras.push("- 內建 GitHub 固定檔名雲端一鍵 OTA：固定抓取 " + otaUrl + " ；不管有幾顆按鈕，只要連上外網並長按實體按鈕 8 秒（播放三連升調啟動音，成功播 Do-Mi-Sol-高Do，失敗播低音提示），即依晶片 ID 隨機錯峰排隊下載最新 .bin 自動寫入重啟！下載流程務必呼叫 WiFi.setSleepMode(WIFI_NONE_SLEEP)、server.stop()、設定 25 秒逾時與 5 次退避重試，且絕不可呼叫 WiFi.mode(WIFI_STA) 以免踢斷外網。");
-      if (useBat) extras.push("- 支援 A0 串接 100kΩ 電阻至 VBUS 偵測 14500 電量（總分壓比 4.2；若讀值低於 2.2V 代表未接電阻，網頁自動隱藏電量圖示）。");
+      const defaultBin = isC3
+        ? "https://raw.githubusercontent.com/你的帳號/my-ai-button/main/firmware_latest_c3.bin"
+        : "https://raw.githubusercontent.com/你的帳號/my-ai-button/main/firmware_latest.bin";
+      const otaUrl = (document.getElementById("customOtaUrl") ? document.getElementById("customOtaUrl").value.trim() : "") || defaultBin;
+      if (useOta) {
+        extras.push(isC3
+          ? "- 內建 Web OTA（使用 ESP32 內建 Update.h 實作 /update 上傳頁），打開 http://192.168.4.1/update 可免拆線無線更新韌體。"
+          : "- 內建 ESP8266HTTPUpdateServer，打開 http://192.168.4.1/update（或 http://<後4碼>.local/update）可免拆線無線 Web OTA 更新韌體。");
+      }
+      if (useCloudOta) {
+        extras.push(isC3
+          ? "- 內建 GitHub 固定檔名雲端一鍵 OTA（使用 HTTPUpdate.h ＋ WiFiClientSecure setInsecure）：固定抓取 " + otaUrl + " ；連上外網後長按實體按鈕 8 秒（播放三連升調啟動音，成功播 Do-Mi-Sol-高Do，失敗播低音提示），自動錯峰排隊下載最新 .bin 寫入重啟！"
+          : "- 內建 GitHub 固定檔名雲端一鍵 OTA：固定抓取 " + otaUrl + " ；不管有幾顆按鈕，只要連上外網並長按實體按鈕 8 秒（播放三連升調啟動音，成功播 Do-Mi-Sol-高Do，失敗播低音提示），即依晶片 ID 隨機錯峰排隊下載最新 .bin 自動寫入重啟！下載流程務必呼叫 WiFi.setSleepMode(WIFI_NONE_SLEEP)、server.stop()、設定 25 秒逾時與 5 次退避重試，且絕不可呼叫 WiFi.mode(WIFI_STA) 以免踢斷外網。");
+      }
+      if (useBat) {
+        extras.push(isC3
+          ? "- 支援 GPIO0 (A0 / ADC1) 兩顆 100kΩ（1:1 分壓）偵測 14500 電池電量（使用 analogReadMilliVolts(0) * 2.0 / 1000.0 換算電壓；若低於 2.2V 代表未接分壓，網頁自動隱藏電量圖示）。"
+          : "- 支援 A0 串接 100kΩ 電阻至開關後 VBUS 偵測 14500 電量（總分壓比 4.2；若讀值低於 2.2V 代表未接電阻，網頁自動隱藏電量圖示）。");
+      }
+      if (useBleHid) {
+        extras.push("- 額外支援 BLE 藍牙 HID 鍵盤模式（可透過網頁切換或開機模式選擇）：連上手機／筆電藍牙後，拍一下大按鈕直接送出空白鍵（Space）或簡報下一頁（Right Arrow）！");
+      }
       if (useCompat) extras.push("- 確保舊平板／大螢幕瀏覽器相容：Canvas 繪圖不可用 CSS var(--xxx) 色碼，roundRect 必須加降級保護。");
       if (extras.length > 0) {
         lines.push("");
@@ -1202,6 +1252,8 @@
 
       document.getElementById("promptOutput").textContent = lines.join("\n");
     }
+
+    window.addEventListener("boardchange", buildPrompt);
 
     function copyBuiltPrompt(evt) {
       copyRaw(document.getElementById("promptOutput").textContent);

@@ -744,6 +744,7 @@
       }
     }
   </style>
+  <script src="./assets/board-switcher.js"></script>
 </head>
 <body>
 
@@ -907,10 +908,11 @@
                 <path d="M34 12.5 L36.2 14.8 L40.5 10" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
-            <span class="status-pill status-ready">已就緒 ‧ 10 項圖解</span>
+            <span class="status-pill status-ready">已就緒 ‧ 12 項圖解</span>
           </div>
           <h3>材料清點清單</h3>
-          <p>D1 MINI、蜂鳴器、14500/TP4056、6cm 按鈕盒、12mm 開關、5mm LED 與 Type-C 線互動點收。</p>
+          <p data-board-only="d1mini">D1 MINI、蜂鳴器、14500/TP4056、按鈕盒、PH2.0 快拆、100kΩ 電阻與 470µF 濾波電容互動點收。</p>
+          <p data-board-only="esp32c3">ESP32-C3 Super Mini、蜂鳴器、14500/TP4056、按鈕盒、PH2.0 快拆、100kΩ 電阻×2 與 470µF 電容點收。</p>
           <span class="res-link-text">立即開始清點 ➔</span>
         </a>
 
@@ -950,7 +952,8 @@
             <span class="status-pill status-ready">已就緒 ‧ 0 Token</span>
           </div>
           <h3>AIoT 環境建置（從無到有）</h3>
-          <p>CH340 ➔ 自建 GitHub 倉庫 ➔ 0 Token 裝 ESP8266 ➔ Antigravity 從零寫出第一支程式驗收封盒！</p>
+          <p data-board-only="d1mini">CH340 ➔ 自建 GitHub 倉庫 ➔ 0 Token 裝 ESP8266 ➔ Antigravity 從零寫出第一支程式驗收封盒！</p>
+          <p data-board-only="esp32c3">Type-C 免驅動 ➔ 自建 GitHub 倉庫 ➔ 0 Token 裝 ESP32 核心 ➔ Antigravity 從零寫出第一支程式封盒！</p>
           <span class="res-link-text">進入單元三手冊 ➔</span>
         </a>
       </div>
@@ -988,7 +991,7 @@
               <span class="status-pill status-ready">📦 含材料清點清單</span>
             </div>
             <h3>按鈕無限城互動體驗與專案說明</h3>
-            <p>成品試玩 PK 破冰、課程藍圖導覽，打開材料包逐項核對 10 項電子元件與線材。</p>
+            <p>成品試玩 PK 破冰、課程藍圖導覽，打開材料包逐項核對 12 項電子元件與線材。</p>
             <div class="res-link-text" style="margin-top:6px;">📦 進入材料清點清單 ➔</div>
           </div>
         </a>

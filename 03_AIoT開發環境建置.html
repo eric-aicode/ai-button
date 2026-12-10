@@ -594,6 +594,7 @@
       }
     }
   </style>
+  <script src="./assets/board-switcher.js"></script>
 </head>
 <body>
 
@@ -616,7 +617,8 @@
       <div>
         <span class="hero-badge">🚀 下午場 ‧ 單元三（13:00–14:00）‧ 從無到有建置自己的第一個專案</span>
         <h1>AIoT 開發環境建置 ＆ 首次燒錄驗收</h1>
-        <p>不複製現成專案包！從一張白紙起步，走完「驅動 ➔ 自建 GitHub 倉庫 ➔ 0 Token 裝 ESP8266 ➔ Antigravity 從零生成第一支程式 ➔ 聲光驗收封盒」！</p>
+        <p data-board-only="d1mini">不複製現成專案包！從一張白紙起步，走完「CH340 驅動 ➔ 自建 GitHub 倉庫 ➔ 0 Token 裝 ESP8266 ➔ Antigravity 從零生成第一支程式 ➔ 聲光驗收封盒」！</p>
+        <p data-board-only="esp32c3">不複製現成專案包！從一張白紙起步，走完「原生 Type-C 免驅動 ➔ 自建 GitHub 倉庫 ➔ 0 Token 裝 ESP32 核心 ➔ Antigravity 從零生成第一支程式 ➔ 聲光驗收封盒」！</p>
       </div>
       <!-- Cute ESP8266 Chip Robot -->
       <div aria-hidden="true">
@@ -672,11 +674,12 @@
               </svg>
             </span>
             <span class="step-num">關卡 1</span>
-            <h2>🔌 連接 Type-C 資料線 ＆ 確認 CH340 驅動</h2>
+            <h2 data-board-only="d1mini">🔌 連接 Type-C 資料線 ＆ 確認 CH340 驅動</h2>
+            <h2 data-board-only="esp32c3">🔌 連接 Type-C 資料線（ESP32-C3 原生免裝驅動！）</h2>
           </div>
           <span class="token-pill">💎 0 Token</span>
         </div>
-        <div class="step-body">
+        <div class="step-body" data-board-only="d1mini">
           <ol>
             <li>確認按鈕側邊電源開關先切為「關閉」，用 <strong>Type-C 資料傳輸線</strong>將 D1 mini V4 接到電腦（⚠️ 插電瞬間不要按住大按鈕！）。</li>
             <li>在 Windows 開始按鈕按右鍵 ➔ 打開「<strong>裝置管理員</strong>」➔ 展開「<strong>連接埠 (COM 和 LPT)</strong>」。</li>
@@ -688,6 +691,17 @@
           </div>
           <div class="callout warn">
             ⚠️ <strong>踩雷提醒：</strong>如果換了驅動還是完全沒聲音也沒出現新裝置，90% 是拿到「純充電線」！請換一條確定能傳手機照片的 Type-C 傳輸線。
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(1)">⬜ 完成關卡 1（已看到我的 COM 埠！）</button>
+        </div>
+        <div class="step-body" data-board-only="esp32c3">
+          <ol>
+            <li>確認按鈕側邊電源開關先切為「關閉」，用 <strong>Type-C 資料傳輸線</strong>直接把 <strong>ESP32-C3 Super Mini</strong> 接到電腦！</li>
+            <li>🎉 <strong>ESP32-C3 內建原生 USB-Serial/JTAG，Windows 10/11 與 Mac 完全免裝任何驅動！</strong></li>
+            <li>在 Windows 開始按鈕按右鍵 ➔ 打開「<strong>裝置管理員</strong>」➔ 展開「<strong>連接埠 (COM 和 LPT)</strong>」，看到 <code>USB 序列裝置 (COMx)</code> 記下編號即可過關！</li>
+          </ol>
+          <div class="callout warn">
+            ⚠️ <strong>踩雷提醒：</strong>若完全沒出現新 COM 埠，90% 是拿到「純充電線」！若板子被舊程式卡死偵測不到，可<strong>先按住板載 <code>BOOT</code> 鍵不放 ➔ 再插 Type-C 線 ➔ 放開</strong>即可強制進入燒錄模式。
           </div>
           <button class="done-btn" type="button" onclick="toggleStep(1)">⬜ 完成關卡 1（已看到我的 COM 埠！）</button>
         </div>
@@ -753,11 +767,12 @@
               </svg>
             </span>
             <span class="step-num">關卡 3</span>
-            <h2>🛠️ 0 Token 安裝 ESP8266 編譯環境（免開 AI）</h2>
+            <h2 data-board-only="d1mini">🛠️ 0 Token 安裝 ESP8266 編譯環境（免開 AI）</h2>
+            <h2 data-board-only="esp32c3">🛠️ 0 Token 安裝 ESP32-C3 編譯環境（免開 AI）</h2>
           </div>
           <span class="token-pill">💎 0 Token ‧ 複製貼上即裝好</span>
         </div>
-        <div class="step-body">
+        <div class="step-body" data-board-only="d1mini">
           <ol>
             <li>在 Windows 開始搜尋打開 <strong>PowerShell</strong>（藍色終端機視窗）。</li>
             <li>複製下方<strong>這一段指令</strong>貼上按 Enter（若跳出權限視窗按「是」），就會 <strong>0 Token</strong> 一次裝好三樣必備底層工具（首次安裝約 2～3 分鐘）：
@@ -776,6 +791,26 @@
             💾 <strong>離線隨身碟備援：</strong>若現場教室網路塞車或電腦權限受限，直接向講師借用隨身碟，複製「免安裝 Arduino 綠色包」或直接雙擊隨身碟的 <code>01_一鍵安裝ESP8266環境.bat</code> 即可！
           </div>
           <button class="done-btn" type="button" onclick="toggleStep(3)">⬜ 完成關卡 3（ESP8266 編譯核心已安裝就緒！）</button>
+        </div>
+        <div class="step-body" data-board-only="esp32c3">
+          <ol>
+            <li>在 Windows 開始搜尋打開 <strong>PowerShell</strong>（藍色終端機視窗）。</li>
+            <li>複製下方<strong>這一段指令</strong>貼上按 Enter（若跳出權限視窗按「是」），就會 <strong>0 Token</strong> 一次裝好三樣必備底層工具（ESP32 核心較大約 4～6 分鐘，請耐心等待跑完）：
+              <ul>
+                <li><strong>Git</strong>（版本控制，推送作品到 GitHub 必備）</li>
+                <li><strong>Arduino CLI</strong>（官方極速編譯與燒錄引擎）</li>
+                <li><strong>ESP32 官方核心（含 ESP32-C3）</strong>（內建 Wi-Fi / WebServer / mDNS / BLE 藍牙 / OTA）</li>
+              </ul>
+            </li>
+          </ol>
+          <div class="code-box">
+            <code>winget install --id Git.Git -e --accept-source-agreements --accept-package-agreements; winget install --id ArduinoSA.CLI -e --accept-source-agreements --accept-package-agreements; $cli = @("C:\Program Files\Arduino CLI\arduino-cli.exe", "$env:LOCALAPPDATA\Programs\Arduino CLI\arduino-cli.exe", "arduino-cli") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1; &amp; $cli config init --overwrite; &amp; $cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json; &amp; $cli core update-index; &amp; $cli core install esp32:esp32</code>
+            <button class="copy-mini" type="button" onclick="copyCode(this)">複製一鍵指令</button>
+          </div>
+          <div class="callout info">
+            💡 <strong>ESP32-C3 燒錄必知小設定：</strong>使用 Arduino IDE 時，工具列務必打開 <code>USB CDC On Boot: Enabled</code>；使用下方 <code>arduino-cli</code> 指令已幫你內建 <code>:CDCOnBoot=cdc</code> 參數，序列埠監控視窗才會正常印出訊息喔！
+          </div>
+          <button class="done-btn" type="button" onclick="toggleStep(3)">⬜ 完成關卡 3（ESP32 編譯核心已安裝就緒！）</button>
         </div>
       </article>
 
@@ -805,21 +840,37 @@
             <li><strong>不需安裝複雜的 C++ / Arduino 擴充元件！</strong>（若想切換繁體中文介面，點左側方塊圖示 Extensions 搜尋 <code>Chinese (Traditional)</code> 安裝重開即可）。</li>
             <li>在右側對話框貼上下方「<strong>從零生成硬體自檢程式提示詞</strong>」，看 AI 如何依照您的實體接線，從一張白紙幫您寫出第一支 ESP8266 程式！</li>
           </ol>
-          <div class="code-box">
+          <div class="code-box" data-board-only="d1mini">
             <code>請幫我在目前空白資料夾建立一個名為 ButtonCheck/ButtonCheck.ino 的 ESP8266 (Wemos D1 mini V4) 硬體聲光自檢程式。
 硬體接線：
 - 按鈕微動開關：GPIO0 (INPUT_PULLUP)
 - 按鈕與LED共用虛擬接地：GPIO2 (OUTPUT LOW)
 - 按鈕 LED 正極：GPIO14
 - 無源蜂鳴器正極：GPIO12；負極虛擬接地：GPIO13（靜音時切 INPUT 消底噪）
-- 選配電量偵測：A0 串 100kΩ 接 VBUS（總分壓比 4.2）
+- 電量偵測：A0 串 100kΩ 接開關後 VBUS（總分壓比 4.2）
 功能要求：
 1. 開機播 Do-Mi-Sol-高Do 並讓 LED 閃 3 下。
 2. 全程在 loop() 使用 millis() 非阻塞設計（不可用 delay），按鍵做 25ms 防彈跳。
 3. 每拍一下按鈕亮燈並循環彈奏 C 大調升階音階；長按 2 秒播過關慶祝音樂。
 4. 序列埠 115200 印出拍擊次數與 A0 電壓。
 請只寫好程式碼，不要幫我安裝環境或編譯。</code>
-            <button class="copy-mini" type="button" onclick="copyText('請幫我在目前空白資料夾建立一個名為 ButtonCheck/ButtonCheck.ino 的 ESP8266 (Wemos D1 mini V4) 硬體聲光自檢程式。\n硬體接線：\n- 按鈕微動開關：GPIO0 (INPUT_PULLUP)\n- 按鈕與LED共用虛擬接地：GPIO2 (OUTPUT LOW)\n- 按鈕 LED 正極：GPIO14\n- 無源蜂鳴器正極：GPIO12；負極虛擬接地：GPIO13（靜音時切 INPUT 消底噪）\n- 選配電量偵測：A0 串 100kΩ 接 VBUS（總分壓比 4.2）\n功能要求：\n1. 開機播 Do-Mi-Sol-高Do 並讓 LED 閃 3 下。\n2. 全程在 loop() 使用 millis() 非阻塞設計（不可用 delay），按鍵做 25ms 防彈跳。\n3. 每拍一下按鈕亮燈並循環彈奏 C 大調升階音階；長按 2 秒播過關慶祝音樂。\n4. 序列埠 115200 印出拍擊次數與 A0 電壓。\n請只寫好程式碼，不要幫我安裝環境或編譯。')">複製詠唱詞</button>
+            <button class="copy-mini" type="button" onclick="copyCode(this)">複製詠唱詞</button>
+          </div>
+          <div class="code-box" data-board-only="esp32c3">
+            <code>請幫我在目前空白資料夾建立一個名為 ButtonCheck/ButtonCheck.ino 的 ESP32-C3 Super Mini 硬體聲光自檢程式。
+硬體接線（完全避開 GPIO2/8/9 開機腳）：
+- 按鈕 LED 正極：GPIO5
+- 按鈕微動開關：GPIO6 (INPUT_PULLUP)
+- 按鈕與LED共用虛擬接地：GPIO7 (OUTPUT LOW)
+- 無源蜂鳴器正極：GPIO4；負極虛擬接地：GPIO3（靜音時切 INPUT 消底噪）
+- 電量偵測：GPIO0 (A0 / ADC1) 接兩顆 100kΩ 做 1:1 分壓（使用 analogReadMilliVolts(0) * 2.0 / 1000.0 換算真實電壓）
+功能要求：
+1. 開機播 Do-Mi-Sol-高Do 並讓 LED 閃 3 下。
+2. 全程在 loop() 使用 millis() 非阻塞設計（不可用 delay），按鍵做 25ms 防彈跳。
+3. 每拍一下按鈕亮燈並循環彈奏 C 大調升階音階；長按 2 秒播過關慶祝音樂。
+4. 序列埠 115200 印出拍擊次數與電池電壓。
+請只寫好程式碼，不要幫我安裝環境或編譯。</code>
+            <button class="copy-mini" type="button" onclick="copyCode(this)">複製詠唱詞</button>
           </div>
           <div class="callout info">
             💎 <strong>省 Token 小心機：</strong>提示詞最後一句加上「<code>請只寫好程式碼，不要幫我安裝環境或編譯</code>」，可以避免 AI 多跑好幾輪終端機指令，把額度省到極致！
@@ -854,9 +905,13 @@
             <li>確認按鈕已透過 Type-C 資料線接上電腦，且沒有壓著大按鈕（<code>GPIO0</code>）。</li>
             <li>在 Antigravity 下方終端機（或 PowerShell，切到您的資料夾）貼入下方 <strong>0 Token 編譯並燒錄指令</strong>（記得把 <code>COM3</code> 改成您在關卡 1 看到的編號；若編譯報錯，再把紅字貼給 AI 修！）：</li>
           </ol>
-          <div class="code-box">
-            <code>& "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini ButtonCheck; & "C:\Program Files\Arduino CLI\arduino-cli.exe" upload -p COM3 --fqbn esp8266:esp8266:d1_mini ButtonCheck</code>
-            <button class="copy-mini" type="button" onclick="copyText('& \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" compile --fqbn esp8266:esp8266:d1_mini ButtonCheck; & \"C:\\Program Files\\Arduino CLI\\arduino-cli.exe\" upload -p COM3 --fqbn esp8266:esp8266:d1_mini ButtonCheck')">複製燒錄指令</button>
+          <div class="code-box" data-board-only="d1mini">
+            <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp8266:esp8266:d1_mini ButtonCheck; &amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" upload -p COM3 --fqbn esp8266:esp8266:d1_mini ButtonCheck</code>
+            <button class="copy-mini" type="button" onclick="copyCode(this)">複製燒錄指令</button>
+          </div>
+          <div class="code-box" data-board-only="esp32c3">
+            <code>&amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc ButtonCheck; &amp; "C:\Program Files\Arduino CLI\arduino-cli.exe" upload -p COM3 --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc ButtonCheck</code>
+            <button class="copy-mini" type="button" onclick="copyCode(this)">複製燒錄指令</button>
           </div>
           <ol start="3">
             <li>燒錄成功後，立刻完成以下「<strong>三合一硬體驗收</strong>」：</li>
